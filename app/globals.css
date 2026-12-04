@@ -117,3 +117,119 @@ details.accordion > summary::-webkit-details-marker {
 details.accordion[open] > summary .accordion-icon {
   transform: rotate(180deg);
 }
+
+/* ---------- Artigo (S2) ---------- */
+
+/* Tipografia do texto do artigo: coluna de ~68 caracteres, ritmo vertical generoso (doc 04 §3). */
+.article-prose {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--color-ink);
+}
+.article-prose > * + * {
+  margin-top: 1.25em;
+}
+.article-prose h2 {
+  margin-top: 2.2em;
+  font-size: clamp(1.5rem, 2.6vw, 1.875rem);
+  line-height: 1.25;
+  font-weight: 600;
+  scroll-margin-top: 96px;
+}
+.article-prose h3 {
+  margin-top: 1.8em;
+  font-size: 1.25rem;
+  line-height: 1.35;
+  font-weight: 600;
+  scroll-margin-top: 96px;
+}
+.article-prose h2 + *,
+.article-prose h3 + * {
+  margin-top: 0.75em;
+}
+.article-prose ul,
+.article-prose ol:not(.mission-steps) {
+  padding-left: 1.4em;
+}
+.article-prose ul {
+  list-style: disc;
+}
+.article-prose ol {
+  list-style: decimal;
+}
+.article-prose li + li {
+  margin-top: 0.5em;
+}
+.article-prose li::marker {
+  color: var(--color-accent);
+}
+.article-prose a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 0.2em;
+}
+.article-prose blockquote {
+  border-left: 3px solid var(--color-line);
+  padding-left: 1.25em;
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  font-style: italic;
+  line-height: 1.5;
+}
+.article-prose hr {
+  border-color: var(--color-line);
+  margin-block: 2.5em;
+}
+.article-callout {
+  border-radius: var(--radius-sm);
+  padding: 1.25rem 1.5rem;
+  margin-block: 2em;
+}
+.article-prose .article-callout > * + * {
+  margin-top: 0;
+}
+.mission-steps {
+  counter-reset: passo;
+  display: grid;
+  gap: 0.6rem;
+}
+.mission-steps > li {
+  counter-increment: passo;
+  display: grid;
+  grid-template-columns: 1.75rem 1fr;
+  margin: 0;
+}
+.mission-steps > li::before {
+  content: counter(passo);
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--color-data);
+}
+
+/*
+ * Barra de leitura no topo: animação ligada à rolagem da página (CSS puro, zero JavaScript).
+ * Navegadores sem suporte simplesmente não mostram a barra.
+ */
+.reading-progress {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  .reading-progress {
+    display: block;
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 60;
+    height: 3px;
+    background: var(--color-data);
+    transform-origin: left;
+    transform: scaleX(0);
+    animation: reading-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+@keyframes reading-progress {
+  to {
+    transform: scaleX(1);
+  }
+}

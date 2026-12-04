@@ -15,6 +15,8 @@ permissions:
 
 env:
   NEXT_TELEMETRY_DISABLED: "1"
+  # Só para o CI (banco descartável). Em produção as chaves ficam nas variáveis da Vercel.
+  PAYLOAD_SECRET: ci-somente-para-testes-nao-usar-em-producao-0000
 
 jobs:
   qualidade:
@@ -33,6 +35,17 @@ jobs:
     name: Playwright + axe (desktop e celular)
     runs-on: ubuntu-latest
     needs: qualidade
+    # O build lê os artigos do banco (páginas estáticas). Mesmas credenciais do banco local (scripts/db-local.ts).
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: armadura
+          POSTGRES_PASSWORD: armadura-local
+          POSTGRES_DB: armadura
+        ports: ["54329:5432"]
+        options: >-
+          --health-cmd "pg_isready -U armadura" --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -40,6 +53,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: npx payload migrate
+      - run: npm run seed:publicado
       - run: npx playwright install --with-deps chromium
       - run: npm run build
       - run: npm run test:e2e
@@ -54,6 +69,17 @@ jobs:
     name: Lighthouse ≥ 95 e orçamento de JS
     runs-on: ubuntu-latest
     needs: qualidade
+    # O build lê os artigos do banco (páginas estáticas). Mesmas credenciais do banco local (scripts/db-local.ts).
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: armadura
+          POSTGRES_PASSWORD: armadura-local
+          POSTGRES_DB: armadura
+        ports: ["54329:5432"]
+        options: >-
+          --health-cmd "pg_isready -U armadura" --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -61,6 +87,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: npx payload migrate
+      - run: npm run seed:publicado
       # Build "indexável" só para medir SEO de verdade; este build não é publicado.
       - run: npm run build
         env:

@@ -12,8 +12,14 @@ Requisitos: Node.js ≥ 24.15 e npm.
 
 ```bash
 npm install
-npm run dev          # http://localhost:3000
+npm run db                 # banco Postgres local (deixe este terminal aberto; sem Docker)
+npx payload migrate        # cria as tabelas (só na primeira vez ou quando houver migração nova)
+npm run seed:publicado     # categorias, tags e os 3 artigos iniciais, publicados
+npm run dev                # http://localhost:3000 · painel em http://localhost:3000/admin
 ```
+
+No primeiro acesso ao `/admin`, o próprio painel pede para criar o usuário administrador. O seed nunca cria
+contas.
 
 | Comando            | O que faz                                                                                  |
 | ------------------ | ------------------------------------------------------------------------------------------ |
@@ -22,6 +28,8 @@ npm run dev          # http://localhost:3000
 | `npm run test`     | Testes unitários (Vitest)                                                                  |
 | `npm run test:e2e` | Playwright + axe contra o build de produção (local usa o Microsoft Edge instalado)         |
 | `npm run lhci`     | Lighthouse CI (no Windows: `CHROME_PATH` apontando para o `msedge.exe`)                    |
+| `npm run db`       | Postgres 17 local embutido (dados em `.data/`, fora do git)                                |
+| `npm run seed`     | Grava categorias, tags e artigos iniciais como rascunho (`seed:publicado` publica)         |
 | `npm run tokens`   | Regenera `styles/tokens.css` a partir de `styles/tokens.json`                              |
 
 ## Onde está cada coisa
@@ -31,9 +39,10 @@ npm run dev          # http://localhost:3000
 | `app/`               | Rotas (Next.js App Router)                                                               |
 | `components/`        | Design system "Forja" (sem lógica de domínio) · catálogo em `components/CATALOGO.md`     |
 | `features/<x>/`      | Módulos: blog, books, videos, app-showcase, newsletter, premium, shop, search, community |
-| `services/`          | Adaptadores (hoje: dados de exemplo; S2: Payload). Só `app/` importa daqui               |
+| `services/`          | Adaptadores: Payload (blog) e dados de exemplo (livros, vídeos, app). Só `app/` importa  |
 | `content/sample/`    | Dados de exemplo da S1 (títulos reais das pautas, nada inventado)                        |
-| `cms/`               | Schema do Payload (S2)                                                                   |
+| `cms/`               | Schema do Payload: coleções, blocos do editor, acesso, hooks de revalidação              |
+| `content/articles/`  | Artigos iniciais (pauta de dezembro) gravados pelo seed · `migrations/`: banco           |
 | `lib/`               | Utilitários puros: tokens, SEO, segurança, configuração                                  |
 | `styles/tokens.json` | **Fonte única** de cores, raios, fontes e movimento (mesmas do app Android)              |
 | `tests/`             | e2e (Playwright) e unitários transversais                                                |

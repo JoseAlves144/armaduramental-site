@@ -7,7 +7,11 @@
  * baixo porque o site não exibe HTML enviado por usuários. Ver docs/01-ARQUITETURA.md §7.
  *
  * Cada novo domínio externo (YouTube na S4, analytics na S3) entra aqui, com teste.
+ *
+ * Área "admin" (painel do Payload, só a equipe, sempre fora do Google): mesmas regras, mais as imagens do
+ * Vercel Blob (miniaturas carregadas direto do armazenamento) e workers em blob: (editor de código do painel).
  */
+const BLOB_STORAGE = "https://*.public.blob.vercel-storage.com";
 
 export interface Header {
   key: string;
@@ -17,15 +21,18 @@ export interface Header {
 export interface SecurityOptions {
   isDev: boolean;
   indexable: boolean;
+  area?: "site" | "admin";
 }
 
-export function buildCsp({ isDev }: Pick<SecurityOptions, "isDev">): string {
+export function buildCsp({ isDev, area = "site" }: Pick<SecurityOptions, "isDev" | "area">): string {
+  const admin = area === "admin";
   const directives: Record<string, string[]> = {
     "default-src": ["'self'"],
     // 'unsafe-eval' só em desenvolvimento: o React usa eval para reconstruir stacks de erro.
     "script-src": ["'self'", "'unsafe-inline'", ...(isDev ? ["'unsafe-eval'"] : [])],
     "style-src": ["'self'", "'unsafe-inline'"],
-    "img-src": ["'self'", "data:", "blob:"],
+    "img-src": ["'self'", "data:", "blob:", ...(admin ? [BLOB_STORAGE] : [])],
+    ...(admin ? { "worker-src": ["'self'", "blob:"] } : {}),
     "font-src": ["'self'"],
     "connect-src": ["'self'", ...(isDev ? ["ws:"] : [])],
     "frame-src": ["'none'"],

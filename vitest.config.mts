@@ -6,6 +6,6 @@ export default defineConfig({
   resolve: { tsconfigPaths: true },
   test: {
     environment: "jsdom",
-    include: ["{app,components,features,lib,scripts,services,tests/unit}/**/*.test.{ts,tsx}"],
+    include: ["{app,cms,components,content,features,lib,scripts,services,tests/unit}/**/*.test.{ts,tsx}"],
   },
 });

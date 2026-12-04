@@ -1,4 +1,5 @@
 import type { Attribute } from "@/types/attribute";
+import type { RichTextDocument } from "./rich-text";
 
 /** Domínio do blog: tipos e regras puras (sem Next.js nem CMS). Doc 05 §2. */
 
@@ -12,7 +13,30 @@ export interface CategoryWithCount extends Category {
   articleCount: number;
 }
 
-/** Ilustração de capa gerada em SVG até existirem imagens reais no CMS (S2). */
+export interface CategoryDetail extends CategoryWithCount {
+  description?: string;
+}
+
+export interface Tag {
+  slug: string;
+  name: string;
+}
+
+export interface Author {
+  slug: string;
+  name: string;
+  role?: string;
+  bio?: string;
+}
+
+export interface ImageAsset {
+  url: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+/** Ilustração de capa gerada em SVG (padrão das artes do Instagram). Uma imagem do CMS, se houver, a substitui. */
 export type CoverMotif = "curve" | "battery" | "year" | "shield" | "trigger";
 
 export interface ArticleSummary {
@@ -23,7 +47,31 @@ export interface ArticleSummary {
   /** Data ISO "AAAA-MM-DD". */
   publishedAt: string;
   readingMinutes: number;
-  cover: { motif: CoverMotif };
+  cover: { motif: CoverMotif; image?: ImageAsset };
+  tags?: Tag[];
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+/** Artigo completo (página do artigo). */
+export interface Article extends ArticleSummary {
+  id: string;
+  /** Última atualização de CONTEÚDO informada pela equipe ("Atualizado em"). */
+  contentUpdatedAt?: string;
+  /** Última alteração de qualquer tipo (lastmod do sitemap). ISO completo. */
+  modifiedAt: string;
+  author: Author;
+  tags: Tag[];
+  body: RichTextDocument;
+  faq: FaqItem[];
+  references: string[];
+  /** Slugs escolhidos à mão no painel; vazio = automático. */
+  manualRelatedSlugs: string[];
+  sourceInstagramUrl?: string;
+  seo: { title?: string; description?: string; noindex: boolean };
 }
 
 /**

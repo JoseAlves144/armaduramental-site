@@ -27,3 +27,35 @@ describe("JSON-LD", () => {
     expect(data.sameAs).toEqual(["https://www.instagram.com/armaduramental/"]);
   });
 });
+
+describe("JSON-LD do artigo", () => {
+  it("BlogPosting liga o autor e a organização editora", async () => {
+    const { articleJsonLd } = await import("./json-ld");
+    const data = articleJsonLd(
+      { url: "https://x.test" },
+      {
+        url: "https://x.test/blog/habitos/a",
+        title: "T",
+        description: "D",
+        imageUrl: "https://x.test/img.png",
+        publishedAt: "2026-12-07",
+        modifiedAt: "2026-12-08T10:00:00.000Z",
+        authorName: "Autor",
+        section: "Hábitos",
+        keywords: [],
+      },
+    );
+    expect(data).toMatchObject({
+      "@type": "BlogPosting",
+      author: { "@type": "Person", name: "Autor" },
+      publisher: { "@id": "https://x.test/#organizacao" },
+    });
+    expect(data).not.toHaveProperty("keywords");
+  });
+
+  it("FAQPage só existe com perguntas", async () => {
+    const { faqJsonLd } = await import("./json-ld");
+    expect(faqJsonLd([])).toBeNull();
+    expect(faqJsonLd([{ question: "P?", answer: "R" }])?.mainEntity).toHaveLength(1);
+  });
+});

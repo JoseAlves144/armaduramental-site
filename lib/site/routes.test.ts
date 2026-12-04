@@ -6,7 +6,8 @@ describe("rotas publicadas", () => {
     ["/", true],
     ["/#conteudo", true],
     ["/design-system", true],
-    ["/blog", false],
-    ["/blog/habitos/66-dias", false],
+    ["/blog", true],
+    ["/sobre", false],
+    ["/blog/habitos/66-dias", true],
   ])("%s → %s", (href, live) => expect(isLiveRoute(href)).toBe(live));
 });

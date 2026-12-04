@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Badge } from "@/components/ui/Badge";
 import { Card, CardBody, CardMedia, CardMeta, CardTitle } from "@/components/ui/Card";
 import { cn } from "@/lib/ui/cn";
@@ -9,7 +10,17 @@ export function ArticleCard({ article, featured = false }: { article: ArticleSum
   return (
     <Card className="h-full">
       <CardMedia className={featured ? "aspect-video" : "aspect-[21/9]"}>
-        <ArticleCover motif={article.cover.motif} className="size-full" />
+        {article.cover.image ? (
+          <Image
+            src={article.cover.image.url}
+            alt={article.cover.image.alt}
+            fill
+            sizes={featured ? "(min-width: 1024px) 680px, 100vw" : "(min-width: 1024px) 480px, 100vw"}
+            className="object-cover"
+          />
+        ) : (
+          <ArticleCover motif={article.cover.motif} className="size-full" />
+        )}
       </CardMedia>
       <CardBody>
         <Badge>

@@ -138,5 +138,18 @@ armadura-mental/
 
 ## 8. Ambientes
 
-`local` (Postgres em Docker ou Neon branch) → `preview` (cada PR) → `produção`. O banco de preview é uma
+`local` (Postgres 17 embutido via `npm run db`, sem Docker; porta 54329) → `preview` (cada PR) → `produção`. O banco de preview é uma
 _branch_ do Neon, para testar migrações sem tocar nos dados reais.
+
+## 9. Como ficou na S2 (implementado)
+
+- **Dois layouts raiz:** `app/(site)` (site, via `app/_shared/SiteDocument.tsx`) e `app/(payload)` (painel). A 404
+  global fica em `app/global-not-found.tsx` (`experimental.globalNotFound`).
+- **Banco:** Payload + `@payloadcms/db-postgres` com migrações versionadas (`migrations/`, `push: false`). Em produção
+  as migrações rodam na inicialização (`prodMigrations`). Imagens: disco local ou Vercel Blob quando houver token.
+- **Cache:** `services/payload/blog.ts` usa `'use cache'` + `cacheTag("articles")` + `cacheLife("max")`. Ao salvar
+  no painel, o hook chama `revalidateTag("articles", "max")` e blog, Home, sitemap e RSS se refazem.
+- **Rotas dinâmicas:** com Cache Components, `generateStaticParams` precisa devolver ao menos um item; com o banco
+  vazio usamos o parâmetro reserva `_` (vira 404). Por isso `_`, `pagina` e `previa` são slugs proibidos no painel.
+- **Prévia de rascunho:** `/previa/artigos/[id]`, dinâmica, confere o login do painel pelos cookies; fora dele, 404.
+- **Redirecionamentos:** coleção no painel, consultada antes da 404 do blog (vale na hora, sem novo deploy).

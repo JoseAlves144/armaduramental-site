@@ -21,15 +21,27 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "lhci": "lhci autorun",
-    "check": "npm run tokens:check && npm run lint && npm run typecheck && npm run format:check && npm run test"
+    "check": "npm run tokens:check && npm run lint && npm run typecheck && npm run format:check && npm run test",
+    "payload": "payload",
+    "db": "node scripts/db-local.ts",
+    "seed": "payload run scripts/seed.ts",
+    "seed:publicado": "node scripts/run-with-env.ts SEED_PUBLICAR=1 -- payload run scripts/seed.ts"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.0",
     "@fontsource/sora": "^5.3.0",
+    "@payloadcms/db-postgres": "3.94.2",
+    "@payloadcms/next": "3.94.2",
+    "@payloadcms/richtext-lexical": "3.94.2",
+    "@payloadcms/storage-vercel-blob": "3.94.2",
+    "@payloadcms/translations": "3.94.2",
+    "graphql": "16.15.0",
     "lucide-react": "^1.87.0",
     "next": "16.5.0",
+    "payload": "3.94.2",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "sharp": "0.35.6"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
@@ -42,6 +54,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^6.3.1",
+    "embedded-postgres": "17.12.0-beta.19",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
     "eslint-plugin-boundaries": "^7.4.5",
@@ -51,5 +64,8 @@
     "tailwindcss": "4.3.3",
     "typescript": "^5",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "happy-dom": "^21.0.4"
   }
 }

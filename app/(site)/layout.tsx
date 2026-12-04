@@ -1,20 +1,34 @@
-import { SiteFooter } from "@/components/layout/SiteFooter";
-import { SiteHeader } from "@/components/layout/SiteHeader";
-import { SkipLink } from "@/components/layout/SkipLink";
-import { getCopyrightYear } from "@/lib/site/build-info";
+import type { Metadata, Viewport } from "next";
 import { site } from "@/lib/site/config";
-import { footerColumns, primaryAction, primaryNav } from "@/lib/site/navigation";
+import { SiteDocument } from "../_shared/SiteDocument";
 
-/** Moldura das páginas públicas. Antes do lançamento, na produção, as páginas se mostram sem moldura. */
-export default async function SiteLayout({ children }: LayoutProps<"/">) {
-  if (!site.showFullSite) return children;
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: { default: `${site.name} — ${site.tagline}`, template: `%s — ${site.name}` },
+  description: site.description,
+  applicationName: site.name,
+  alternates: { canonical: "/", types: { "application/rss+xml": "/rss.xml" } },
+  robots: site.indexable ? { index: true, follow: true } : { index: false, follow: false },
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    siteName: site.name,
+    title: `${site.name} — ${site.tagline}`,
+    description: site.description,
+    url: "/",
+  },
+  twitter: { card: "summary_large_image" },
+};
 
-  return (
-    <>
-      <SkipLink />
-      <SiteHeader siteName={site.name} nav={primaryNav} action={primaryAction} />
-      {children}
-      <SiteFooter siteName={site.name} columns={footerColumns(site.social)} year={await getCopyrightYear()} />
-    </>
-  );
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#0B0E17" },
+    { media: "(prefers-color-scheme: light)", color: "#F2F4FA" },
+  ],
+  colorScheme: "dark light",
+};
+
+/** Layout raiz do site público. O painel do CMS tem o próprio layout raiz em app/(payload). */
+export default function SiteLayout({ children }: LayoutProps<"/">) {
+  return <SiteDocument>{children}</SiteDocument>;
 }

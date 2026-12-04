@@ -1,91 +1,16 @@
 /**
- * DADOS DE EXEMPLO para a S1 (Home navegável antes do CMS). Na S2 o Payload passa a ser a fonte.
+ * DADOS DE EXEMPLO de livros, vídeos e recursos do app até essas coleções entrarem no CMS (S4/S5).
  *
  * Nada aqui é inventado como fato:
- * - Artigos e vídeos: títulos reais da pauta (ArmaduraMental-Marca/02_Blog/PAUTA.md e 03_Youtube/PAUTA.md),
- *   ainda não publicados; datas = datas planejadas; resumos seguem a lista de referências verificadas.
+ * - Vídeos: títulos reais da pauta (ArmaduraMental-Marca/03_Youtube/PAUTA.md), ainda não gravados.
+ * - Artigos: saíram daqui na S2 (agora no Payload; texto inicial em content/articles).
  * - Livros: lista "Livros" de ArmaduraMental-Marca/08_Documentacao/REFERENCIAS-VERIFICADAS.md.
  * - Recursos do app: funcionalidades que já existem no app Android v1.0.
  * Este conteúdo só aparece em ambiente local e nas prévias: a produção mostra "em construção" até a S3.
  */
 import type { AppFeature } from "@/features/app-showcase/domain/app-feature";
-import type { ArticleSummary, Category } from "@/features/blog/domain/article";
 import type { BookSummary } from "@/features/books/domain/book";
 import type { VideoSummary } from "@/features/videos/domain/video";
-
-export const sampleCategories: Category[] = [
-  { slug: "disciplina", name: "Disciplina", attribute: "disciplina" },
-  { slug: "habitos", name: "Hábitos", attribute: "disciplina" },
-  { slug: "produtividade", name: "Produtividade", attribute: "foco" },
-  { slug: "saude", name: "Saúde", attribute: "forca" },
-  { slug: "carreira", name: "Carreira", attribute: "carisma" },
-  { slug: "tecnologia", name: "Tecnologia", attribute: "inteligencia" },
-  { slug: "ia", name: "IA", attribute: "inteligencia" },
-  { slug: "psicologia", name: "Psicologia", attribute: "inteligencia" },
-  { slug: "leitura", name: "Leitura", attribute: "inteligencia" },
-  { slug: "financas", name: "Finanças", attribute: "carisma" },
-  { slug: "gamificacao", name: "Gamificação", attribute: "espirito" },
-  { slug: "estudos", name: "Estudos", attribute: "foco" },
-];
-
-const category = (slug: string): Category => {
-  const found = sampleCategories.find((c) => c.slug === slug);
-  if (!found) throw new Error(`Categoria de exemplo inexistente: ${slug}`);
-  return found;
-};
-
-export const sampleArticles: ArticleSummary[] = [
-  {
-    slug: "quanto-tempo-leva-para-formar-um-habito",
-    title: "Quanto tempo leva para formar um hábito? O que o estudo dos 66 dias realmente mostra",
-    excerpt:
-      "O famoso “21 dias” é mito. Um estudo da University College London encontrou média de 66 dias, com enorme variação entre as pessoas. E perder um dia isolado não zerou nada.",
-    category: category("habitos"),
-    publishedAt: "2026-12-07",
-    readingMinutes: 9,
-    cover: { motif: "curve" },
-  },
-  {
-    slug: "forca-de-vontade-acaba",
-    title: "Força de vontade acaba? O que a ciência revisou sobre autocontrole",
-    excerpt:
-      "A ideia de que o autocontrole funciona como uma bateria não se replicou bem em testes com vários laboratórios. O que isso muda na forma de construir hábitos.",
-    category: category("psicologia"),
-    publishedAt: "2026-12-14",
-    readingMinutes: 8,
-    cover: { motif: "battery" },
-  },
-  {
-    slug: "por-que-as-resolucoes-de-ano-novo-falham",
-    title: "Por que as resoluções de ano-novo falham, e o que fazer no lugar",
-    excerpt:
-      "Pesquisadores da Wharton chamam de efeito recomeço a força das datas marcantes. Ela explica o pico de janeiro; a falta de sistema explica a queda de fevereiro.",
-    category: category("disciplina"),
-    publishedAt: "2026-12-21",
-    readingMinutes: 7,
-    cover: { motif: "year" },
-  },
-  {
-    slug: "protocolo-de-30-dias-como-criar-3-habitos",
-    title: "Protocolo de 30 dias: como criar 3 hábitos em janeiro (guia completo)",
-    excerpt:
-      "Três hábitos, um dia mínimo para cada um e registro diário. O guia completo do Protocolo 2027, com o que fazer quando você falhar.",
-    category: category("habitos"),
-    publishedAt: "2026-12-28",
-    readingMinutes: 12,
-    cover: { motif: "shield" },
-  },
-  {
-    slug: "intencoes-de-implementacao-quando-entao",
-    title: "Intenções de implementação: o método “quando… então…”",
-    excerpt:
-      "Planos do tipo “quando X, então Y” têm efeito consistente em dezenas de estudos. Como escrever os seus e prender cada hábito a um gatilho.",
-    category: category("produtividade"),
-    publishedAt: "2027-01-04",
-    readingMinutes: 6,
-    cover: { motif: "trigger" },
-  },
-];
 
 export const sampleBooks: BookSummary[] = [
   {

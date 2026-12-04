@@ -22,6 +22,15 @@ describe("buildCsp", () => {
   it("não carrega fontes de terceiros (fontes são self-hosted)", () => {
     expect(buildCsp({ isDev: false })).toContain("font-src 'self'");
   });
+
+  it("só o painel aceita imagens do Vercel Blob e workers; nenhum dos dois libera eval", () => {
+    const site = buildCsp({ isDev: false });
+    const admin = buildCsp({ isDev: false, area: "admin" });
+    expect(site).not.toContain("blob.vercel-storage.com");
+    expect(admin).toContain("img-src 'self' data: blob: https://*.public.blob.vercel-storage.com");
+    expect(admin).toContain("worker-src 'self' blob:");
+    expect(admin).not.toContain("unsafe-eval");
+  });
 });
 
 describe("buildSecurityHeaders", () => {

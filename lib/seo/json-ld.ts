@@ -68,3 +68,49 @@ export function serializeJsonLd(data: JsonLd | JsonLd[]): string {
     (char) => `${BACKSLASH}u${char.charCodeAt(0).toString(16).padStart(4, "0")}`,
   );
 }
+
+export interface ArticleJsonLdInput {
+  url: string;
+  title: string;
+  description: string;
+  imageUrl: string;
+  publishedAt: string;
+  modifiedAt: string;
+  authorName: string;
+  section: string;
+  keywords: string[];
+}
+
+/** BlogPosting (doc 06 §2): autor, datas, imagem e editor (a organização). */
+export function articleJsonLd(site: Pick<SiteConfig, "url">, input: ArticleJsonLdInput): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${input.url}#artigo`,
+    mainEntityOfPage: input.url,
+    headline: input.title,
+    description: input.description,
+    image: [input.imageUrl],
+    datePublished: input.publishedAt,
+    dateModified: input.modifiedAt,
+    inLanguage: "pt-BR",
+    articleSection: input.section,
+    ...(input.keywords.length ? { keywords: input.keywords.join(", ") } : {}),
+    author: { "@type": "Person", name: input.authorName },
+    publisher: { "@id": `${site.url}/#organizacao` },
+  };
+}
+
+/** FAQPage só quando o FAQ está visível na página (regra do Google, doc 06). */
+export function faqJsonLd(items: { question: string; answer: string }[]): JsonLd | null {
+  if (items.length === 0) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
+}

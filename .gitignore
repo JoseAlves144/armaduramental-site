@@ -48,3 +48,6 @@ next-env.d.ts
 
 # respostas de rodada (comunicação local com o fundador, fora do repositório)
 /Respostas
+
+# banco local (scripts/db-local.ts)
+/.data

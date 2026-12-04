@@ -59,13 +59,15 @@ const boundariesConfig = {
           allow(["feature"], ["component", "lib", "hooks", "types"]),
           allow(["component"], ["component", "lib", "hooks", "types"]),
           allow(["service"], ["service", "feature", "content", "lib", "types"]),
-          // Dados de exemplo usam os tipos dos domínios.
-          allow(["content"], ["content", "feature", "types"]),
-          allow(["cms"], ["cms", "lib", "types"]),
+          // Conteúdo inicial usa os tipos dos domínios e os construtores puros de lib/ (editor, referências).
+          allow(["content"], ["content", "feature", "lib", "types"]),
+          // O CMS aplica regras do domínio (tempo de leitura, limite de blocos) ao salvar.
+          allow(["cms"], ["cms", "feature", "lib", "types"]),
           // styles/ só contém dados (tokens.json); lib/design-tokens é quem os lê.
           allow(["lib"], ["lib", "types", "styles"]),
           allow(["hooks"], ["hooks", "lib", "types"]),
-          allow(["scripts"], ["lib"]),
+          // scripts/seed.ts grava o conteúdo inicial (content/) no CMS.
+          allow(["scripts"], ["lib", "content"]),
           allow(["tests"], ["app", "feature", "component", "service", "cms", "lib", "hooks", "types", "scripts"]),
         ],
       },
@@ -96,6 +98,10 @@ const eslintConfig = defineConfig([
     ".lighthouseci/**",
     "playwright-report/**",
     "test-results/**",
+    // Gerados pelo Payload (migrations:create, generate:types, generate:importmap): não editar à mão.
+    "migrations/2*",
+    "types/payload-types.ts",
+    "app/(payload)/admin/importMap.js",
   ]),
 ]);
 
