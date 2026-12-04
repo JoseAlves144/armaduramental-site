@@ -1,0 +1,9 @@
+.next
+node_modules
+.lighthouseci
+playwright-report
+test-results
+package-lock.json
+styles/tokens.css
+docs/preview
+Respostas

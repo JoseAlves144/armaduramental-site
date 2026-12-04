@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Armadura Mental — Prévia do site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calmo, firme, técnico — mestre de armas, não palestrante
+   IDEA: a forja; a página é uma placa de armadura polida sobre a noite
+   PICTURE: o brasão (elmo do perfil do Instagram) grande e quase invisível atrás do hero + barra de progresso
+   COLOUR and TYPE: Night/Midnight/Steel, Ivory, um único dourado por seção; Sora + Inter + Cormorant (iguais às artes)
+   LAYOUT: Home real em alta fidelidade no topo; abaixo, tokens e componentes do design system "Forja" */
+:root{
+  --abyss:#06080E;--night:#0B0E17;--midnight:#121726;--slate:#1A2035;--steel:#283050;
+  --mist:#8A93B0;--ivory:#F2F4FA;--gold:#E8B95A;--gold-deep:#6B4E1A;--aether:#3DD9C1;--arcane:#8B7CF6;--crimson:#FF6B7A;
+  --ease:cubic-bezier(.2,.8,.2,1);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--night);color:var(--ivory);font:17px/1.7 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(20px,4vw)}
+.band{padding:clamp(56px,8vw,96px) 0;border-top:1px solid rgba(255,255,255,.06)}
+.muted{color:var(--mist)}
+.tag{align-self:flex-start;font:600 12px/1 Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--mist);border:1px solid var(--steel);border-radius:999px;padding:6px 10px;display:inline-block;white-space:nowrap}
+.note{font-size:13px;color:var(--mist);margin:0 0 18px}
+
+/* header */
+header{position:sticky;top:0;z-index:5;background:rgba(11,14,23,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav{display:flex;align-items:center;gap:24px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font:700 15px Sora;letter-spacing:.04em;text-decoration:none;white-space:nowrap}
+.brand svg{width:26px;height:30px;flex:none}
+.links{display:flex;gap:22px;margin-left:auto;font-size:15px;color:var(--mist)}
+.links a{text-decoration:none}.links a:hover{color:var(--ivory)}
+@media(max-width:860px){.links{display:none}.nav .btn{margin-left:auto}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:12px;font:600 15px Inter;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .12s var(--ease),background .12s var(--ease);white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.primary{background:var(--gold);color:var(--night)}.primary:hover{background:#f0c870}
+.secondary{border-color:var(--steel);color:var(--ivory);background:transparent}.secondary:hover{background:var(--slate)}
+.ghost{color:var(--mist);background:none}.ghost:hover{color:var(--ivory)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:clamp(72px,11vw,140px) 0 clamp(56px,8vw,96px);background:radial-gradient(1200px 600px at 80% 0%,#141a2c 0%,var(--night) 60%)}
+.hero .crest{position:absolute;right:-4vw;top:50%;transform:translateY(-50%);width:min(52vw,560px);opacity:.07;pointer-events:none}
+.hero h1{font-size:clamp(40px,6.4vw,72px);letter-spacing:-.02em;max-width:13ch}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{font-size:clamp(17px,1.6vw,20px);color:var(--mist);max-width:46ch;margin:24px 0 36px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.bar{height:3px;background:rgba(255,255,255,.08);border-radius:3px;margin-top:56px;max-width:420px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--aether);border-radius:3px;animation:fill 1.6s .3s var(--ease) forwards}
+@keyframes fill{to{width:37%}}
+.barlabel{font-size:13px;color:var(--mist);margin-top:10px}
+@media(prefers-reduced-motion:reduce){.bar i{animation:none;width:37%}}
+
+/* grids */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media(max-width:760px){.three{grid-template-columns:minmax(0,1fr)}}
+.pillar h3{font-size:20px;margin:14px 0 8px}
+.pillar p{margin:0;color:var(--mist);font-size:16px}
+.num{font:600 14px Sora;color:var(--gold)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:32px;flex-wrap:wrap}
+.head h2{font-size:clamp(26px,3vw,36px)}
+
+/* cards */
+.card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--steel);border-radius:18px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:background .12s var(--ease),border-color .12s var(--ease)}
+.card:hover{border-color:#3a4570;background:var(--slate)}
+.cover{aspect-ratio:16/9;background:var(--midnight);position:relative;display:grid;place-items:center}
+.cover svg{width:80%;height:80%}
+.card .body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:20px}
+.meta{font-size:13px;color:var(--mist)}
+.articles{display:grid;grid-template-columns:1.4fr 1fr;gap:24px}
+.articles .side{display:grid;gap:24px}
+.articles .side .cover{aspect-ratio:21/9}
+@media(max-width:860px){.articles{grid-template-columns:minmax(0,1fr)}}
+
+/* chips row */
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;gap:10px;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--steel);border-radius:12px;text-decoration:none;font-size:15px}
+.chip b{font:600 11px Inter;letter-spacing:.08em;color:var(--mist)}
+.chip:hover{background:var(--slate)}
+
+/* books */
+.shelf{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.book{flex:0 0 170px;scroll-snap-align:start}
+.book .c{aspect-ratio:2/3;border-radius:8px;border:1px solid var(--steel);background:linear-gradient(160deg,var(--slate),var(--abyss));display:flex;align-items:end;padding:14px;font:600 15px/1.2 Sora}
+.book p{margin:10px 0 0;font-size:14px;color:var(--mist);line-height:1.4}
+
+/* app + newsletter */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.phone{justify-self:center;width:230px;aspect-ratio:9/19;border-radius:36px;border:1px solid var(--steel);background:linear-gradient(180deg,var(--midnight),var(--abyss));padding:22px 16px;display:flex;flex-direction:column;gap:12px}
+.phone .lvl{font:600 12px Inter;color:var(--mist);letter-spacing:.08em}
+.stat{display:grid;grid-template-columns:40px 1fr;gap:8px;align-items:center;font:600 11px Inter;color:var(--mist)}
+.stat span{height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}
+.stat span i{display:block;height:100%;background:linear-gradient(90deg,var(--arcane),var(--gold))}
+ul.feat{list-style:none;padding:0;margin:24px 0 32px;display:grid;gap:14px}
+ul.feat li{display:grid;grid-template-columns:22px 1fr;gap:12px;color:var(--mist)}
+ul.feat li b{color:var(--ivory);font-weight:600}
+.news{background:var(--midnight);border:1px solid var(--steel);border-radius:24px;padding:clamp(28px,5vw,56px)}
+.news blockquote{font:italic 500 clamp(24px,3vw,32px)/1.25 "Cormorant Garamond",serif;margin:0 0 12px}
+form.inline{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.field{display:grid;gap:6px;flex:1 1 260px}
+label{font:500 14px Inter}
+input[type=email],input[type=text]{min-height:48px;padding:0 16px;border-radius:12px;border:1px solid var(--steel);background:var(--night);color:var(--ivory);font:16px Inter;width:100%}
+input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.err input{border-color:var(--crimson)}.err small{color:var(--crimson)}
+.check{display:flex;gap:10px;align-items:start;font-size:14px;color:var(--mist);margin-top:14px}
+.check input{width:20px;height:20px;accent-color:var(--gold);margin-top:3px}
+#msg{min-height:24px;font-size:14px;margin-top:10px}
+
+/* final + footer */
+.final{text-align:center}.final h2{font-size:clamp(30px,4vw,48px);margin-bottom:28px}
+footer{background:var(--abyss);padding:64px 0 32px;font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.cols h4{font:600 13px Inter;color:var(--ivory);margin:0 0 12px}
+.cols a{display:block;color:var(--mist);text-decoration:none;padding:4px 0}.cols a:hover{color:var(--ivory)}
+@media(max-width:760px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sign{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255,255,.06);color:var(--mist);font-size:14px}
+
+/* design system section */
+.ds{background:var(--abyss)}
+.ds h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:12px}
+.ds h3{font-size:18px;margin:48px 0 18px}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.sw{border:1px solid var(--steel);border-radius:12px;overflow:hidden;background:var(--night)}
+.sw div{height:64px}
+.sw p{margin:0;padding:10px 12px;font-size:13px;line-height:1.4}
+.sw code{color:var(--mist);font-size:12px}
+.type>div{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.type small{color:var(--mist);font-size:13px}
+@media(max-width:600px){.type>div{grid-template-columns:minmax(0,1fr)}}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.alerts{display:grid;gap:10px;max-width:640px}
+.alert{border:1px solid;border-radius:12px;padding:12px 16px;font-size:15px}
+.a-info{border-color:var(--steel);background:var(--midnight)}
+.a-ok{border-color:rgba(61,217,193,.4);background:rgba(61,217,193,.08)}
+.a-warn{border-color:rgba(232,185,90,.4);background:rgba(232,185,90,.08)}
+.a-err{border-color:rgba(255,107,122,.45);background:rgba(255,107,122,.08)}
+.spacing{display:flex;gap:14px;align-items:end;flex-wrap:wrap}
+.spacing div{background:var(--steel);border-radius:4px}
+.spacing span{display:block;font-size:12px;color:var(--mist);margin-top:6px;text-align:center}
+</style>
+</head>
+<body>
+<a href="#home" class="btn ghost" style="position:absolute;left:-9999px" onfocus="this.style.left='8px'" onblur="this.style.left='-9999px'">Pular para o conteúdo</a>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home" aria-label="Armadura Mental, início"><svg viewBox="0 0 100 118" aria-hidden="true"><use href="#helm"/></svg>ARMADURA MENTAL</a>
+    <nav class="links" aria-label="Principal"><a href="#artigos">Blog</a><a href="#livros">Biblioteca</a><a href="#videos">Vídeos</a><a href="#app">Aplicativo</a><a href="#ds">Design system</a></nav>
+    <a class="btn primary" href="#newsletter">Protocolo gratuito</a>
+  </div>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="helm" viewBox="0 0 100 118">
+    <path d="M50 4 L92 18 V58 C92 86 72 104 50 114 C28 104 8 86 8 58 V18 Z" fill="none" stroke="#E8B95A" stroke-width="3.5"/>
+    <path d="M50 26 C63 26 71 36 71 51 V74 C71 81 67 86 61 89 L58 78 C57 75 55 74 53 74 V60 C57 58 62 58 66 59 L66 53 C60 51 55 51 50 52 C45 51 40 51 34 53 L34 59 C38 58 43 58 47 60 V74 C45 74 43 75 42 78 L39 89 C33 86 29 81 29 74 V51 C29 36 37 26 50 26 Z" fill="#E8B95A"/>
+  </symbol>
+</svg>
+
+<main id="home">
+  <section class="hero">
+    <svg class="crest" viewBox="0 0 100 118" aria-hidden="true"><use href="#helm"/></svg>
+    <div class="wrap">
+      <h1>A motivação acaba. A disciplina <em>permanece.</em></h1>
+      <p>Ciência do comportamento transformada em sistemas práticos de hábito, foco e estudo. Um dia de cada vez.</p>
+      <div class="cta"><a class="btn primary" href="#newsletter">Começar o Protocolo de 30 dias</a><a class="btn ghost" href="#artigos">Ler os artigos →</a></div>
+      <div class="bar" role="img" aria-label="Exemplo de progresso: dia 11 de 30"><i></i></div>
+      <div class="barlabel">Dia 11 de 30 · a barra é a assinatura visual dos carrosséis</div>
+    </div>
+  </section>
+
+  <section class="band"><div class="wrap three">
+    <div class="pillar"><span class="num">Método</span><h3>Ciência, com fonte</h3><p>Cada afirmação aponta para o estudo. Quando a ciência revisou uma ideia, você fica sabendo.</p></div>
+    <div class="pillar"><span class="num">Sistema</span><h3>Pequeno o bastante para repetir</h3><p>Dia mínimo, gatilhos claros e recomeço rápido. Consistência vence intensidade.</p></div>
+    <div class="pillar"><span class="num">Progresso</span><h3>Visível, todos os dias</h3><p>Atributos, níveis e registro. Ver o avanço é o que mantém o hábito de pé.</p></div>
+  </div></section>
+
+  <section class="band" id="artigos"><div class="wrap">
+    <p class="note">Títulos reais da pauta do blog; capas, datas e tempos são ilustrativos.</p>
+    <div class="head"><h2>Últimos artigos</h2><a class="btn secondary" href="#artigos">Ver todos</a></div>
+    <div class="articles">
+      <a class="card" href="#artigos"><div class="cover"><svg viewBox="0 0 400 200" aria-hidden="true"><path d="M20 170 C120 160 160 60 380 40" fill="none" stroke="#3DD9C1" stroke-width="5" stroke-linecap="round"/><path d="M20 170 H380" stroke="#283050" stroke-width="2"/><circle cx="250" cy="72" r="8" fill="#3DD9C1"/><text x="262" y="100" fill="#8A93B0" font-size="16" font-family="Inter">66 dias (mediana)</text></svg></div>
+        <div class="body"><span class="tag">Hábitos · Disciplina +</span><h3>Quanto tempo leva para formar um hábito? O que o estudo dos 66 dias realmente mostra</h3><span class="meta">9 min de leitura</span></div></a>
+      <div class="side">
+        <a class="card" href="#artigos"><div class="cover"><svg viewBox="0 0 400 140" aria-hidden="true"><rect x="40" y="40" width="300" height="34" rx="17" fill="none" stroke="#283050" stroke-width="2"/><rect x="40" y="40" width="120" height="34" rx="17" fill="#283050"/></svg></div>
+          <div class="body"><span class="tag">Psicologia · Inteligência +</span><h3>Força de vontade acaba? O que a ciência revisou sobre autocontrole</h3><span class="meta">8 min de leitura</span></div></a>
+        <a class="card" href="#artigos"><div class="cover"><svg viewBox="0 0 400 140" aria-hidden="true"><text x="200" y="88" fill="#283050" font-size="56" font-family="Sora" font-weight="700" text-anchor="middle">2027</text></svg></div>
+          <div class="body"><span class="tag">Hábitos · Disciplina +</span><h3>Por que as resoluções de ano-novo falham, e o que fazer no lugar</h3><span class="meta">7 min de leitura</span></div></a>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <div class="head"><h2>Categorias</h2></div>
+    <div class="chips">
+      <a class="chip" href="#">Disciplina <b>DIS +</b></a><a class="chip" href="#">Hábitos <b>DIS +</b></a><a class="chip" href="#">Produtividade <b>FOC +</b></a><a class="chip" href="#">Saúde <b>FOR +</b></a><a class="chip" href="#">Leitura <b>INT +</b></a><a class="chip" href="#">IA <b>INT +</b></a><a class="chip" href="#">Carreira <b>CAR +</b></a><a class="chip" href="#">Gamificação <b>ESP +</b></a>
+    </div>
+  </div></section>
+
+  <section class="band" id="livros"><div class="wrap">
+    <div class="head"><h2>Biblioteca</h2><a class="btn secondary" href="#livros">Ver todos</a></div>
+    <div class="shelf" tabindex="0" aria-label="Livros recomendados">
+      <div class="book"><div class="c">Hábitos Atômicos</div><p>James Clear · identidade e ambiente</p></div>
+      <div class="book"><div class="c">O Poder do Hábito</div><p>Charles Duhigg · deixa, rotina, recompensa</p></div>
+      <div class="book"><div class="c">Trabalho Focado</div><p>Cal Newport · foco profundo</p></div>
+      <div class="book"><div class="c">Garra</div><p>Angela Duckworth · perseverança</p></div>
+      <div class="book"><div class="c">Meditações</div><p>Marco Aurélio · disciplina interior</p></div>
+      <div class="book"><div class="c">Em busca de sentido</div><p>Viktor Frankl · propósito</p></div>
+    </div>
+  </div></section>
+
+  <section class="band" id="app"><div class="wrap split">
+    <div>
+      <span class="tag">Aplicativo</span>
+      <h2 style="font-size:clamp(28px,3.4vw,40px);margin-top:16px">Sua disciplina, visível.</h2>
+      <ul class="feat">
+        <li><span style="color:var(--gold)">◆</span><span><b>8 atributos.</b> Cada hábito fortalece uma parte de você: Força, Foco, Inteligência…</span></li>
+        <li><span style="color:var(--gold)">◆</span><span><b>Armadura que evolui.</b> O brasão ganha camadas conforme você mantém o ritmo.</span></li>
+        <li><span style="color:var(--gold)">◆</span><span><b>Falhar não zera.</b> Um dia perdido não apaga o progresso.</span></li>
+      </ul>
+      <div class="row"><button class="btn secondary" disabled>Google Play · em breve</button><a class="btn ghost" href="#newsletter">Entrar na lista de espera →</a></div>
+    </div>
+    <div class="phone" role="img" aria-label="Ilustração da tela de status do app">
+      <svg viewBox="0 0 100 118" style="width:64px;height:76px;align-self:center" aria-hidden="true"><use href="#helm"/></svg>
+      <div class="lvl" style="text-align:center">NÍVEL 7 · ESCUDEIRO</div>
+      <div class="stat">FOR<span><i style="width:62%"></i></span></div>
+      <div class="stat">FOC<span><i style="width:48%"></i></span></div>
+      <div class="stat">INT<span><i style="width:74%"></i></span></div>
+      <div class="stat">RES<span><i style="width:35%"></i></span></div>
+      <div class="stat">ESP<span><i style="width:55%"></i></span></div>
+    </div>
+  </div></section>
+
+  <section class="band" id="newsletter"><div class="wrap">
+    <div class="news">
+      <blockquote>Uma carta por semana. Um sistema por carta.</blockquote>
+      <p class="muted" style="margin:0">Receba o Protocolo de 30 dias agora e, aos domingos, um método testado com a fonte.</p>
+      <form class="inline" id="nl" novalidate>
+        <div class="field" id="f"><label for="email">Seu melhor e-mail</label><input id="email" type="email" autocomplete="email" placeholder="voce@email.com"><small aria-live="polite"></small></div>
+        <button class="btn primary" style="align-self:end;min-height:48px">Receber o protocolo</button>
+      </form>
+      <label class="check"><input type="checkbox" id="ok"> Concordo em receber e-mails da Armadura Mental e li a Política de Privacidade. Posso sair quando quiser.</label>
+      <div id="msg" aria-live="polite"></div>
+    </div>
+  </div></section>
+
+  <section class="band final"><div class="wrap">
+    <h2>Comece hoje. Um dia mínimo já conta.</h2>
+    <a class="btn primary" href="#newsletter">Começar o protocolo</a>
+  </div></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h4>Conteúdo</h4><a href="#">Blog</a><a href="#">Categorias</a><a href="#">Biblioteca</a><a href="#">Vídeos</a><a href="#">Ferramentas</a></div>
+      <div><h4>Ecossistema</h4><a href="#">Aplicativo</a><a href="#">Newsletter</a><a href="#">Comunidade</a><a href="#">Premium</a><a href="#">Loja</a></div>
+      <div><h4>Marca</h4><a href="#">Sobre</a><a href="#">Contato</a><a href="#">Instagram</a><a href="#">YouTube</a></div>
+      <div><h4>Legal</h4><a href="#">Privacidade</a><a href="#">Termos de uso</a><a href="#">LGPD</a></div>
+    </div>
+    <div class="sign"><span>Forje sua armadura. Um dia de cada vez.</span><span>© 2026 Armadura Mental</span></div>
+  </div>
+</footer>
+
+<section class="band ds" id="ds"><div class="wrap">
+  <h2>Design system "Forja"</h2>
+  <p class="muted" style="max-width:62ch">Os mesmos tokens do app Android (Color.kt, Shape.kt) e das artes do Instagram. Detalhes em docs/04-DESIGN-SYSTEM.md.</p>
+
+  <h3>Cores</h3>
+  <div class="swatches" id="sw"></div>
+
+  <h3>Tipografia</h3>
+  <div class="type">
+    <div><small>Display · Sora 700</small><span style="font:700 clamp(32px,4vw,56px)/1.05 Sora">Forje sua armadura</span></div>
+    <div><small>H2 · Sora 600</small><span style="font:600 28px/1.2 Sora">Sistemas vencem a força de vontade</span></div>
+    <div><small>Corpo · Inter 400</small><span>Um estudo acompanhou voluntários e encontrou mediana de 66 dias, com enorme variação entre as pessoas.</span></div>
+    <div><small>Citação · Cormorant</small><span style="font:italic 500 28px/1.3 'Cormorant Garamond',serif">Forje sua armadura. Um dia de cada vez.</span></div>
+    <div><small>Etiqueta</small><span><span class="tag">Inteligência +</span></span></div>
+  </div>
+
+  <h3>Botões</h3>
+  <div class="row"><button class="btn primary">Primário</button><button class="btn secondary">Secundário</button><button class="btn ghost">Discreto →</button><button class="btn secondary" disabled>Desabilitado</button></div>
+
+  <h3>Alertas</h3>
+  <div class="alerts">
+    <div class="alert a-info">Novo artigo publicado no domingo.</div>
+    <div class="alert a-ok">Confirme no seu e-mail. A primeira carta chega no domingo.</div>
+    <div class="alert a-warn">Este conteúdo será atualizado com a nova revisão do estudo.</div>
+    <div class="alert a-err">Não conseguimos enviar agora. Tente de novo em instantes.</div>
+  </div>
+
+  <h3>Espaçamento (base 4 px)</h3>
+  <div class="spacing" id="sp"></div>
+</div></section>
+
+<script>
+{
+  const colors=[["Abyss","#06080E","rodapé"],["Night","#0B0E17","fundo"],["Midnight","#121726","cartões"],["Slate","#1A2035","hover"],["Steel","#283050","bordas"],["Mist","#8A93B0","texto 2º"],["Ivory","#F2F4FA","texto"],["Gold","#E8B95A","acento raro"],["Aether","#3DD9C1","dados"],["Arcane","#8B7CF6","XP / níveis"],["Crimson","#FF6B7A","erro"]];
+  document.getElementById('sw').innerHTML=colors.map(([n,h,u])=>`<div class="sw"><div style="background:${h}"></div><p>${n}<br><code>${h} · ${u}</code></p></div>`).join('');
+  document.getElementById('sp').innerHTML=[4,8,12,16,24,32,48,64,96].map(v=>`<div><div style="width:${v}px;height:${v}px"></div><span>${v}</span></div>`).join('');
+  const form=document.getElementById('nl'),f=document.getElementById('f'),msg=document.getElementById('msg');
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    const v=document.getElementById('email').value.trim(),ok=document.getElementById('ok').checked;
+    f.classList.remove('err');f.querySelector('small').textContent='';msg.textContent='';
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){f.classList.add('err');f.querySelector('small').textContent='Confira o e-mail digitado.';return}
+    if(!ok){msg.style.color='var(--crimson)';msg.textContent='Marque o consentimento para continuar.';return}
+    msg.style.color='var(--aether)';msg.textContent='Prévia: no site real, enviaríamos o e-mail de confirmação agora.';
+  });
+}
+</script>
+</body>
+</html>

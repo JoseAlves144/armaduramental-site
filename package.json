@@ -1,0 +1,52 @@
+{
+  "name": "armadura-mental-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Plataforma oficial Armadura Mental: blog, biblioteca, vídeos, app, newsletter, premium e loja.",
+  "engines": {
+    "node": ">=24.15"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "npm run tokens && next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "tokens": "node scripts/build-tokens.ts",
+    "tokens:check": "node scripts/build-tokens.ts --check",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "lhci": "lhci autorun",
+    "check": "npm run tokens:check && npm run lint && npm run typecheck && npm run format:check && npm run test"
+  },
+  "dependencies": {
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@lhci/cli": "^0.16.1",
+    "@playwright/test": "^1.65.2",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.0",
+    "eslint-plugin-boundaries": "^7.4.5",
+    "jsdom": "^31.0.1",
+    "prettier": "^3.10.2",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  }
+}

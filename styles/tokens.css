@@ -1,0 +1,39 @@
+/* ARQUIVO GERADO por scripts/build-tokens.ts a partir de styles/tokens.json. Não edite à mão. */
+
+@theme static {
+  --color-*: initial;
+  --color-white: #FFFFFF;
+  --color-black: #000000;
+
+  --color-abyss: #06080E;
+  --color-night: #0B0E17;
+  --color-midnight: #121726;
+  --color-slate: #1A2035;
+  --color-steel: #283050;
+  --color-mist: #8A93B0;
+  --color-ivory: #F2F4FA;
+  --color-gold: #E8B95A;
+  --color-gold-deep: #6B4E1A;
+  --color-aether: #3DD9C1;
+  --color-arcane: #8B7CF6;
+  --color-crimson: #FF6B7A;
+
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+
+  --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
+
+  --ease-forge: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --duration-hover: 120ms;
+  --duration-enter: 200ms;
+  --duration-progress: 400ms;
+
+  --container-page: 1200px;
+  --container-reading: 680px;
+}
