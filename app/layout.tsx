@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Inter, Sora } from "next/font/google";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { organizationJsonLd, websiteJsonLd } from "@/lib/seo/json-ld";
 import { site } from "@/lib/site/config";
 import "./globals.css";
 
@@ -26,21 +28,28 @@ export const metadata: Metadata = {
     type: "website",
     locale: "pt_BR",
     siteName: site.name,
-    title: site.name,
+    title: `${site.name} — ${site.tagline}`,
     description: site.description,
     url: "/",
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0B0E17",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#0B0E17" },
+    { media: "(prefers-color-scheme: light)", color: "#F2F4FA" },
+  ],
+  colorScheme: "dark light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="pt-BR" className={`${sora.variable} ${inter.variable} ${cormorant.variable} antialiased`}>
-      <body className="flex flex-col bg-night text-ivory">{children}</body>
+      <body className="flex flex-col bg-canvas text-ink">
+        {children}
+        <JsonLd data={[organizationJsonLd(site), websiteJsonLd(site)]} />
+      </body>
     </html>
   );
 }

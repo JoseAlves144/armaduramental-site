@@ -4,7 +4,7 @@
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { generateTokensCss, type DesignTokens } from "../lib/design-tokens/generate.ts";
+import { generateTokensCss, tokenNames, type DesignTokens } from "../lib/design-tokens/generate.ts";
 
 const root = new URL("../", import.meta.url);
 const jsonPath = fileURLToPath(new URL("styles/tokens.json", root));
@@ -27,5 +27,5 @@ if (process.argv.includes("--check")) {
   console.log("tokens.css em dia.");
 } else {
   writeFileSync(cssPath, css);
-  console.log(`tokens.css gerado (${Object.keys(tokens.color).length} cores).`);
+  console.log(`tokens.css gerado (${tokenNames(tokens.color).length} cores).`);
 }

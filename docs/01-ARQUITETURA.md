@@ -83,6 +83,12 @@ Regra de dependência: `app → features/ui → application → domain`; `servic
 declaradas em `domain`. O domínio não importa Next.js nem Payload, então é testável com Vitest puro, como o
 `core:engine` do app.
 
+**Raiz de composição (revisão S1):** `app/` é o único lugar que importa `services/` (via `services/index.ts`)
+e entrega os repositórios aos casos de uso das features. Assim, trocar os dados de exemplo da S1 pelo
+Payload na S2 muda um arquivo, sem tocar em features nem componentes. `content/sample/` guarda os dados de
+exemplo e só é lido por `services/sample/`. Links internos usam `components/ui/AppLink` (o lint bloqueia
+`next/link` direto), que pré-carrega apenas rotas listadas em `lib/site/routes.ts`.
+
 ## 5. Estrutura de pastas
 
 ```

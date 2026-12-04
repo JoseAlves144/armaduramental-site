@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import type { SiteConfig } from "@/lib/site/config";
 
 /** Áreas que nunca devem ser indexadas (doc 06 §2). */
-export const PRIVATE_PATHS = ["/admin", "/api/", "/membros", "/buscar"] as const;
+export const PRIVATE_PATHS = ["/admin", "/api/", "/membros", "/buscar", "/design-system"] as const;
 
 /**
  * Antes do lançamento (ou em preview) bloqueia tudo. Depois, libera o site e bloqueia só as áreas privadas.

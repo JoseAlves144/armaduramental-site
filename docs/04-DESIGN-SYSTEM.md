@@ -37,6 +37,13 @@ Mist/Night ≈ 6:1. Todos passam AA (4,5:1).
 `gold-deep`. O padrão é escuro, como o app e o feed. O claro existe para leitura longa de dia e respeita
 `prefers-color-scheme`, sem botão de troca (decisão D6).
 
+**Implementado na S1 com cores semânticas** (`theme` em `styles/tokens.json`): `canvas`, `canvas-deep`,
+`surface`, `surface-hover`, `line`, `ink`, `ink-muted`, `accent`, `on-accent`, `data`, `danger`. Cada uma
+tem valor escuro e claro; componentes usam só esses nomes, nunca a paleta crua. Os pares de texto de cada
+modo têm teste automático de contraste AA (`lib/design-tokens/generate.test.ts`). No claro, o dado
+(`aether`) vira `aether-deep` (#14574D), acrescentado à paleta porque o aether original não passa 3:1 sobre
+fundo claro.
+
 **Regra do acento (herdada do Instagram):** se tudo brilha, nada é importante. O lint de revisão de PR
 confere no máximo um elemento `gold` por seção.
 
@@ -84,8 +91,9 @@ destaque do Instagram. Base: **Lucide** (licença ISC), importando só os ícone
 
 ## 7. Componentes
 
-Cada componente fica documentado em `components/<nome>/README.md` com: propósito, variantes, estados,
-acessibilidade e **equivalente no app** (para reaproveitar no Android).
+Os componentes estão documentados num catálogo único, `components/CATALOGO.md` (revisão S1: um arquivo
+em vez de um README por componente, mais fácil de manter), com propósito, variantes, estados,
+acessibilidade e **equivalente no app**. A vitrine viva é a página interna `/design-system`.
 
 | Componente                                                                         | Variantes                                                                                              | Equivalente no app                          |
 | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------- |

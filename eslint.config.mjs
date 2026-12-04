@@ -44,7 +44,11 @@ const boundariesConfig = {
         policies: [
           // Pacotes npm e módulos do Node são livres; o que importa é a direção entre as camadas.
           { allow: { to: { module: { origin: ["external", "core"] } } } },
-          allow(["app"], ["app", "feature", "component", "lib", "hooks", "types", "styles", "content", "cms"]),
+          // app/ é a raiz de composição: só ela escolhe as implementações (services) e as entrega às features.
+          allow(
+            ["app"],
+            ["app", "feature", "component", "service", "lib", "hooks", "types", "styles", "content", "cms"],
+          ),
           // Uma feature só enxerga a si mesma; integração entre features passa pela página (app/).
           {
             from: { element: { type: "feature" } },
@@ -54,7 +58,9 @@ const boundariesConfig = {
           },
           allow(["feature"], ["component", "lib", "hooks", "types"]),
           allow(["component"], ["component", "lib", "hooks", "types"]),
-          allow(["service"], ["service", "feature", "lib", "types"]),
+          allow(["service"], ["service", "feature", "content", "lib", "types"]),
+          // Dados de exemplo usam os tipos dos domínios.
+          allow(["content"], ["content", "feature", "types"]),
           allow(["cms"], ["cms", "lib", "types"]),
           // styles/ só contém dados (tokens.json); lib/design-tokens é quem os lê.
           allow(["lib"], ["lib", "types", "styles"]),
@@ -71,6 +77,17 @@ const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   boundariesConfig,
+  // Links internos passam pelo AppLink (pré-carrega só rotas que existem).
+  {
+    files: ["**/*.{ts,tsx}"],
+    ignores: ["components/ui/AppLink.tsx"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        { paths: [{ name: "next/link", message: "Use AppLink de @/components/ui/AppLink." }] },
+      ],
+    },
+  },
   globalIgnores([
     ".next/**",
     "out/**",

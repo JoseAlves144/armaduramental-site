@@ -15,6 +15,11 @@ export interface SiteConfig {
    * fora do Google (robots + X-Robots-Tag), para não indexar conteúdo provisório nem URLs duplicadas.
    */
   indexable: boolean;
+  /**
+   * Mostra o site completo (Home, menu, rodapé). Antes do lançamento, a produção da Vercel continua exibindo só a
+   * página "em construção"; local, CI e previews mostram tudo, para revisar cada sprint.
+   */
+  showFullSite: boolean;
   social: { instagram: string; youtube?: string };
 }
 
@@ -37,6 +42,10 @@ export function resolveIndexable(env: Env): boolean {
   return flag && isProductionDeploy;
 }
 
+export function resolveShowFullSite(env: Env): boolean {
+  return env.VERCEL_ENV !== "production" || resolveIndexable(env);
+}
+
 export function createSiteConfig(env: Env): SiteConfig {
   return {
     name: "Armadura Mental",
@@ -46,6 +55,7 @@ export function createSiteConfig(env: Env): SiteConfig {
     url: resolveSiteUrl(env),
     locale: "pt-BR",
     indexable: resolveIndexable(env),
+    showFullSite: resolveShowFullSite(env),
     social: { instagram: "https://www.instagram.com/armaduramental/" },
   };
 }

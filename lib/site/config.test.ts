@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildRobots, PRIVATE_PATHS } from "@/lib/seo/robots";
-import { createSiteConfig, DEFAULT_SITE_URL, resolveIndexable, resolveSiteUrl } from "./config";
+import { createSiteConfig, DEFAULT_SITE_URL, resolveIndexable, resolveShowFullSite, resolveSiteUrl } from "./config";
 
 describe("resolveSiteUrl", () => {
   it("usa o domínio oficial por padrão", () => {
@@ -29,6 +29,21 @@ describe("resolveIndexable", () => {
 
   it("nunca indexa preview, mesmo com a flag ligada", () => {
     expect(resolveIndexable({ SITE_INDEXABLE: "true", VERCEL_ENV: "preview" })).toBe(false);
+  });
+});
+
+describe("resolveShowFullSite", () => {
+  it("mostra o site completo localmente e no CI", () => {
+    expect(resolveShowFullSite({})).toBe(true);
+  });
+
+  it("mostra o site completo nos previews da Vercel", () => {
+    expect(resolveShowFullSite({ VERCEL_ENV: "preview" })).toBe(true);
+  });
+
+  it("na produção mostra só 'em construção' até o lançamento", () => {
+    expect(resolveShowFullSite({ VERCEL_ENV: "production" })).toBe(false);
+    expect(resolveShowFullSite({ VERCEL_ENV: "production", SITE_INDEXABLE: "true" })).toBe(true);
   });
 });
 

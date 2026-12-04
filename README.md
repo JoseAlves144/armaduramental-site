@@ -1,9 +1,10 @@
 # Armadura Mental — Plataforma Oficial (site)
 
-> Briefing: `../prompt1.txt` · Início: 2026-12-04 · Fase atual: **S0 — Fundação concluída** (aguarda revisão)
+> Briefing: `../prompt1.txt` · Início: 2026-12-04 · Fase atual: **S1 — Design system + casca concluída** (aguarda revisão)
 
 Centro do ecossistema Armadura Mental: blog, biblioteca, vídeos, app, newsletter, área premium e loja.
-Hoje o site publica só uma página "em construção", fora do Google até o lançamento na S3.
+Na produção, o site mostra só uma página "em construção", fora do Google até o lançamento na S3. No
+computador e nas prévias aparece a Home completa (dados de exemplo) e o catálogo em `/design-system`.
 
 ## Rodar no computador
 
@@ -28,9 +29,10 @@ npm run dev          # http://localhost:3000
 | Pasta                | Conteúdo                                                                                 |
 | -------------------- | ---------------------------------------------------------------------------------------- |
 | `app/`               | Rotas (Next.js App Router)                                                               |
-| `components/`        | Design system "Forja" (sem lógica de domínio)                                            |
+| `components/`        | Design system "Forja" (sem lógica de domínio) · catálogo em `components/CATALOGO.md`     |
 | `features/<x>/`      | Módulos: blog, books, videos, app-showcase, newsletter, premium, shop, search, community |
-| `services/`          | Adaptadores externos (CMS, e-mail, YouTube)                                              |
+| `services/`          | Adaptadores (hoje: dados de exemplo; S2: Payload). Só `app/` importa daqui               |
+| `content/sample/`    | Dados de exemplo da S1 (títulos reais das pautas, nada inventado)                        |
 | `cms/`               | Schema do Payload (S2)                                                                   |
 | `lib/`               | Utilitários puros: tokens, SEO, segurança, configuração                                  |
 | `styles/tokens.json` | **Fonte única** de cores, raios, fontes e movimento (mesmas do app Android)              |
@@ -54,6 +56,7 @@ lint e o CI.
 | 07  | `docs/07-BACKLOG-E-SPRINTS.md`     | Backlog e sprints                                          |
 | 08  | `docs/08-IA-FUTURO.md`             | IA planejada                                               |
 | S0  | `docs/S0-ENTREGA.md`               | O que foi feito na S0, revisão crítica, guia GitHub/Vercel |
+| S1  | `docs/S1-ENTREGA.md`               | Design system, Home, SEO base, revisão crítica             |
 | —   | `docs/preview/design-system.html`  | Prévia visual aprovada                                     |
 
 ## Fluxo de trabalho

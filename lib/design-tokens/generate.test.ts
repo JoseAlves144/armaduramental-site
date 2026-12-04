@@ -1,7 +1,14 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import tokensJson from "@/styles/tokens.json";
-import { contrastRatio, generateTokensCss, validateTokens, type DesignTokens } from "./generate";
+import {
+  contrastRatio,
+  generateTokensCss,
+  themeColor,
+  tokenNames,
+  validateTokens,
+  type DesignTokens,
+} from "./generate";
 
 const tokens = tokensJson as unknown as DesignTokens;
 const color = (name: string) => tokens.color[name].$value;
@@ -45,6 +52,65 @@ describe("tokens da marca", () => {
 
   it("remove a paleta padrão do Tailwind para só existirem as cores da marca", () => {
     expect(generateTokensCss(tokens)).toContain("--color-*: initial;");
+  });
+});
+
+describe("tokens semânticos (tema escuro e claro automático, D6)", () => {
+  const modes = ["dark", "light"] as const;
+
+  // Pares texto/fundo que os componentes realmente usam. AA para texto: >= 4.5:1.
+  const textPairs = [
+    ["ink", "canvas"],
+    ["ink", "surface"],
+    ["ink", "canvas-deep"],
+    ["ink-muted", "canvas"],
+    ["ink-muted", "surface"],
+    ["ink-muted", "canvas-deep"],
+    ["accent", "canvas"],
+    ["on-accent", "accent"],
+    ["danger", "canvas"],
+    ["danger", "surface"],
+  ] as const;
+
+  for (const mode of modes) {
+    it.each(textPairs)(`[${mode}] texto %s sobre %s passa WCAG AA`, (fg, bg) => {
+      expect(contrastRatio(themeColor(tokens, fg, mode), themeColor(tokens, bg, mode))).toBeGreaterThanOrEqual(4.5);
+    });
+
+    it(`[${mode}] barras de progresso (data) e bordas de campo são visíveis (>= 3:1 e >= 1.3:1)`, () => {
+      expect(
+        contrastRatio(themeColor(tokens, "data", mode), themeColor(tokens, "canvas", mode)),
+      ).toBeGreaterThanOrEqual(3);
+      expect(contrastRatio(themeColor(tokens, "line", mode), themeColor(tokens, "surface", mode))).toBeGreaterThan(1.3);
+    });
+  }
+
+  it("o tema escuro usa exatamente a paleta do app", () => {
+    expect(themeColor(tokens, "canvas", "dark")).toBe(color("night"));
+    expect(themeColor(tokens, "accent", "dark")).toBe(color("gold"));
+  });
+
+  it("gera o bloco do tema claro por preferência do sistema", () => {
+    const css = generateTokensCss(tokens);
+    expect(css).toContain("@media (prefers-color-scheme: light)");
+    expect(css).toContain(`--color-canvas: ${color("ivory")};`);
+  });
+
+  it("exige valor claro em todo token semântico", () => {
+    const broken = structuredClone(tokens);
+    delete broken.theme.ink.$extensions;
+    expect(() => validateTokens(broken)).toThrow(/theme\.ink: falta o valor do tema claro/);
+  });
+
+  it("rejeita referência para cor inexistente", () => {
+    const broken = structuredClone(tokens);
+    broken.theme.ink.$value = "{color.inexistente}";
+    expect(() => validateTokens(broken)).toThrow(/Referência inexistente/);
+  });
+
+  it("ignora metadados W3C ($description) dentro dos grupos", () => {
+    expect(tokenNames(tokens.theme)).not.toContain("$description");
+    expect(tokenNames(tokens.theme)).toContain("canvas");
   });
 });
 

@@ -74,8 +74,9 @@ Do briefing: Disciplina, Hábitos, Produtividade, Saúde, Carreira, Tecnologia, 
 Finanças, Gamificação, Estudos.
 
 **Proposta de lançamento:** publicar só categorias com conteúdo. Categoria vazia é página fina (ruim para
-SEO e para a primeira impressão). As 12 ficam cadastradas, e a página pública de cada uma só é gerada quando
-ela tiver ≥ 2 artigos. Cada categoria liga a um **atributo do app** (mesma etiqueta dos carrosséis):
+SEO e para a primeira impressão). As 12 ficam cadastradas; a página de uma categoria existe a partir do 1º
+artigo e entra no Google a partir do 2º (revisado na S1: antes ela só existia com ≥ 2, o que criaria links
+quebrados nas fichas de categoria). Cada categoria liga a um **atributo do app** (mesma etiqueta dos carrosséis):
 
 | Categoria                           | Atributo / etiqueta          |
 | ----------------------------------- | ---------------------------- |

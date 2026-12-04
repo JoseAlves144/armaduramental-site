@@ -4,6 +4,8 @@
   --color-*: initial;
   --color-white: #FFFFFF;
   --color-black: #000000;
+  --color-transparent: transparent;
+  --color-current: currentColor;
 
   --color-abyss: #06080E;
   --color-night: #0B0E17;
@@ -15,8 +17,21 @@
   --color-gold: #E8B95A;
   --color-gold-deep: #6B4E1A;
   --color-aether: #3DD9C1;
+  --color-aether-deep: #14574D;
   --color-arcane: #8B7CF6;
   --color-crimson: #FF6B7A;
+
+  --color-canvas: #0B0E17;
+  --color-canvas-deep: #06080E;
+  --color-surface: #121726;
+  --color-surface-hover: #1A2035;
+  --color-line: #283050;
+  --color-ink: #F2F4FA;
+  --color-ink-muted: #8A93B0;
+  --color-accent: #E8B95A;
+  --color-on-accent: #0B0E17;
+  --color-data: #3DD9C1;
+  --color-danger: #FF6B7A;
 
   --radius-xs: 8px;
   --radius-sm: 12px;
@@ -36,4 +51,21 @@
 
   --container-page: 1200px;
   --container-reading: 680px;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --color-canvas: #F2F4FA;
+    --color-canvas-deep: #E7EAF3;
+    --color-surface: #FFFFFF;
+    --color-surface-hover: #E9ECF5;
+    --color-line: #CDD3E3;
+    --color-ink: #0B0E17;
+    --color-ink-muted: #4F5875;
+    --color-accent: #6B4E1A;
+    --color-on-accent: #F2F4FA;
+    --color-data: #14574D;
+    --color-danger: #B42335;
+  }
 }
