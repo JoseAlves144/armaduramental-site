@@ -6,6 +6,7 @@
       "url": [
         "http://localhost:3200/",
         "http://localhost:3200/blog",
+        "http://localhost:3200/comece",
         "http://localhost:3200/blog/habitos/quanto-tempo-leva-para-formar-um-habito"
       ],
       "numberOfRuns": 3,

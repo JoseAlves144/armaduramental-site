@@ -1,0 +1,77 @@
+import type { ConsentText } from "./consent";
+import type { Subscriber, SubscriberStatus } from "./subscriber";
+
+/**
+ * Portas da newsletter, implementadas em `services/` (Payload + Brevo). Os casos de uso só conhecem estas
+ * interfaces: trocar de provedor de e-mail não muda nenhuma regra.
+ */
+
+export interface SubscriberPatch {
+  email?: string;
+  status?: SubscriberStatus;
+  source?: string;
+  confirmTokenHash?: string | null;
+  confirmTokenExpiresAt?: Date | null;
+  confirmedAt?: Date | null;
+  unsubscribedAt?: Date | null;
+  lastEmailAt?: Date | null;
+}
+
+export interface NewConsent {
+  subscriberId: string;
+  consent: ConsentText;
+  ipHash: string;
+  userAgent: string;
+}
+
+export interface SubscriberRepository {
+  findByEmail(email: string): Promise<Subscriber | null>;
+  findById(id: string): Promise<Subscriber | null>;
+  findByConfirmTokenHash(hash: string): Promise<Subscriber | null>;
+  create(data: SubscriberPatch & { email: string; source: string; status: SubscriberStatus }): Promise<Subscriber>;
+  update(id: string, patch: SubscriberPatch): Promise<Subscriber>;
+  /** Registro de consentimento: só inserção, nunca alterado. */
+  addConsent(consent: NewConsent): Promise<void>;
+  countConsentsSince(ipHash: string, since: Date): Promise<number>;
+  /** Descadastrados antes da data e pendentes criados antes da data (para a retenção). */
+  listExpired(before: Date): Promise<Subscriber[]>;
+}
+
+export interface EmailMessage {
+  to: string;
+  subject: string;
+  html: string;
+  text: string;
+}
+
+export interface Mailer {
+  send(message: EmailMessage): Promise<void>;
+}
+
+/** Contatos no provedor de e-mail (de onde saem as cartas semanais). */
+export interface ContactSync {
+  addConfirmed(email: string, attributes: { source: string }): Promise<void>;
+  /** Para de enviar (descadastro). */
+  unsubscribe(email: string): Promise<void>;
+  /** Apaga o contato do provedor (exclusão de dados). */
+  remove(email: string): Promise<void>;
+}
+
+export interface NewsletterLinks {
+  confirm(token: string): string;
+  unsubscribe(token: string): string;
+  download(token: string): string;
+  deleteData(token: string): string;
+}
+
+/** Tudo de que os casos de uso precisam. Montado em `app/` (raiz de composição). */
+export interface NewsletterDeps {
+  enabled: boolean;
+  subscribers: SubscriberRepository;
+  mailer: Mailer;
+  contacts: ContactSync;
+  links: NewsletterLinks;
+  secret: string;
+  now: () => Date;
+  log: (message: string, error?: unknown) => void;
+}

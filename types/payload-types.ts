@@ -73,6 +73,8 @@ export interface Config {
     authors: Author;
     media: Media;
     redirects: Redirect;
+    subscribers: Subscriber;
+    "consent-records": ConsentRecord;
     users: User;
     "payload-kv": PayloadKv;
     "payload-locked-documents": PayloadLockedDocument;
@@ -87,6 +89,8 @@ export interface Config {
     authors: AuthorsSelect<false> | AuthorsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
+    subscribers: SubscribersSelect<false> | SubscribersSelect<true>;
+    "consent-records": ConsentRecordsSelect<false> | ConsentRecordsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     "payload-kv": PayloadKvSelect<false> | PayloadKvSelect<true>;
     "payload-locked-documents": PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -327,6 +331,45 @@ export interface Redirect {
   createdAt: string;
 }
 /**
+ * Lista da newsletter, somente leitura. Inscrições entram pelo site (com confirmação por e-mail); pedidos de exclusão, pela página /lgpd.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "subscribers".
+ */
+export interface Subscriber {
+  id: number;
+  email: string;
+  status: "pendente" | "confirmado" | "descadastrado" | "anonimizado";
+  /**
+   * Onde a pessoa se inscreveu.
+   */
+  source: string;
+  confirmedAt?: string | null;
+  unsubscribedAt?: string | null;
+  lastEmailAt?: string | null;
+  confirmTokenHash?: string | null;
+  confirmTokenExpiresAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Prova de cada consentimento. Somente leitura: não é possível alterar nem apagar.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "consent-records".
+ */
+export interface ConsentRecord {
+  id: number;
+  subscriber: number | Subscriber;
+  purpose: "newsletter";
+  consentVersion: string;
+  consentText: string;
+  ipHash: string;
+  userAgent?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
@@ -400,6 +443,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: "redirects";
         value: number | Redirect;
+      } | null)
+    | ({
+        relationTo: "subscribers";
+        value: number | Subscriber;
+      } | null)
+    | ({
+        relationTo: "consent-records";
+        value: number | ConsentRecord;
       } | null)
     | ({
         relationTo: "users";
@@ -591,6 +642,36 @@ export interface RedirectsSelect<T extends boolean = true> {
   from?: T;
   to?: T;
   permanent?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "subscribers_select".
+ */
+export interface SubscribersSelect<T extends boolean = true> {
+  email?: T;
+  status?: T;
+  source?: T;
+  confirmedAt?: T;
+  unsubscribedAt?: T;
+  lastEmailAt?: T;
+  confirmTokenHash?: T;
+  confirmTokenExpiresAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "consent-records_select".
+ */
+export interface ConsentRecordsSelect<T extends boolean = true> {
+  subscriber?: T;
+  purpose?: T;
+  consentVersion?: T;
+  consentText?: T;
+  ipHash?: T;
+  userAgent?: T;
   updatedAt?: T;
   createdAt?: T;
 }

@@ -21,10 +21,10 @@ test.describe("Home", () => {
     await expect(page.getByText(/depoimento/i)).toHaveCount(0);
   });
 
-  test("formulário da newsletter fica desabilitado até a S3, com aviso", async ({ page }) => {
+  test("formulário da newsletter está aberto (fora da Vercel, os e-mails vão para o terminal)", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByLabel("Seu melhor e-mail")).toBeDisabled();
-    await expect(page.getByText("As inscrições abrem no lançamento do site.")).toBeVisible();
+    await expect(page.getByLabel("Seu melhor e-mail")).toBeEnabled();
+    await expect(page.getByText("As inscrições abrem em breve.")).toHaveCount(0);
   });
 
   test("link de pular conteúdo leva ao <main>", async ({ page }) => {

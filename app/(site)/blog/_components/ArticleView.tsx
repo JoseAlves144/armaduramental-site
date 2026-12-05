@@ -20,6 +20,8 @@ import {
   type TocEntry,
 } from "@/features/blog";
 import { NewsletterSignup } from "@/features/newsletter";
+import { subscribeAction } from "../../_newsletter/actions";
+import { newsletterEnabled } from "../../_newsletter/deps";
 import { articleJsonLd, faqJsonLd } from "@/lib/seo/json-ld";
 import { site } from "@/lib/site/config";
 import { attributeTag } from "@/types/attribute";
@@ -124,7 +126,12 @@ export function ArticleView({
       </article>
 
       <Section labelledBy="newsletter-titulo">
-        <NewsletterSignup titleId="newsletter-titulo" />
+        <NewsletterSignup
+          titleId="newsletter-titulo"
+          action={subscribeAction}
+          enabled={newsletterEnabled}
+          source={`artigo:${article.slug}`}
+        />
       </Section>
 
       {related.length > 0 ? (

@@ -7,6 +7,7 @@ import { getCopyrightYear } from "@/lib/site/build-info";
 import { site } from "@/lib/site/config";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo/json-ld";
 import { footerColumns, primaryAction, primaryNav } from "@/lib/site/navigation";
+import { AudienceAnalytics } from "./AudienceAnalytics";
 import { fontClasses } from "./fonts";
 import "../globals.css";
 
@@ -29,6 +30,7 @@ export async function SiteDocument({ children }: { children: ReactNode }) {
           children
         )}
         <JsonLd data={[organizationJsonLd(site), websiteJsonLd(site)]} />
+        {process.env.VERCEL_ENV ? <AudienceAnalytics /> : null}
       </body>
     </html>
   );

@@ -9,8 +9,10 @@ import sharp from "sharp";
 import { Articles } from "./cms/collections/Articles";
 import { Authors } from "./cms/collections/Authors";
 import { Categories } from "./cms/collections/Categories";
+import { ConsentRecords } from "./cms/collections/ConsentRecords";
 import { Media } from "./cms/collections/Media";
 import { Redirects } from "./cms/collections/Redirects";
+import { Subscribers } from "./cms/collections/Subscribers";
 import { Tags } from "./cms/collections/Tags";
 import { Users } from "./cms/collections/Users";
 import { resolveDatabaseUrl, resolvePayloadSecret } from "./lib/cms/env";
@@ -33,7 +35,7 @@ export default buildConfig({
     dateFormat: "dd/MM/yyyy HH:mm",
   },
   i18n: { supportedLanguages: { pt }, fallbackLanguage: "pt" },
-  collections: [Articles, Categories, Tags, Authors, Media, Redirects, Users],
+  collections: [Articles, Categories, Tags, Authors, Media, Redirects, Subscribers, ConsentRecords, Users],
   editor: lexicalEditor(),
   db: postgresAdapter({
     pool: { connectionString: resolveDatabaseUrl(process.env) },

@@ -16,3 +16,4 @@ export const repositories = {
 export const draftArticles = payloadDraftReader;
 export { isTeamMember } from "./payload/auth";
 export { findRedirect } from "./payload/redirects";
+export { newsletterServices } from "./newsletter";

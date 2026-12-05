@@ -21,6 +21,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: url("/"), lastModified: newest, changeFrequency: "weekly", priority: 1 },
     { url: url("/blog"), lastModified: newest, changeFrequency: "weekly", priority: 0.9 },
+    { url: url("/comece"), lastModified: newest, changeFrequency: "weekly", priority: 0.9 },
+    { url: url("/sobre"), changeFrequency: "monthly", priority: 0.6 },
+    { url: url("/newsletter"), changeFrequency: "monthly", priority: 0.6 },
+    ...["/politica-de-privacidade", "/termos-de-uso", "/lgpd"].map((path) => ({
+      url: url(path),
+      changeFrequency: "yearly" as const,
+      priority: 0.2,
+    })),
     ...categories.filter(isCategoryIndexable).map((category) => ({
       url: url(categoryHref(category)),
       lastModified: articles.find((a) => a.category.slug === category.slug)?.publishedAt,

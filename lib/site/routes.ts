@@ -3,7 +3,19 @@
  * mas não são pré-carregados: o pré-carregamento de uma página inexistente gera 404 e banda desperdiçada.
  * Cada sprint acrescenta aqui o que entregar (S2: "/blog", S3: "/comece", "/sobre"…).
  */
-export const LIVE_ROUTES: readonly string[] = ["/", "/design-system", "/blog", "/tags"];
+export const LIVE_ROUTES: readonly string[] = [
+  "/",
+  "/design-system",
+  "/blog",
+  "/tags",
+  // S3
+  "/comece",
+  "/sobre",
+  "/newsletter",
+  "/politica-de-privacidade",
+  "/termos-de-uso",
+  "/lgpd",
+];
 
 export function isLiveRoute(href: string): boolean {
   const path = href.split(/[?#]/)[0] || "/";

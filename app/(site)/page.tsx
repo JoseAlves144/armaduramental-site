@@ -9,6 +9,8 @@ import { Section, SectionHeader } from "@/components/ui/Section";
 import { site } from "@/lib/site/config";
 import { repositories } from "@/services";
 import { Community, FinalCta, Hero, Mission } from "./_home/sections";
+import { subscribeAction } from "./_newsletter/actions";
+import { newsletterEnabled } from "./_newsletter/deps";
 
 /**
  * Home (wireframe, doc 03). A página só compõe: busca dados pelos casos de uso de cada feature, com os
@@ -104,7 +106,12 @@ export default async function HomePage() {
       </Section>
 
       <Section labelledBy="newsletter-titulo">
-        <NewsletterSignup titleId="newsletter-titulo" />
+        <NewsletterSignup
+          titleId="newsletter-titulo"
+          action={subscribeAction}
+          enabled={newsletterEnabled}
+          source="home"
+        />
       </Section>
 
       <Community />

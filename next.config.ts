@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // Materiais entregues por link assinado ficam fora de public/; a rota de download os lê do disco.
+  outputFileTracingIncludes: { "/materiais/**": ["./content/materiais/**/*"] },
   // Site e painel do CMS têm layouts raiz separados: a 404 de endereços desconhecidos é global.
   experimental: { globalNotFound: true },
   images: {
