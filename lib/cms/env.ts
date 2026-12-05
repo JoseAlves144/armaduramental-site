@@ -15,6 +15,26 @@ export function resolveDatabaseUrl(env: Env): string {
   return LOCAL_DATABASE_URL;
 }
 
+/**
+ * Para scripts (seed): diz em qual banco vai gravar, sem mostrar a senha, e recusa a URL colada errada
+ * (ex.: o comando "psql '…'" que o Neon mostra, ou a URL entre aspas).
+ */
+export function describeDatabaseTarget(raw: string | undefined): string {
+  if (!raw) return "banco LOCAL (seu computador, npm run db)";
+  if (!/^postgres(ql)?:\/\//.test(raw)) {
+    throw new Error(
+      'A URL do banco precisa começar com postgresql:// — copie só a URL, sem "psql" e sem aspas (Neon > Connect).',
+    );
+  }
+  let host: string;
+  try {
+    host = new URL(raw).hostname;
+  } catch {
+    throw new Error("A URL do banco está incompleta. Copie de novo a URL inteira no Neon (Connect).");
+  }
+  return host.endsWith(".neon.tech") ? `banco NEON (${host})` : `banco em ${host}`;
+}
+
 export function resolvePayloadSecret(env: Env): string {
   if (env.PAYLOAD_SECRET) {
     if (env.PAYLOAD_SECRET.length < 32) throw new Error("PAYLOAD_SECRET precisa ter pelo menos 32 caracteres.");

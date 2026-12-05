@@ -11,8 +11,10 @@ import config from "@payload-config";
 import { getPayload } from "payload";
 import { seedArticles } from "@/content/articles";
 import { seedCategories, seedTags } from "@/content/taxonomy";
+import { describeDatabaseTarget } from "@/lib/cms/env";
 
 const publish = process.env.SEED_PUBLICAR === "1";
+console.log(`Gravando no ${describeDatabaseTarget(process.env.DATABASE_URL)}…`);
 const payload = await getPayload({ config });
 
 async function upsert<T extends Record<string, unknown>>(

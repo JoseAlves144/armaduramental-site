@@ -8,6 +8,8 @@
  * - Previews da Vercel sem chave: fechado, para nunca gravar inscrições que ninguém recebe.
  */
 
+import { DEFAULT_CONTACT_EMAIL } from "@/lib/site/legal";
+
 type Env = Record<string, string | undefined>;
 
 export type EmailTransport = "brevo" | "console" | "disabled";
@@ -19,7 +21,7 @@ export interface EmailConfig {
   listId?: number;
   sender: { name: string; email: string };
   /** Endereço que recebe respostas e pedidos de LGPD. */
-  replyTo?: string;
+  replyTo: string;
 }
 
 export const DEFAULT_SENDER = { name: "Armadura Mental", email: "carta@armaduramental.com.br" };
@@ -28,7 +30,7 @@ export function resolveEmailConfig(env: Env): EmailConfig {
   const apiKey = env.BREVO_API_KEY?.trim() || undefined;
   const senderEmail = env.NEWSLETTER_SENDER_EMAIL?.trim() || undefined;
   const listId = Number.parseInt(env.BREVO_LIST_ID ?? "", 10);
-  const replyTo = env.CONTACT_EMAIL?.trim() || undefined;
+  const replyTo = env.CONTACT_EMAIL?.trim() || DEFAULT_CONTACT_EMAIL;
   const sender = { name: DEFAULT_SENDER.name, email: senderEmail ?? DEFAULT_SENDER.email };
 
   let transport: EmailTransport;

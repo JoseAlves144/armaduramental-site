@@ -7,3 +7,6 @@ package-lock.json
 styles/tokens.css
 docs/preview
 Respostas
+
+# Gerado pelo Payload (o servidor local o reescreve ao iniciar)
+types/payload-types.ts
