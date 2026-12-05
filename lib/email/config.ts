@@ -24,7 +24,7 @@ export interface EmailConfig {
   replyTo: string;
 }
 
-export const DEFAULT_SENDER = { name: "Armadura Mental", email: "carta@armaduramental.com.br" };
+export const DEFAULT_SENDER = { name: "Armadura Mental", email: "carta@armaduramental.com" };
 
 export function resolveEmailConfig(env: Env): EmailConfig {
   const apiKey = env.BREVO_API_KEY?.trim() || undefined;

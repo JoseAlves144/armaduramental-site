@@ -50,3 +50,11 @@ Páginas de resultado: `/aviso/[codigo]` (enviado, link vencido, saiu da lista e
 ## 5. O que fica com você
 
 Ver `Respostas/Resposta Site-S3-01.txt`: domínio, Brevo, variáveis na Vercel, Search Console, lançamento e e-mail de contato LGPD.
+
+## 6. Atualização — domínio (05/12/2026)
+
+- `armaduramental.com.br` já pertencia a terceiros (registro até 01/06/2027). Domínio comprado:
+  **armaduramental.com**, ligado na Vercel.
+- Endereço oficial: `https://www.armaduramental.com` (a Vercel redireciona o domínio sem www para ele).
+  Remetente da carta: `carta@armaduramental.com`. Contato LGPD: `armaduramental@gmail.com`.
+- `NEXT_PUBLIC_SITE_URL` não precisa ser definida: o padrão do código já é o domínio oficial.

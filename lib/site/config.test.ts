@@ -5,6 +5,7 @@ import { createSiteConfig, DEFAULT_SITE_URL, resolveIndexable, resolveShowFullSi
 describe("resolveSiteUrl", () => {
   it("usa o domínio oficial por padrão", () => {
     expect(resolveSiteUrl({})).toBe(DEFAULT_SITE_URL);
+    expect(DEFAULT_SITE_URL).toBe("https://www.armaduramental.com");
   });
 
   it("respeita NEXT_PUBLIC_SITE_URL e remove barra final", () => {

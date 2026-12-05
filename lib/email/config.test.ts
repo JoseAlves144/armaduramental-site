@@ -6,16 +6,16 @@ describe("configuração de e-mail", () => {
     const config = resolveEmailConfig({
       VERCEL_ENV: "production",
       BREVO_API_KEY: "xkeysib-123",
-      NEWSLETTER_SENDER_EMAIL: "carta@armaduramental.com.br",
+      NEWSLETTER_SENDER_EMAIL: "carta@armaduramental.com",
       BREVO_LIST_ID: "7",
-      CONTACT_EMAIL: "contato@armaduramental.com.br",
+      CONTACT_EMAIL: "contato@armaduramental.com",
     });
     expect(config).toEqual({
       transport: "brevo",
       apiKey: "xkeysib-123",
       listId: 7,
-      sender: { name: "Armadura Mental", email: "carta@armaduramental.com.br" },
-      replyTo: "contato@armaduramental.com.br",
+      sender: { name: "Armadura Mental", email: "carta@armaduramental.com" },
+      replyTo: "contato@armaduramental.com",
     });
   });
 

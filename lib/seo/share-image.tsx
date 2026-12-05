@@ -90,9 +90,7 @@ export function ShareImage({ title, highlight, kicker }: { title: string; highli
         <div style={{ display: "flex", width: 420, height: 5, background: PALETTE.steel, borderRadius: 5 }}>
           <div style={{ width: "37%", height: 5, background: PALETTE.aether, borderRadius: 5 }} />
         </div>
-        <div style={{ display: "flex", fontSize: 26, color: PALETTE.mist }}>
-          armaduramental.com.br · @armaduramental
-        </div>
+        <div style={{ display: "flex", fontSize: 26, color: PALETTE.mist }}>armaduramental.com · @armaduramental</div>
       </div>
     </div>
   );

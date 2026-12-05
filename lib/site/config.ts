@@ -23,7 +23,8 @@ export interface SiteConfig {
   social: { instagram: string; youtube?: string };
 }
 
-export const DEFAULT_SITE_URL = "https://armaduramental.com.br";
+/** Domínio oficial (comprado em 05/12/2026). A Vercel redireciona armaduramental.com para o www. */
+export const DEFAULT_SITE_URL = "https://www.armaduramental.com";
 
 type Env = Record<string, string | undefined>;
 

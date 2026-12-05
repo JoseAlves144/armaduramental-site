@@ -10,9 +10,12 @@ describe("JSON-LD", () => {
   });
 
   it("breadcrumb usa URLs absolutas e deixa o último item sem link", () => {
-    const data = breadcrumbJsonLd("https://armaduramental.com.br", [{ label: "Início", href: "/" }, { label: "Blog" }]);
+    const data = breadcrumbJsonLd("https://www.armaduramental.com", [
+      { label: "Início", href: "/" },
+      { label: "Blog" },
+    ]);
     expect(data.itemListElement).toEqual([
-      { "@type": "ListItem", position: 1, name: "Início", item: "https://armaduramental.com.br/" },
+      { "@type": "ListItem", position: 1, name: "Início", item: "https://www.armaduramental.com/" },
       { "@type": "ListItem", position: 2, name: "Blog" },
     ]);
   });
