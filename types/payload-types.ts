@@ -178,7 +178,7 @@ export interface Article {
     noindex?: boolean | null;
   };
   /**
-   * Gerado do título. Evite mudar depois de publicar: links antigos quebram (crie um redirecionamento).
+   * Gerado automaticamente. Evite mudar depois de publicar: links antigos quebram (crie um redirecionamento).
    */
   slug: string;
   category: number | Category;
@@ -210,7 +210,7 @@ export interface Category {
   id: number;
   name: string;
   /**
-   * Gerado do título. Evite mudar depois de publicar: links antigos quebram (crie um redirecionamento).
+   * Gerado automaticamente. Evite mudar depois de publicar: links antigos quebram (crie um redirecionamento).
    */
   slug: string;
   description?: string | null;
@@ -228,7 +228,7 @@ export interface Tag {
   id: number;
   name: string;
   /**
-   * Gerado do título. Evite mudar depois de publicar: links antigos quebram (crie um redirecionamento).
+   * Gerado automaticamente. Evite mudar depois de publicar: links antigos quebram (crie um redirecionamento).
    */
   slug: string;
   updatedAt: string;
@@ -242,7 +242,7 @@ export interface Author {
   id: number;
   name: string;
   /**
-   * Gerado do título. Evite mudar depois de publicar: links antigos quebram (crie um redirecionamento).
+   * Gerado automaticamente. Evite mudar depois de publicar: links antigos quebram (crie um redirecionamento).
    */
   slug: string;
   /**
@@ -313,6 +313,8 @@ export interface Media {
   };
 }
 /**
+ * Use quando mudar o endereço de um artigo ou categoria, para links antigos continuarem funcionando.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */

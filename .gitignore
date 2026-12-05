@@ -51,3 +51,6 @@ next-env.d.ts
 
 # banco local (scripts/db-local.ts)
 /.data
+
+# prints de tela enviados pelo fundador
+/prints
