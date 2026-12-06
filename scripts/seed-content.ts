@@ -1,0 +1,83 @@
+/**
+ * Conteúdo inicial do CMS (S-23): categorias, tags, autor provisório e os artigos da pauta.
+ * Usado por `npm run seed` (computador/CI) e pela migração 20261206_conteudo_inicial (produção, roda uma vez
+ * no deploy, sem ninguém precisar manusear a URL do banco).
+ *
+ * Idempotente: atualiza pelo slug, então pode rodar de novo sem duplicar. O autor só é criado, nunca
+ * sobrescrito, para não desfazer a troca do nome real feita no painel.
+ */
+import type { Payload, PayloadRequest } from "payload";
+import { seedArticles } from "@/content/articles";
+import { seedCategories, seedTags } from "@/content/taxonomy";
+
+interface SeedOptions {
+  publish: boolean;
+  /** Dentro de uma migração: mesma transação do banco. */
+  req?: Partial<PayloadRequest>;
+  log?: (message: string) => void;
+}
+
+export async function seedContent(payload: Payload, { publish, req, log = console.log }: SeedOptions) {
+  async function upsert<T extends Record<string, unknown>>(
+    collection: "categories" | "tags" | "authors",
+    data: T & { slug: string },
+    { overwrite = true } = {},
+  ) {
+    const found = await payload.find({ collection, where: { slug: { equals: data.slug } }, limit: 1, req });
+    const existing = found.docs[0];
+    if (existing && !overwrite) return existing;
+    return existing
+      ? payload.update({ collection, id: existing.id, data: data as never, req })
+      : payload.create({ collection, data: data as never, req });
+  }
+
+  const categories = new Map<string, number>();
+  for (const [order, category] of seedCategories.entries()) {
+    const doc = await upsert("categories", { ...category, order });
+    categories.set(category.slug, doc.id as number);
+  }
+
+  const tags = new Map<string, number>();
+  for (const tag of seedTags) tags.set(tag.slug, (await upsert("tags", tag)).id as number);
+
+  // Autor provisório: troque pelo seu nome real no painel (decisão D7). O slug fica.
+  const author = await upsert(
+    "authors",
+    { slug: "armadura-mental", name: "Armadura Mental", role: "Autor provisório — trocar pelo nome real no painel" },
+    { overwrite: false },
+  );
+
+  for (const article of seedArticles) {
+    const data = {
+      title: article.title,
+      slug: article.slug,
+      excerpt: article.excerpt,
+      body: article.body,
+      faq: article.faq,
+      references: article.references,
+      seo: { ...article.seo, noindex: false },
+      category: categories.get(article.category),
+      tags: article.tags.map((slug) => tags.get(slug)).filter((id): id is number => id !== undefined),
+      author: author.id,
+      publishedAt: article.publishedAt,
+      coverMotif: article.coverMotif,
+      _status: publish ? ("published" as const) : ("draft" as const),
+    };
+    const found = await payload.find({
+      collection: "articles",
+      where: { slug: { equals: article.slug } },
+      limit: 1,
+      draft: true,
+      req,
+    });
+    const existing = found.docs[0];
+    if (existing) {
+      await payload.update({ collection: "articles", id: existing.id, data: data as never, draft: !publish, req });
+    } else {
+      await payload.create({ collection: "articles", data: data as never, draft: !publish, req });
+    }
+    log(`${publish ? "Publicado" : "Rascunho"}: ${article.title}`);
+  }
+
+  log(`Pronto: ${seedCategories.length} categorias, ${seedTags.length} tags, ${seedArticles.length} artigos.`);
+}
