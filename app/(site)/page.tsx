@@ -7,6 +7,7 @@ import { UnderConstruction } from "@/components/layout/UnderConstruction";
 import { Button } from "@/components/ui/Button";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { site } from "@/lib/site/config";
+import { canLink } from "@/lib/site/links";
 import { repositories } from "@/services";
 import { Community, FinalCta, Hero, Mission } from "./_home/sections";
 import { subscribeAction } from "./_newsletter/actions";
@@ -75,9 +76,11 @@ export default async function HomePage() {
             title="Biblioteca"
             description="Livros que sustentam o método, com o que cada um ensina e onde ele exagera."
             action={
-              <Button href="/biblioteca" variant="secondary">
-                Ver todos
-              </Button>
+              canLink("/biblioteca") ? (
+                <Button href="/biblioteca" variant="secondary">
+                  Ver todos
+                </Button>
+              ) : undefined
             }
           />
           <BookShelf books={books} />

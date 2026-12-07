@@ -1,6 +1,7 @@
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Crest } from "@/components/brand/Crest";
+import { canLink } from "@/lib/site/links";
 import type { AppAvailability, AppFeature } from "../domain/app-feature";
 
 /**
@@ -57,9 +58,11 @@ export function AppShowcase({
               Google Play · em breve
             </Button>
           )}
-          <Button href="/aplicativo" variant="ghost">
-            Conhecer o app →
-          </Button>
+          {canLink("/aplicativo") ? (
+            <Button href="/aplicativo" variant="ghost">
+              Conhecer o app →
+            </Button>
+          ) : null}
         </div>
       </div>
 

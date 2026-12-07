@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { findReference, formatReference } from "@/lib/references/verified";
+import { canLink } from "@/lib/site/links";
 import {
   headingIds,
   TEXT_FORMAT,
@@ -137,11 +138,13 @@ function RichBlock({ node }: { node: LexicalBlockNode }) {
         >
           <p className="font-display text-lg font-semibold">{String(fields.title ?? "")}</p>
           <p className="mt-2 text-ink-muted">{String(fields.text ?? "")}</p>
-          <div className="mt-4">
-            <Button href="/aplicativo" variant="secondary">
-              Conhecer o app
-            </Button>
-          </div>
+          {canLink("/aplicativo") ? (
+            <div className="mt-4">
+              <Button href="/aplicativo" variant="secondary">
+                Conhecer o app
+              </Button>
+            </div>
+          ) : null}
         </aside>
       );
     case "embed": {
