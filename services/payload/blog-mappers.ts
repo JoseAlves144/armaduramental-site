@@ -54,6 +54,8 @@ export function toSummary(doc: Cms.Article): ArticleSummary | null {
     readingMinutes: doc.readingMinutes ?? 1,
     cover: { motif: doc.coverMotif as CoverMotif, image: toImage(doc.cover) },
     tags: (doc.tags ?? []).filter(isDoc).map(toTag),
+    // Livro em rascunho chega só como id (o público não pode lê-lo) e fica de fora.
+    bookSlugs: (doc.relatedBooks ?? []).filter(isDoc).map((book) => book.slug),
   };
 }
 

@@ -45,7 +45,7 @@ export const Articles: CollectionConfig = {
   versions: { drafts: { autosave: { interval: 2000 } }, maxPerDoc: 30 },
   defaultSort: "-publishedAt",
   hooks: {
-    ...revalidate("articles"),
+    ...revalidate("articles", "books"),
     beforeChange: [
       ({ data }) => {
         const faqText = ((data.faq as { question?: string; answer?: string }[] | undefined) ?? [])
@@ -131,6 +131,15 @@ export const Articles: CollectionConfig = {
               maxRows: 3,
               filterOptions: ({ id }) => (id ? { id: { not_equals: id } } : true),
               admin: { description: "Vazio = escolhidos automaticamente pela categoria e pelas tags." },
+            },
+            {
+              name: "relatedBooks",
+              label: "Livros citados",
+              type: "relationship",
+              relationTo: "books",
+              hasMany: true,
+              maxRows: 4,
+              admin: { description: "Aparecem no fim do artigo; a página do livro mostra este artigo." },
             },
             {
               name: "sourceInstagramUrl",

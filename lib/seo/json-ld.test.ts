@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { breadcrumbJsonLd, organizationJsonLd, serializeJsonLd } from "./json-ld";
+import { bookJsonLd, breadcrumbJsonLd, organizationJsonLd, serializeJsonLd } from "./json-ld";
 
 describe("JSON-LD", () => {
   it("escapa < e separadores de linha para não fechar a tag <script>", () => {
@@ -60,5 +60,30 @@ describe("JSON-LD do artigo", () => {
     const { faqJsonLd } = await import("./json-ld");
     expect(faqJsonLd([])).toBeNull();
     expect(faqJsonLd([{ question: "P?", answer: "R" }])?.mainEntity).toHaveLength(1);
+  });
+});
+
+describe("JSON-LD do livro", () => {
+  const site = { url: "https://www.armaduramental.com", name: "Armadura Mental" };
+  const base = {
+    url: "https://www.armaduramental.com/biblioteca/garra",
+    title: "Garra",
+    author: "Angela Duckworth",
+    year: 2016,
+    description: "Perseverança.",
+  };
+
+  it("sem nota pessoal, não declara avaliação", () => {
+    const data = bookJsonLd(site, base) as Record<string, unknown>;
+    expect(data["@type"]).toBe("Book");
+    expect(data.review).toBeUndefined();
+  });
+
+  it("com nota, declara a resenha da marca de 1 a 5", () => {
+    const data = bookJsonLd(site, { ...base, rating: 4, reviewBody: "Bom." }) as {
+      review: { reviewRating: { ratingValue: number; bestRating: number }; author: { name: string } };
+    };
+    expect(data.review.reviewRating).toMatchObject({ ratingValue: 4, bestRating: 5 });
+    expect(data.review.author.name).toBe("Armadura Mental");
   });
 });

@@ -7,4 +7,5 @@ Módulo de feature (ver docs/01-ARQUITETURA.md §4). Estrutura ao ser implementa
 - `ui/` componentes da feature (Server Components por padrão)
 - `index.ts` API pública do módulo: outros módulos importam só daqui
 
-Status: reservado. Sprint prevista em docs/07-BACKLOG-E-SPRINTS.md.
+Status: S4 (Biblioteca). Coleção `books` no Payload (cms/collections/Books.ts), adaptador em services/payload/books.ts,
+páginas em app/(site)/biblioteca e prévia em app/(site)/previa/livros. A estante da Home vem do painel.

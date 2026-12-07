@@ -49,6 +49,8 @@ export interface ArticleSummary {
   readingMinutes: number;
   cover: { motif: CoverMotif; image?: ImageAsset };
   tags?: Tag[];
+  /** Livros citados (slugs, só os publicados). A página do livro lista os artigos que o citam. */
+  bookSlugs?: string[];
 }
 
 export interface FaqItem {

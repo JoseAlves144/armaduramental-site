@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Alert } from "@/components/ui/Alert";
 import { relatedArticles, tableOfContents } from "@/features/blog";
+import { citedBooks } from "@/features/books";
 import { draftArticles, isTeamMember, repositories } from "@/services";
 import { ArticleView } from "../../../blog/_components/ArticleView";
 
@@ -26,7 +27,7 @@ async function PreviewContent({ params }: Pick<PageProps<"/previa/artigos/[id]">
   if (!(await isTeamMember(requestHeaders))) notFound();
   const article = await draftArticles.getDraft(id);
   if (!article) notFound();
-  const all = await repositories.articles.listArticles();
+  const [all, books] = await Promise.all([repositories.articles.listArticles(), repositories.books.listBooks()]);
   return (
     <>
       <div className="container-page pt-6">
@@ -38,6 +39,7 @@ async function PreviewContent({ params }: Pick<PageProps<"/previa/artigos/[id]">
         article={article}
         toc={tableOfContents(article.body)}
         related={relatedArticles(article, all)}
+        books={citedBooks(article.bookSlugs, books)}
         preview
       />
     </>

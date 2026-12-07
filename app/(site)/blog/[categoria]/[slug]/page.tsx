@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { articleHref, getArticlePage, listArticleParams } from "@/features/blog";
+import { citedBooks } from "@/features/books";
 import { PLACEHOLDER_PARAM, requireFullSite, withPlaceholder } from "@/lib/site/guards";
 import { notFoundOrRedirect } from "@/lib/site/not-found-or-redirect";
 import { findRedirect, repositories } from "@/services";
@@ -41,7 +42,17 @@ export async function generateMetadata({ params }: PageProps<"/blog/[categoria]/
 export default async function ArticlePage({ params }: PageProps<"/blog/[categoria]/[slug]">) {
   requireFullSite();
   const { categoria, slug } = await params;
-  const data = await getArticlePage(repositories.articles, categoria, slug);
+  const [data, books] = await Promise.all([
+    getArticlePage(repositories.articles, categoria, slug),
+    repositories.books.listBooks(),
+  ]);
   if (!data) return notFoundOrRedirect(`/blog/${categoria}/${slug}`, findRedirect);
-  return <ArticleView article={data.article} toc={data.toc} related={data.related} />;
+  return (
+    <ArticleView
+      article={data.article}
+      toc={data.toc}
+      related={data.related}
+      books={citedBooks(data.article.bookSlugs, books)}
+    />
+  );
 }

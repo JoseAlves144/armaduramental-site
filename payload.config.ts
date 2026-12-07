@@ -8,6 +8,7 @@ import { buildConfig } from "payload";
 import sharp from "sharp";
 import { Articles } from "./cms/collections/Articles";
 import { Authors } from "./cms/collections/Authors";
+import { Books } from "./cms/collections/Books";
 import { Categories } from "./cms/collections/Categories";
 import { ConsentRecords } from "./cms/collections/ConsentRecords";
 import { Media } from "./cms/collections/Media";
@@ -35,7 +36,7 @@ export default buildConfig({
     dateFormat: "dd/MM/yyyy HH:mm",
   },
   i18n: { supportedLanguages: { pt }, fallbackLanguage: "pt" },
-  collections: [Articles, Categories, Tags, Authors, Media, Redirects, Subscribers, ConsentRecords, Users],
+  collections: [Articles, Books, Categories, Tags, Authors, Media, Redirects, Subscribers, ConsentRecords, Users],
   editor: lexicalEditor(),
   db: postgresAdapter({
     pool: { connectionString: resolveDatabaseUrl(process.env) },

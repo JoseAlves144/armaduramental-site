@@ -13,53 +13,53 @@
  * via the `definition` "supportedTimezones".
  */
 export type SupportedTimezones =
-  | "Pacific/Midway"
-  | "Pacific/Niue"
-  | "Pacific/Honolulu"
-  | "Pacific/Rarotonga"
-  | "America/Anchorage"
-  | "Pacific/Gambier"
-  | "America/Los_Angeles"
-  | "America/Tijuana"
-  | "America/Denver"
-  | "America/Phoenix"
-  | "America/Chicago"
-  | "America/Guatemala"
-  | "America/New_York"
-  | "America/Bogota"
-  | "America/Caracas"
-  | "America/Santiago"
-  | "America/Buenos_Aires"
-  | "America/Sao_Paulo"
-  | "Atlantic/South_Georgia"
-  | "Atlantic/Azores"
-  | "Atlantic/Cape_Verde"
-  | "Europe/London"
-  | "Europe/Berlin"
-  | "Africa/Lagos"
-  | "Europe/Athens"
-  | "Africa/Cairo"
-  | "Europe/Moscow"
-  | "Asia/Riyadh"
-  | "Asia/Dubai"
-  | "Asia/Baku"
-  | "Asia/Karachi"
-  | "Asia/Tashkent"
-  | "Asia/Calcutta"
-  | "Asia/Dhaka"
-  | "Asia/Almaty"
-  | "Asia/Jakarta"
-  | "Asia/Bangkok"
-  | "Asia/Shanghai"
-  | "Asia/Singapore"
-  | "Asia/Tokyo"
-  | "Asia/Seoul"
-  | "Australia/Brisbane"
-  | "Australia/Sydney"
-  | "Pacific/Guam"
-  | "Pacific/Noumea"
-  | "Pacific/Auckland"
-  | "Pacific/Fiji";
+  | 'Pacific/Midway'
+  | 'Pacific/Niue'
+  | 'Pacific/Honolulu'
+  | 'Pacific/Rarotonga'
+  | 'America/Anchorage'
+  | 'Pacific/Gambier'
+  | 'America/Los_Angeles'
+  | 'America/Tijuana'
+  | 'America/Denver'
+  | 'America/Phoenix'
+  | 'America/Chicago'
+  | 'America/Guatemala'
+  | 'America/New_York'
+  | 'America/Bogota'
+  | 'America/Caracas'
+  | 'America/Santiago'
+  | 'America/Buenos_Aires'
+  | 'America/Sao_Paulo'
+  | 'Atlantic/South_Georgia'
+  | 'Atlantic/Azores'
+  | 'Atlantic/Cape_Verde'
+  | 'Europe/London'
+  | 'Europe/Berlin'
+  | 'Africa/Lagos'
+  | 'Europe/Athens'
+  | 'Africa/Cairo'
+  | 'Europe/Moscow'
+  | 'Asia/Riyadh'
+  | 'Asia/Dubai'
+  | 'Asia/Baku'
+  | 'Asia/Karachi'
+  | 'Asia/Tashkent'
+  | 'Asia/Calcutta'
+  | 'Asia/Dhaka'
+  | 'Asia/Almaty'
+  | 'Asia/Jakarta'
+  | 'Asia/Bangkok'
+  | 'Asia/Shanghai'
+  | 'Asia/Singapore'
+  | 'Asia/Tokyo'
+  | 'Asia/Seoul'
+  | 'Australia/Brisbane'
+  | 'Australia/Sydney'
+  | 'Pacific/Guam'
+  | 'Pacific/Noumea'
+  | 'Pacific/Auckland'
+  | 'Pacific/Fiji';
 
 export interface Config {
   auth: {
@@ -68,34 +68,36 @@ export interface Config {
   blocks: {};
   collections: {
     articles: Article;
+    books: Book;
     categories: Category;
     tags: Tag;
     authors: Author;
     media: Media;
     redirects: Redirect;
     subscribers: Subscriber;
-    "consent-records": ConsentRecord;
+    'consent-records': ConsentRecord;
     users: User;
-    "payload-kv": PayloadKv;
-    "payload-locked-documents": PayloadLockedDocument;
-    "payload-preferences": PayloadPreference;
-    "payload-migrations": PayloadMigration;
+    'payload-kv': PayloadKv;
+    'payload-locked-documents': PayloadLockedDocument;
+    'payload-preferences': PayloadPreference;
+    'payload-migrations': PayloadMigration;
   };
   collectionsJoins: {};
   collectionsSelect: {
     articles: ArticlesSelect<false> | ArticlesSelect<true>;
+    books: BooksSelect<false> | BooksSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     tags: TagsSelect<false> | TagsSelect<true>;
     authors: AuthorsSelect<false> | AuthorsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     subscribers: SubscribersSelect<false> | SubscribersSelect<true>;
-    "consent-records": ConsentRecordsSelect<false> | ConsentRecordsSelect<true>;
+    'consent-records': ConsentRecordsSelect<false> | ConsentRecordsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
-    "payload-kv": PayloadKvSelect<false> | PayloadKvSelect<true>;
-    "payload-locked-documents": PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
-    "payload-preferences": PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
-    "payload-migrations": PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>;
+    'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
+    'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
+    'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
+    'payload-migrations': PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>;
   };
   db: {
     defaultIDType: number;
@@ -150,8 +152,8 @@ export interface Article {
         version: number;
         [k: string]: unknown;
       }[];
-      direction: ("ltr" | "rtl") | null;
-      format: "left" | "start" | "center" | "right" | "end" | "justify" | "";
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
       indent: number;
       version: number;
     };
@@ -170,11 +172,15 @@ export interface Article {
   /**
    * Só fontes da lista verificada. Aparecem na seção “Fontes” do artigo.
    */
-  references?: ("E1" | "E2" | "E3" | "E4" | "E5" | "E6" | "E7" | "E8" | "E9" | "E10")[] | null;
+  references?: ('E1' | 'E2' | 'E3' | 'E4' | 'E5' | 'E6' | 'E7' | 'E8' | 'E9' | 'E10')[] | null;
   /**
    * Vazio = escolhidos automaticamente pela categoria e pelas tags.
    */
   relatedArticles?: (number | Article)[] | null;
+  /**
+   * Aparecem no fim do artigo; a página do livro mostra este artigo.
+   */
+  relatedBooks?: (number | Book)[] | null;
   sourceInstagramUrl?: string | null;
   seo?: {
     title?: string | null;
@@ -196,7 +202,7 @@ export interface Article {
   /**
    * Capa gerada no estilo do Instagram. Uma imagem abaixo a substitui.
    */
-  coverMotif: "curve" | "battery" | "year" | "shield" | "trigger";
+  coverMotif: 'curve' | 'battery' | 'year' | 'shield' | 'trigger';
   cover?: (number | null) | Media;
   /**
    * Calculado ao salvar.
@@ -204,66 +210,74 @@ export interface Article {
   readingMinutes?: number | null;
   updatedAt: string;
   createdAt: string;
-  _status?: ("draft" | "published") | null;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "categories".
+ * via the `definition` "books".
  */
-export interface Category {
+export interface Book {
   id: number;
-  name: string;
+  title: string;
+  author: string;
+  /**
+   * Obras antigas: ano aproximado (ex.: 180).
+   */
+  year: number;
+  brPublisher?: string | null;
+  /**
+   * Aparece na estante. Ex.: "identidade e ambiente".
+   */
+  theme: string;
+  /**
+   * Uma frase. Ex.: "Quem recomeça toda segunda-feira."
+   */
+  audience: string;
+  /**
+   * 2 a 3 parágrafos, separados por uma linha em branco.
+   */
+  summary: string;
+  keyLessons: {
+    text: string;
+    id?: string | null;
+  }[];
+  /**
+   * Onde o livro exagera ou o que a pesquisa revisou. Parágrafos separados por linha em branco.
+   */
+  caveats: string;
+  /**
+   * Vazio = a página não mostra estrelas.
+   */
+  personalRating?: number | null;
+  /**
+   * 1 parágrafo, na primeira pessoa. Aparece junto das estrelas.
+   */
+  personalNote?: string | null;
+  seo?: {
+    title?: string | null;
+    description?: string | null;
+  };
   /**
    * Gerado automaticamente. Evite mudar depois de publicar: links antigos quebram (crie um redirecionamento).
    */
   slug: string;
-  description?: string | null;
+  /**
+   * Agrupa o livro na Biblioteca e liga ao app.
+   */
   attribute:
-    "disciplina" | "forca" | "defesa" | "espirito" | "foco" | "agilidade" | "resistencia" | "inteligencia" | "carisma";
+    'disciplina' | 'forca' | 'defesa' | 'espirito' | 'foco' | 'agilidade' | 'resistencia' | 'inteligencia' | 'carisma';
+  featured?: boolean | null;
+  /**
+   * Menor aparece primeiro.
+   */
   order?: number | null;
+  /**
+   * Só com licença de uso. Vazio = capa tipográfica da marca.
+   */
+  cover?: (number | null) | Media;
   updatedAt: string;
   createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "tags".
- */
-export interface Tag {
-  id: number;
-  name: string;
-  /**
-   * Gerado automaticamente. Evite mudar depois de publicar: links antigos quebram (crie um redirecionamento).
-   */
-  slug: string;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "authors".
- */
-export interface Author {
-  id: number;
-  name: string;
-  /**
-   * Gerado automaticamente. Evite mudar depois de publicar: links antigos quebram (crie um redirecionamento).
-   */
-  slug: string;
-  /**
-   * Ex.: Fundador da Armadura Mental
-   */
-  role?: string | null;
-  bio?: string | null;
-  avatar?: (number | null) | Media;
-  socials?:
-    | {
-        label: string;
-        url: string;
-        id?: string | null;
-      }[]
-    | null;
-  updatedAt: string;
-  createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -317,6 +331,65 @@ export interface Media {
   };
 }
 /**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "categories".
+ */
+export interface Category {
+  id: number;
+  name: string;
+  /**
+   * Gerado automaticamente. Evite mudar depois de publicar: links antigos quebram (crie um redirecionamento).
+   */
+  slug: string;
+  description?: string | null;
+  attribute:
+    'disciplina' | 'forca' | 'defesa' | 'espirito' | 'foco' | 'agilidade' | 'resistencia' | 'inteligencia' | 'carisma';
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tags".
+ */
+export interface Tag {
+  id: number;
+  name: string;
+  /**
+   * Gerado automaticamente. Evite mudar depois de publicar: links antigos quebram (crie um redirecionamento).
+   */
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "authors".
+ */
+export interface Author {
+  id: number;
+  name: string;
+  /**
+   * Gerado automaticamente. Evite mudar depois de publicar: links antigos quebram (crie um redirecionamento).
+   */
+  slug: string;
+  /**
+   * Ex.: Fundador da Armadura Mental
+   */
+  role?: string | null;
+  bio?: string | null;
+  avatar?: (number | null) | Media;
+  socials?:
+    | {
+        label: string;
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * Use quando mudar o endereço de um artigo ou categoria, para links antigos continuarem funcionando.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -339,7 +412,7 @@ export interface Redirect {
 export interface Subscriber {
   id: number;
   email: string;
-  status: "pendente" | "confirmado" | "descadastrado" | "anonimizado";
+  status: 'pendente' | 'confirmado' | 'descadastrado' | 'anonimizado';
   /**
    * Onde a pessoa se inscreveu.
    */
@@ -361,7 +434,7 @@ export interface Subscriber {
 export interface ConsentRecord {
   id: number;
   subscriber: number | Subscriber;
-  purpose: "newsletter";
+  purpose: 'newsletter';
   consentVersion: string;
   consentText: string;
   ipHash: string;
@@ -394,7 +467,7 @@ export interface User {
       }[]
     | null;
   password?: string | null;
-  collection: "users";
+  collection: 'users';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -421,44 +494,48 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
-        relationTo: "articles";
+        relationTo: 'articles';
         value: number | Article;
       } | null)
     | ({
-        relationTo: "categories";
+        relationTo: 'books';
+        value: number | Book;
+      } | null)
+    | ({
+        relationTo: 'categories';
         value: number | Category;
       } | null)
     | ({
-        relationTo: "tags";
+        relationTo: 'tags';
         value: number | Tag;
       } | null)
     | ({
-        relationTo: "authors";
+        relationTo: 'authors';
         value: number | Author;
       } | null)
     | ({
-        relationTo: "media";
+        relationTo: 'media';
         value: number | Media;
       } | null)
     | ({
-        relationTo: "redirects";
+        relationTo: 'redirects';
         value: number | Redirect;
       } | null)
     | ({
-        relationTo: "subscribers";
+        relationTo: 'subscribers';
         value: number | Subscriber;
       } | null)
     | ({
-        relationTo: "consent-records";
+        relationTo: 'consent-records';
         value: number | ConsentRecord;
       } | null)
     | ({
-        relationTo: "users";
+        relationTo: 'users';
         value: number | User;
       } | null);
   globalSlug?: string | null;
   user: {
-    relationTo: "users";
+    relationTo: 'users';
     value: number | User;
   };
   updatedAt: string;
@@ -471,7 +548,7 @@ export interface PayloadLockedDocument {
 export interface PayloadPreference {
   id: number;
   user: {
-    relationTo: "users";
+    relationTo: 'users';
     value: number | User;
   };
   key?: string | null;
@@ -515,6 +592,7 @@ export interface ArticlesSelect<T extends boolean = true> {
       };
   references?: T;
   relatedArticles?: T;
+  relatedBooks?: T;
   sourceInstagramUrl?: T;
   seo?:
     | T
@@ -532,6 +610,42 @@ export interface ArticlesSelect<T extends boolean = true> {
   coverMotif?: T;
   cover?: T;
   readingMinutes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "books_select".
+ */
+export interface BooksSelect<T extends boolean = true> {
+  title?: T;
+  author?: T;
+  year?: T;
+  brPublisher?: T;
+  theme?: T;
+  audience?: T;
+  summary?: T;
+  keyLessons?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  caveats?: T;
+  personalRating?: T;
+  personalNote?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
+  slug?: T;
+  attribute?: T;
+  featured?: T;
+  order?: T;
+  cover?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -747,7 +861,7 @@ export interface CollectionsWidget {
   data?: {
     [k: string]: unknown;
   };
-  width: "full";
+  width: 'full';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -757,6 +871,7 @@ export interface Auth {
   [k: string]: unknown;
 }
 
-declare module "payload" {
+
+declare module 'payload' {
   export interface GeneratedTypes extends Config {}
 }

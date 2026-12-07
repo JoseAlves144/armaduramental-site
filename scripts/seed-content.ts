@@ -1,5 +1,5 @@
 /**
- * Conteúdo inicial do CMS (S-23): categorias, tags, autor provisório e os artigos da pauta.
+ * Conteúdo inicial do CMS (S-23): categorias, tags, autor provisório e os artigos da pauta. Livros (S4): seedBookContent.
  * Usado por `npm run seed` (computador/CI) e pela migração 20261206_conteudo_inicial (produção, roda uma vez
  * no deploy, sem ninguém precisar manusear a URL do banco).
  *
@@ -8,6 +8,7 @@
  */
 import type { Payload, PayloadRequest } from "payload";
 import { seedArticles } from "@/content/articles";
+import { seedBooks } from "@/content/books";
 import { seedCategories, seedTags } from "@/content/taxonomy";
 
 interface SeedOptions {
@@ -80,4 +81,36 @@ export async function seedContent(payload: Payload, { publish, req, log = consol
   }
 
   log(`Pronto: ${seedCategories.length} categorias, ${seedTags.length} tags, ${seedArticles.length} artigos.`);
+}
+
+/**
+ * Livros iniciais (S4). Separado de seedContent porque a migração antiga (20261206) roda antes de a tabela de
+ * livros existir. Como RASCUNHO (produção, migração 20261207_livros_iniciais): só cria o que falta; depois de
+ * criado, o livro é do autor e nunca é sobrescrito. PUBLICADO (seed:publicado, computador e CI): grava por cima,
+ * para o site de teste sempre ter a estante. A nota pessoal nunca é preenchida aqui.
+ */
+export async function seedBookContent(payload: Payload, { publish, req, log = console.log }: SeedOptions) {
+  for (const book of seedBooks) {
+    const found = await payload.find({
+      collection: "books",
+      where: { slug: { equals: book.slug } },
+      limit: 1,
+      draft: true,
+      req,
+    });
+    const existing = found.docs[0];
+    if (existing && !publish) {
+      log(`Livro já existe (mantido): ${book.title}`);
+      continue;
+    }
+    const data = {
+      ...book,
+      keyLessons: book.keyLessons.map((text) => ({ text })),
+      featured: true,
+      _status: publish ? ("published" as const) : ("draft" as const),
+    };
+    if (existing) await payload.update({ collection: "books", id: existing.id, data, req });
+    else await payload.create({ collection: "books", data, draft: !publish, req });
+    log(`${publish ? "Livro publicado" : "Livro em rascunho"}: ${book.title}`);
+  }
 }

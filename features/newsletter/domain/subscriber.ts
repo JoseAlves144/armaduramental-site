@@ -30,8 +30,8 @@ export function normalizeEmail(raw: unknown): string | null {
   return EMAIL_PATTERN.test(email) ? email : null;
 }
 
-/** Origem da inscrição, para medir o funil (doc 05: comece, artigo:slug, rodapé, lead-magnet:slug). */
-const SOURCE_PATTERN = /^(home|comece|newsletter|rodape|artigo:[a-z0-9-]{1,120})$/;
+/** Origem da inscrição, para medir o funil (doc 05: comece, artigo:slug, livro:slug, rodapé). */
+const SOURCE_PATTERN = /^(home|comece|newsletter|rodape|(artigo|livro):[a-z0-9-]{1,120})$/;
 
 export function normalizeSource(raw: unknown): string {
   return typeof raw === "string" && SOURCE_PATTERN.test(raw) ? raw : "desconhecida";

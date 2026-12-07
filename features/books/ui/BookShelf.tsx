@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
 import { AppLink as Link } from "@/components/ui/AppLink";
 import { canLink } from "@/lib/site/links";
-import { bookHref, type BookSummary } from "../domain/book";
+import { bookByline, bookHref, type BookSummary } from "../domain/book";
+import { BookCover } from "./BookCover";
+import { StarRating } from "./StarRating";
 
 /**
  * Estante horizontal com rolagem nativa e "encaixe" (scroll-snap). Funciona com toque, trackpad e teclado
@@ -16,24 +18,40 @@ export function BookShelf({ books }: { books: BookSummary[] }) {
     >
       {books.map((book) => (
         <li key={book.slug} className="w-[168px] shrink-0 snap-start">
-          <BookLink href={bookHref(book)}>
-            <div className="duration-hover flex aspect-[2/3] flex-col justify-between rounded-xs border border-line bg-gradient-to-br from-surface-hover to-canvas-deep p-3.5 transition-colors group-hover:border-ink-muted">
-              <span className="text-[0.6875rem] font-semibold tracking-[0.08em] text-ink-muted uppercase">
-                {book.author}
-              </span>
-              <span className="font-display text-[0.9375rem] leading-tight font-semibold">{book.title}</span>
-            </div>
-            <p className="mt-2.5 text-sm leading-snug text-ink-muted">
-              {book.author.split(" ").at(-1)} ({book.year}) · {book.theme}
-            </p>
-          </BookLink>
+          <BookTile book={book} />
         </li>
       ))}
     </ul>
   );
 }
 
-/** A página de cada livro chega na S4; até lá, no site público, a capa aparece sem link (ver lib/site/links.ts). */
+/** Grade da página /biblioteca: as mesmas fichas da estante, em colunas. */
+export function BookGrid({ books }: { books: BookSummary[] }) {
+  return (
+    <ul className="grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
+      {books.map((book) => (
+        <li key={book.slug}>
+          <BookTile book={book} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function BookTile({ book }: { book: BookSummary }) {
+  return (
+    <BookLink href={bookHref(book)}>
+      <BookCover book={book} />
+      <p className="mt-2.5 text-sm leading-snug text-ink-muted">
+        <span className="sr-only">{book.title}, </span>
+        {bookByline({ author: book.author.split(" ").at(-1) ?? book.author, year: book.year })} · {book.theme}
+      </p>
+      {book.personalRating ? <StarRating rating={book.personalRating} size={14} className="mt-1.5" /> : null}
+    </BookLink>
+  );
+}
+
+/** Sem a página do livro no ar (site público antes da publicação), a capa aparece sem link (lib/site/links.ts). */
 function BookLink({ href, children }: { href: string; children: ReactNode }) {
   if (!canLink(href)) return <div className="block">{children}</div>;
   return (

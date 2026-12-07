@@ -114,3 +114,42 @@ export function faqJsonLd(items: { question: string; answer: string }[]): JsonLd
     })),
   };
 }
+
+export interface BookJsonLdInput {
+  url: string;
+  title: string;
+  author: string;
+  year: number;
+  description: string;
+  imageUrl?: string;
+  brPublisher?: string;
+  /** Nota pessoal 1–5. Sem nota, sem Review (o Google só aceita avaliação visível na página). */
+  rating?: number;
+  reviewBody?: string;
+}
+
+/** Book (doc 06 §2) com a resenha da marca quando há nota pessoal visível. */
+export function bookJsonLd(site: Pick<SiteConfig, "url" | "name">, input: BookJsonLdInput): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Book",
+    "@id": `${input.url}#livro`,
+    url: input.url,
+    name: input.title,
+    author: { "@type": "Person", name: input.author },
+    datePublished: String(input.year),
+    description: input.description,
+    ...(input.imageUrl ? { image: input.imageUrl } : {}),
+    ...(input.brPublisher ? { publisher: { "@type": "Organization", name: input.brPublisher } } : {}),
+    ...(input.rating
+      ? {
+          review: {
+            "@type": "Review",
+            reviewRating: { "@type": "Rating", ratingValue: input.rating, bestRating: 5, worstRating: 1 },
+            author: { "@type": "Organization", "@id": `${site.url}/#organizacao`, name: site.name },
+            ...(input.reviewBody ? { reviewBody: input.reviewBody } : {}),
+          },
+        }
+      : {}),
+  };
+}

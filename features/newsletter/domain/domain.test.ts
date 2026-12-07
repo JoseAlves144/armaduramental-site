@@ -21,10 +21,11 @@ describe("e-mail do inscrito", () => {
 });
 
 describe("origem da inscrição", () => {
-  it.each(["comece", "home", "rodape", "newsletter", "artigo:quanto-tempo-leva"])("aceita %s", (source) =>
-    expect(normalizeSource(source)).toBe(source),
+  it.each(["comece", "home", "rodape", "newsletter", "artigo:quanto-tempo-leva", "livro:garra"])(
+    "aceita %s",
+    (source) => expect(normalizeSource(source)).toBe(source),
   );
-  it.each(["", "artigo:", "outra", "<script>", 1])("troca %s por desconhecida", (source) =>
+  it.each(["", "artigo:", "livro:", "outra", "<script>", 1])("troca %s por desconhecida", (source) =>
     expect(normalizeSource(source)).toBe("desconhecida"),
   );
 });

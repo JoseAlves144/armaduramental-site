@@ -1,72 +1,15 @@
 /**
- * DADOS DE EXEMPLO de livros, vídeos e recursos do app até essas coleções entrarem no CMS (S4/S5).
+ * DADOS DE EXEMPLO de vídeos e recursos do app até essas coleções entrarem no CMS.
  *
  * Nada aqui é inventado como fato:
  * - Vídeos: títulos reais da pauta (ArmaduraMental-Marca/03_Youtube/PAUTA.md), ainda não gravados.
  * - Artigos: saíram daqui na S2 (agora no Payload; texto inicial em content/articles).
- * - Livros: lista "Livros" de ArmaduraMental-Marca/08_Documentacao/REFERENCIAS-VERIFICADAS.md.
+ * - Livros: saíram daqui na S4 (agora no Payload; texto inicial em content/books.ts).
  * - Recursos do app: funcionalidades que já existem no app Android v1.0.
  * Este conteúdo só aparece em ambiente local e nas prévias: a produção mostra "em construção" até a S3.
  */
 import type { AppFeature } from "@/features/app-showcase/domain/app-feature";
-import type { BookSummary } from "@/features/books/domain/book";
 import type { VideoSummary } from "@/features/videos/domain/video";
-
-export const sampleBooks: BookSummary[] = [
-  {
-    slug: "habitos-atomicos",
-    title: "Hábitos Atômicos",
-    author: "James Clear",
-    year: 2018,
-    brPublisher: "Alta Books",
-    theme: "identidade e ambiente",
-    attribute: "disciplina",
-  },
-  {
-    slug: "o-poder-do-habito",
-    title: "O Poder do Hábito",
-    author: "Charles Duhigg",
-    year: 2012,
-    brPublisher: "Objetiva",
-    theme: "deixa, rotina, recompensa",
-    attribute: "disciplina",
-  },
-  {
-    slug: "trabalho-focado",
-    title: "Trabalho Focado",
-    author: "Cal Newport",
-    year: 2016,
-    brPublisher: "Alta Books",
-    theme: "foco profundo",
-    attribute: "foco",
-  },
-  {
-    slug: "garra",
-    title: "Garra",
-    author: "Angela Duckworth",
-    year: 2016,
-    brPublisher: "Intrínseca",
-    theme: "perseverança",
-    attribute: "resistencia",
-  },
-  {
-    slug: "meditacoes",
-    title: "Meditações",
-    author: "Marco Aurélio",
-    year: 180,
-    theme: "disciplina interior",
-    attribute: "espirito",
-  },
-  {
-    slug: "em-busca-de-sentido",
-    title: "Em busca de sentido",
-    author: "Viktor Frankl",
-    year: 1946,
-    brPublisher: "Vozes",
-    theme: "propósito",
-    attribute: "espirito",
-  },
-];
 
 export const sampleVideos: VideoSummary[] = [
   {

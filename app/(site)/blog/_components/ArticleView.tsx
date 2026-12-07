@@ -19,6 +19,7 @@ import {
   type ArticleSummary,
   type TocEntry,
 } from "@/features/blog";
+import { BookShelf, type BookSummary } from "@/features/books";
 import { NewsletterSignup } from "@/features/newsletter";
 import { subscribeAction } from "../../_newsletter/actions";
 import { newsletterEnabled } from "../../_newsletter/deps";
@@ -35,11 +36,14 @@ export function ArticleView({
   article,
   toc,
   related,
+  books = [],
   preview = false,
 }: {
   article: Article;
   toc: TocEntry[];
   related: ArticleSummary[];
+  /** Livros citados (publicados), na ordem escolhida no painel. */
+  books?: BookSummary[];
   preview?: boolean;
 }) {
   const url = new URL(articleHref(article), site.url).toString();
@@ -124,6 +128,15 @@ export function ArticleView({
           </div>
         </div>
       </article>
+
+      {books.length > 0 ? (
+        <Section labelledBy="livros-citados-titulo">
+          <h2 id="livros-citados-titulo" className="mb-8 text-[clamp(1.5rem,2.6vw,1.875rem)] font-semibold">
+            Livros citados
+          </h2>
+          <BookShelf books={books} />
+        </Section>
+      ) : null}
 
       <Section labelledBy="newsletter-titulo">
         <NewsletterSignup

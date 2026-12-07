@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { articleHref, categoryHref, isCategoryIndexable, MIN_ARTICLES_TO_INDEX_TAG } from "@/features/blog";
+import { bookHref } from "@/features/books";
 import { site } from "@/lib/site/config";
+import { isLiveRoute } from "@/lib/site/routes";
 import { repositories } from "@/services";
 
 /**
@@ -11,10 +13,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const url = (path: string) => new URL(path, site.url).toString();
   if (!site.showFullSite) return [{ url: url("/"), changeFrequency: "weekly", priority: 1 }];
 
-  const [articles, categories, tags] = await Promise.all([
+  const [articles, categories, tags, books] = await Promise.all([
     repositories.articles.listArticles(),
     repositories.articles.listCategories(),
     repositories.articles.listTags(),
+    // A Biblioteca entra no sitemap junto com o menu (quando /biblioteca estiver em LIVE_ROUTES).
+    isLiveRoute("/biblioteca") ? repositories.books.listBooks() : Promise.resolve([]),
   ]);
   const newest = articles[0]?.publishedAt;
 
@@ -41,6 +45,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
+    ...(isLiveRoute("/biblioteca")
+      ? [{ url: url("/biblioteca"), changeFrequency: "monthly" as const, priority: 0.7 }]
+      : []),
+    ...books.map((book) => ({ url: url(bookHref(book)), changeFrequency: "monthly" as const, priority: 0.6 })),
     ...tags
       .filter(
         (tag) => articles.filter((a) => a.tags?.some((t) => t.slug === tag.slug)).length >= MIN_ARTICLES_TO_INDEX_TAG,
