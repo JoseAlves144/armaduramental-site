@@ -165,7 +165,8 @@ export const Books: CollectionConfig = {
       relationTo: "media",
       admin: {
         position: "sidebar",
-        description: "Só com licença de uso. Vazio = capa tipográfica da marca.",
+        description:
+          "Use a capa oficial da editora (divulgação) e preencha o crédito. Vazio = capa tipográfica da marca.",
       },
     },
   ],

@@ -8,14 +8,14 @@ A nota pessoal em estrelas aparece, preenchida pelo autor.
 
 ## 1. O que foi entregue
 
-| Item | Entrega                                                                                                                                                                                                                                                                                                       |
-| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Item | Entrega                                                                                                                                                                                                                                                                                                            |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | S-31 | Coleção **Livros** no painel (rascunho, salvamento automático, histórico). Campos: título, autor, ano, editora no Brasil, tema, para quem é, resumo, ensinamentos (3 a 7), cuidados e críticas, nota 1–5 e comentário (aba "Sua opinião"), atributo, destaque na Home, ordem, capa opcional e SEO. Botão "Prévia". |
-| S-31 | Página `/biblioteca/[slug]`: ficha, "Nossa nota" com estrelas (só com nota), resumo, ensinamentos, críticas, bloco "No app", artigos que citam o livro e inscrição na newsletter (origem `livro:slug`). JSON-LD `Book`, com `Review` só quando há nota visível.                                           |
-| S-32 | Página `/biblioteca` agrupada pelos atributos do app, com atalhos por tema no topo (âncoras, sem JavaScript, página estática).                                                                                                                                                                                  |
-| S-35 | Artigo ganhou o campo **Livros citados**: a seção aparece no fim do artigo, e a página do livro lista os artigos que o citam. Vídeos entram nas ligações na 2ª parte.                                                                                                                                       |
-| —    | Estante da Home passou a vir do painel (saíram os dados de exemplo). Seção "Vídeos" da Home some do site público até o canal ter vídeos; nas prévias, os exemplos continuam para revisar o desenho.                                                                                                         |
-| —    | Conteúdo inicial: 6 livros escritos a partir da lista de referências verificadas da marca, com críticas apoiadas em estudos da lista (Lally 2010, Gollwitzer & Sheeran 2006, Hagger 2016, Mark 2008) e em Credé 2017. Entram em produção como **rascunho** (migração `20261207_110000_livros_iniciais`). |
+| S-31 | Página `/biblioteca/[slug]`: ficha, "Nossa nota" com estrelas (só com nota), resumo, ensinamentos, críticas, bloco "No app", artigos que citam o livro e inscrição na newsletter (origem `livro:slug`). JSON-LD `Book`, com `Review` só quando há nota visível.                                                    |
+| S-32 | Página `/biblioteca` agrupada pelos atributos do app, com atalhos por tema no topo (âncoras, sem JavaScript, página estática).                                                                                                                                                                                     |
+| S-35 | Artigo ganhou o campo **Livros citados**: a seção aparece no fim do artigo, e a página do livro lista os artigos que o citam. Vídeos entram nas ligações na 2ª parte.                                                                                                                                              |
+| —    | Estante da Home passou a vir do painel (saíram os dados de exemplo). Seção "Vídeos" da Home some do site público até o canal ter vídeos; nas prévias, os exemplos continuam para revisar o desenho.                                                                                                                |
+| —    | Conteúdo inicial: 6 livros escritos a partir da lista de referências verificadas da marca, com críticas apoiadas em estudos da lista (Lally 2010, Gollwitzer & Sheeran 2006, Hagger 2016, Mark 2008) e em Credé 2017. Entram em produção como **rascunho** (migração `20261207_110000_livros_iniciais`).           |
 
 ## 2. Como a Biblioteca entra no ar (dois passos)
 
@@ -37,8 +37,15 @@ A nota pessoal em estrelas aparece, preenchida pelo autor.
   Com 30+ livros, vale páginas por atributo.
 - **Nota pessoal é opinião do autor**: o seed nunca preenche. Sem nota, sem estrelas e sem `Review` no JSON-LD
   (o Google só aceita avaliação visível na página).
-- **Capas**: tipográficas por padrão. Capa oficial só com licença (campo opcional no painel).
+- **Capas**: capa oficial da editora (divulgação, uso em resenha/crítica, art. 46, III da Lei 9.610/98) com crédito; vazio = capa tipográfica.
 - **Seed em produção não sobrescreve**: depois de criado, o livro é do autor. Só o `seed:publicado`
   (computador e CI) grava por cima.
 - **Rascunho antigo não aparece em artigos**: um artigo que cita um livro em rascunho simplesmente não mostra
   esse livro (o público não pode lê-lo).
+
+## 4. Lançamento (2026-12-09)
+
+- Os 6 livros foram revisados, receberam nota e capa e foram publicados pelo autor. `/biblioteca` entrou em `LIVE_ROUTES`.
+- Blob na Vercel: conexões novas usam OIDC por padrão (só `BLOB_STORE_ID`). O plugin do Payload 3.94 exige
+  `BLOB_READ_WRITE_TOKEN`: conecte a loja com "Add a read-write token env var" marcado. Sem ele, o log mostra
+  "without storage adapters: media" e o envio falha com `mkdir .data`.

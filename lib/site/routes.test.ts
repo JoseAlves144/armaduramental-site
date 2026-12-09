@@ -9,7 +9,9 @@ describe("rotas publicadas", () => {
     ["/blog", true],
     ["/sobre", true],
     ["/comece", true],
-    ["/biblioteca", false],
+    ["/biblioteca", true],
+    ["/biblioteca/garra", true],
+    ["/videos", false],
     ["/blog/habitos/66-dias", true],
   ])("%s → %s", (href, live) => expect(isLiveRoute(href)).toBe(live));
 });
