@@ -12,6 +12,7 @@ export interface FormState {
 
 export type NoticeCode =
   | "enviado"
+  | "lista-app"
   | "fechado"
   | "email"
   | "consentimento"

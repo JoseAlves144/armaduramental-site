@@ -24,6 +24,12 @@ export const NOTICES: Record<NoticeCode, Notice> = {
     tone: "success",
     next: { href: "/blog", label: "Enquanto isso, ler os artigos" },
   },
+  "lista-app": {
+    title: "Você está na lista do app.",
+    message: MESSAGES.appConfirmed,
+    tone: "success",
+    next: { href: "/blog", label: "Enquanto isso, ler os artigos" },
+  },
   "pedido-recebido": {
     title: "Pedido recebido.",
     message: EXIT_MESSAGES.deletionRequested,
@@ -53,7 +59,7 @@ export const NOTICES: Record<NoticeCode, Notice> = {
   "link-invalido": { title: "Link inválido.", message: MESSAGES.linkInvalid, tone: "danger", next: BACK_TO_FORM },
   "link-vencido": { title: "Link vencido.", message: MESSAGES.linkExpired, tone: "danger", next: BACK_TO_FORM },
   saiu: {
-    title: "Você saiu da lista.",
+    title: "Você saiu das listas.",
     message: EXIT_MESSAGES.unsubscribed,
     tone: "success",
     next: { href: "/blog", label: "Continuar lendo o blog" },

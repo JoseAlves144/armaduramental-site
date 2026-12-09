@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { signToken } from "@/lib/security/tokens";
 import type { EmailMessage, NewConsent, NewsletterDeps, SubscriberRepository } from "../domain/ports";
-import type { Subscriber } from "../domain/subscriber";
+import type { ListId, Subscriber } from "../domain/subscriber";
 import { applyRetention, authorizeDownload, executeDeletion, requestDeletion, unsubscribe } from "./exit";
 import { confirm, MESSAGES, subscribe } from "./signup";
 
@@ -22,7 +22,14 @@ class MemoryRepo implements SubscriberRepository {
     return this.rows.find((r) => r.confirmTokenHash === hash) ?? null;
   }
   async create(data: Parameters<SubscriberRepository["create"]>[0]) {
-    const row: Subscriber = { id: String(this.rows.length + 1), createdAt: this.clock(), ...data };
+    const row: Subscriber = {
+      id: String(this.rows.length + 1),
+      createdAt: this.clock(),
+      lists: [],
+      pendingLists: [],
+      betaTester: false,
+      ...data,
+    };
     this.rows.push(row);
     return row;
   }
@@ -51,6 +58,7 @@ let now: Date;
 let repo: MemoryRepo;
 let sent: EmailMessage[];
 let contacts: string[];
+let contactLists: ListId[][];
 let deps: NewsletterDeps;
 
 const linkFrom = (message: EmailMessage | undefined, prefix: string) => {
@@ -77,12 +85,16 @@ beforeEach(() => {
   repo = new MemoryRepo(clock);
   sent = [];
   contacts = [];
+  contactLists = [];
   deps = {
     enabled: true,
     subscribers: repo,
     mailer: { send: async (m) => void sent.push(m) },
     contacts: {
-      addConfirmed: async (email) => void contacts.push(`+${email}`),
+      addConfirmed: async (email, { lists }) => {
+        contacts.push(`+${email}`);
+        contactLists.push(lists);
+      },
       unsubscribe: async (email) => void contacts.push(`-${email}`),
       remove: async (email) => void contacts.push(`x${email}`),
     },
@@ -293,5 +305,59 @@ describe("LGPD", () => {
     advance(31 * DAY);
     expect(await applyRetention(deps)).toBe(2);
     expect(repo.rows.map((r) => r.status)).toEqual(["anonimizado", "confirmado", "anonimizado"]);
+  });
+});
+
+const appForm = (overrides: Partial<Parameters<typeof subscribe>[1]> = {}) =>
+  form({ list: "app", source: "aplicativo", ...overrides });
+
+describe("lista do app (S5)", () => {
+  it("inscreve só na lista do app, com consentimento próprio, e confirma sem o Protocolo", async () => {
+    await subscribe(deps, appForm({ beta: "on" }));
+    expect(repo.rows[0]).toMatchObject({ status: "pendente", lists: [], pendingLists: ["app"], betaTester: true });
+    expect(repo.consents[0]?.consent.purpose).toBe("app");
+    expect(sent[0]?.subject).toMatch(/lista do app/);
+
+    const result = await confirm(deps, linkFrom(sent[0], "token="));
+    expect(result).toMatchObject({ status: "success", message: MESSAGES.appConfirmed, notice: "lista-app" });
+    expect(result.link).toBeUndefined();
+    expect(repo.rows[0]).toMatchObject({ status: "confirmado", lists: ["app"], pendingLists: [] });
+    expect(contactLists).toEqual([["app"]]);
+    expect(sent[1]?.subject).toMatch(/lista do app/);
+    expect(sent[1]?.text).toMatch(/convite/);
+  });
+
+  it("quem já assina a carta precisa confirmar a lista nova e continua na carta", async () => {
+    await confirmedSubscriber();
+    advance(5 * 60_000);
+    await subscribe(deps, appForm({ ip: "10.0.0.2" }));
+    expect(sent.at(-1)?.subject).toMatch(/Confirme/);
+    expect(repo.rows[0]).toMatchObject({ status: "confirmado", lists: ["newsletter"], pendingLists: ["app"] });
+
+    await confirm(deps, linkFrom(sent.at(-1), "token="));
+    expect(repo.rows[0]).toMatchObject({ lists: ["newsletter", "app"], pendingLists: [] });
+    expect(contactLists.at(-1)).toEqual(["app"]);
+  });
+
+  it("assinante do app não baixa o Protocolo", async () => {
+    await subscribe(deps, appForm());
+    await confirm(deps, linkFrom(sent[0], "token="));
+    const token = signToken({ sid: "1", m: "protocolo-30-dias" }, SECRET, "baixar", new Date(now.getTime() + DAY));
+    expect(await authorizeDownload(deps, "protocolo-30-dias", token)).toBeNull();
+  });
+
+  it("sair tira de todas as listas", async () => {
+    await subscribe(deps, appForm({ beta: "on" }));
+    await confirm(deps, linkFrom(sent[0], "token="));
+    await unsubscribe(deps, linkFrom(sent.at(-1), "sair\\?token="));
+    expect(repo.rows[0]).toMatchObject({ status: "descadastrado", lists: [], pendingLists: [], betaTester: false });
+  });
+
+  it("pendente antigo, de antes das listas, confirma a carta semanal", async () => {
+    await subscribe(deps, form());
+    const row = repo.rows[0];
+    if (row) row.pendingLists = [];
+    expect((await confirm(deps, linkFrom(sent[0], "token="))).link).toBeDefined();
+    expect(repo.rows[0]?.lists).toEqual(["newsletter"]);
   });
 });

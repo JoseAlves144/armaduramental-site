@@ -59,9 +59,12 @@ export function AppShowcase({
             </Button>
           )}
           {canLink("/aplicativo") ? (
-            <Button href="/aplicativo" variant="ghost">
-              Conhecer o app →
-            </Button>
+            <>
+              <Button href="/aplicativo#lista">Entrar na lista</Button>
+              <Button href="/aplicativo" variant="ghost">
+                Conhecer o app →
+              </Button>
+            </>
           ) : null}
         </div>
       </div>

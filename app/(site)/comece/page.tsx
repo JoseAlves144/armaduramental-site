@@ -6,6 +6,7 @@ import { ArticleCard, getLatestArticles } from "@/features/blog";
 import { NewsletterSignup } from "@/features/newsletter";
 import { requireFullSite } from "@/lib/site/guards";
 import { site } from "@/lib/site/config";
+import { canLink } from "@/lib/site/links";
 import { repositories } from "@/services";
 import { subscribeAction } from "../_newsletter/actions";
 import { newsletterEnabled } from "../_newsletter/deps";
@@ -90,6 +91,21 @@ export default async function StartPage() {
               </li>
             ))}
           </ul>
+        </Section>
+      ) : null}
+
+      {canLink("/aplicativo") ? (
+        <Section labelledBy="app-titulo">
+          <SectionHeader
+            id="app-titulo"
+            title="O app Armadura Mental"
+            description="Cada hábito vira uma missão e cada missão fortalece um atributo. O beta para Android já existe: entre na lista para receber o convite."
+            action={
+              <Button href="/aplicativo#lista" variant="secondary" size="lg">
+                Entrar na lista do app
+              </Button>
+            }
+          />
         </Section>
       ) : null}
 

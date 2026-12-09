@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bookJsonLd, breadcrumbJsonLd, organizationJsonLd, serializeJsonLd } from "./json-ld";
+import { bookJsonLd, breadcrumbJsonLd, mobileAppJsonLd, organizationJsonLd, serializeJsonLd } from "./json-ld";
 
 describe("JSON-LD", () => {
   it("escapa < e separadores de linha para não fechar a tag <script>", () => {
@@ -85,5 +85,20 @@ describe("JSON-LD do livro", () => {
     };
     expect(data.review.reviewRating).toMatchObject({ ratingValue: 4, bestRating: 5 });
     expect(data.review.author.name).toBe("Armadura Mental");
+  });
+});
+
+describe("aplicativo", () => {
+  it("MobileApplication aponta para a Google Play e não inventa preço nem nota", () => {
+    const data = mobileAppJsonLd(
+      { url: "https://www.armaduramental.com", name: "Armadura Mental" },
+      {
+        url: "https://www.armaduramental.com/aplicativo",
+        installUrl: "https://play.google.com/store/apps/details?id=com.armaduramental.app",
+      },
+    );
+    expect(data).toMatchObject({ "@type": "MobileApplication", operatingSystem: "Android 8.0 ou mais recente" });
+    expect(data).not.toHaveProperty("offers");
+    expect(data).not.toHaveProperty("aggregateRating");
   });
 });

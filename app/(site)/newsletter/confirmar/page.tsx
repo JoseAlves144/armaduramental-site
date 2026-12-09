@@ -11,7 +11,7 @@ export default function ConfirmPage({ searchParams }: PageProps<"/newsletter/con
   return (
     <TokenPage
       title="Falta um clique."
-      lead="Confirme que este e-mail é seu e o Protocolo de 30 dias é liberado na hora."
+      lead="Confirme que este e-mail é seu. Na carta semanal, o Protocolo de 30 dias é liberado na hora; na lista do app, você passa a receber o aviso de lançamento."
       searchParams={searchParams}
       action={confirmAction}
       submitLabel="Confirmar inscrição"

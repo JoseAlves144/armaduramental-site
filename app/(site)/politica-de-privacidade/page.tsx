@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AppLink } from "@/components/ui/AppLink";
+import { CONTACT_LIMITS } from "@/features/contact";
 import { POLICY } from "@/features/newsletter";
 import { requireFullSite } from "@/lib/site/guards";
 import { legal } from "@/lib/site/legal";
@@ -35,6 +36,14 @@ export default function PrivacyPage() {
           <strong>Newsletter e materiais gratuitos:</strong> o seu e-mail e a página em que você se inscreveu.
         </li>
         <li>
+          <strong>Lista do aplicativo:</strong> o seu e-mail e se você pediu para testar o beta. O próprio app não envia
+          nenhum dado para nós (veja a <AppLink href="/aplicativo/privacidade">Política de Privacidade do app</AppLink>
+          ).
+        </li>
+        <li>
+          <strong>Formulário de contato:</strong> o seu nome, o seu e-mail, o assunto e a mensagem que você escreveu.
+        </li>
+        <li>
           <strong>Prova do seu consentimento:</strong> o texto exato que você aceitou, a versão desse texto, a data e a
           hora, um código derivado do seu IP (o IP em si não é guardado) e um resumo do navegador.
         </li>
@@ -47,13 +56,24 @@ export default function PrivacyPage() {
           requisições (como IP e horário) para proteger o site contra ataques.
         </li>
       </ul>
-      <p>Não pedimos nome, telefone, CPF nem dados sensíveis. Não vendemos nem alugamos dados a ninguém.</p>
+      <p>
+        Não pedimos telefone, CPF nem dados sensíveis (o nome, só no formulário de contato). Não vendemos nem alugamos
+        dados a ninguém.
+      </p>
 
       <h2 id="finalidades">3. Para que usamos e com qual base legal</h2>
       <ul>
         <li>
           <strong>Enviar o material que você pediu e a carta semanal:</strong> com o seu consentimento (art. 7º, I). A
           inscrição só vale depois que você confirma pelo link enviado ao seu e-mail.
+        </li>
+        <li>
+          <strong>Avisar sobre o aplicativo (lançamento e convite para o beta):</strong> com o seu consentimento (art.
+          7º, I), dado separadamente do da carta semanal e também confirmado por e-mail.
+        </li>
+        <li>
+          <strong>Responder a sua mensagem de contato:</strong> legítimo interesse e atendimento ao seu pedido (art. 7º,
+          V e IX). A mensagem chega ao nosso e-mail para que possamos responder.
         </li>
         <li>
           <strong>Comprovar que você consentiu:</strong> a lei atribui a nós o dever de provar o consentimento (art. 8º,
@@ -76,7 +96,8 @@ export default function PrivacyPage() {
           <strong>Neon</strong> (banco de dados onde fica a lista de inscritos), com servidores nos Estados Unidos.
         </li>
         <li>
-          <strong>Brevo</strong> (envio dos e-mails), empresa da União Europeia.
+          <strong>Brevo</strong> (envio dos e-mails, inclusive o aviso de mensagem nova do contato), empresa da União
+          Europeia.
         </li>
       </ul>
       <p>
@@ -91,7 +112,14 @@ export default function PrivacyPage() {
           Inscrição não confirmada: o e-mail é anonimizado depois de {POLICY.retentionDays} dias. O link de confirmação
           vence em 48 horas.
         </li>
-        <li>Saiu da lista: o e-mail é anonimizado {POLICY.retentionDays} dias depois da saída.</li>
+        <li>
+          Saiu da lista: o e-mail é anonimizado {POLICY.retentionDays} dias depois da saída. O link “Sair da lista” tira
+          você de todas as listas (carta semanal e app).
+        </li>
+        <li>
+          Mensagens de contato: apagadas automaticamente {CONTACT_LIMITS.retentionDays} dias (12 meses) depois do envio,
+          ou antes, se você pedir.
+        </li>
         <li>
           Prova do consentimento: guardada sem o seu e-mail (anonimizada), pelo tempo em que a lei puder exigir a
           comprovação.
@@ -128,7 +156,7 @@ export default function PrivacyPage() {
       </p>
 
       <h2 id="idade">9. Idade mínima</h2>
-      <p>A newsletter é destinada a maiores de 18 anos.</p>
+      <p>A newsletter, a lista do app e o formulário de contato são destinados a maiores de 18 anos.</p>
 
       <h2 id="mudancas">10. Mudanças nesta política</h2>
       <p>

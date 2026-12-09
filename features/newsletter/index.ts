@@ -16,4 +16,5 @@ export {
 } from "./application/exit";
 export { findNotice, NOTICE_CODES, NOTICES, type Notice } from "./application/notices";
 export { NewsletterSignup, type SubmitAction } from "./ui/NewsletterSignup";
+export { WaitlistSignup } from "./ui/WaitlistSignup";
 export { EmailActionForm } from "./ui/EmailActionForm";

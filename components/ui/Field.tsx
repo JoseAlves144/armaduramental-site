@@ -68,6 +68,19 @@ export function Textarea({ invalid, className, ...props }: TextareaProps) {
   );
 }
 
+type SelectProps = Omit<ComponentPropsWithoutRef<"select">, "className"> & { invalid?: boolean; className?: string };
+
+/** Lista de opções nativa (acessível e sem JavaScript). */
+export function Select({ invalid, className, ...props }: SelectProps) {
+  return (
+    <select
+      aria-invalid={invalid || undefined}
+      className={cn(control, "min-h-12", invalid ? "border-danger" : "border-line", className)}
+      {...props}
+    />
+  );
+}
+
 /** Caixa de consentimento (LGPD): o texto completo fica no rótulo, clicável. */
 export function Checkbox({
   id,

@@ -30,6 +30,8 @@ export async function subscribeAction(formData: FormData): Promise<void> {
     consent: formData.get("consentimento"),
     honeypot: formData.get("site"),
     source: formData.get("origem"),
+    list: formData.get("lista"),
+    beta: formData.get("beta"),
     ...origin,
   });
   toNotice(state);

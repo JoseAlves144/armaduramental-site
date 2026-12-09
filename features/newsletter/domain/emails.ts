@@ -1,4 +1,8 @@
+import { escapeHtml } from "@/lib/text/html";
 import type { EmailMessage } from "./ports";
+
+export { escapeHtml };
+import type { ListId } from "./subscriber";
 
 /**
  * Textos dos e-mails transacionais (confirmação, boas-vindas com o material, exclusão de dados). Cada e-mail tem
@@ -10,15 +14,6 @@ const INK = "#1B2030";
 const MUTED = "#5A6275";
 const GOLD = "#E8B95A";
 const GOLD_DEEP = "#6B4E1A";
-
-export function escapeHtml(value: string): string {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
-}
 
 interface Layout {
   preheader: string;
@@ -81,7 +76,8 @@ function build(to: string, subject: string, layout: Layout): EmailMessage {
   return { to, subject, html: html(layout), text: text(layout) };
 }
 
-export function confirmationEmail(to: string, confirmUrl: string): EmailMessage {
+export function confirmationEmail(to: string, confirmUrl: string, list: ListId = "newsletter"): EmailMessage {
+  if (list === "app") return appConfirmationEmail(to, confirmUrl);
   return build(to, "Confirme seu e-mail para receber o Protocolo", {
     preheader: "Falta um clique para receber o Protocolo de 30 dias.",
     title: "Falta um passo.",
@@ -111,13 +107,42 @@ export function welcomeEmail(to: string, downloadUrl: string, unsubscribeUrl: st
   });
 }
 
+function appConfirmationEmail(to: string, confirmUrl: string): EmailMessage {
+  return build(to, "Confirme seu e-mail para a lista do app", {
+    preheader: "Falta um clique para entrar na lista do aplicativo Armadura Mental.",
+    title: "Falta um passo.",
+    paragraphs: [
+      "Recebemos um pedido para incluir este e-mail na lista do aplicativo Armadura Mental.",
+      "Confirme pelo botão abaixo. O link vale por 48 horas.",
+    ],
+    button: { href: confirmUrl, label: "Confirmar meu e-mail" },
+    footer: ["Não foi você? Ignore este e-mail: sem a confirmação, nada é enviado e o pedido é apagado em 30 dias."],
+  });
+}
+
+export function appWelcomeEmail(to: string, unsubscribeUrl: string, betaTester: boolean): EmailMessage {
+  return build(to, "Você está na lista do app Armadura Mental", {
+    preheader: "Avisamos quando o app chegar à Google Play.",
+    title: "Pronto. Você está na lista do app.",
+    paragraphs: [
+      "O Armadura Mental transforma seus hábitos em atributos, níveis e uma armadura que evolui. Tudo fica no seu celular, criptografado.",
+      betaTester
+        ? "Você pediu para testar o beta. Quando o teste fechado na Google Play abrir, enviamos o convite para este e-mail. Ele precisa ser o da sua conta Google no celular Android."
+        : "Avisamos por aqui quando o app chegar à Google Play. Só isso: sem spam.",
+    ],
+    footer: [
+      `Não quer mais receber? <a href="${escapeHtml(unsubscribeUrl)}" style="color:${GOLD_DEEP}">Sair da lista</a> (um clique, sem perguntas).`,
+    ],
+  });
+}
+
 export function deletionEmail(to: string, deleteUrl: string): EmailMessage {
   return build(to, "Confirme a exclusão dos seus dados", {
     preheader: "Confirme para apagarmos seus dados da Armadura Mental.",
     title: "Confirme a exclusão dos seus dados.",
     paragraphs: [
       "Recebemos um pedido para excluir os dados deste e-mail da Armadura Mental (LGPD, art. 18).",
-      "Ao confirmar, removemos seu e-mail da newsletter e do provedor de envio. Guardamos apenas o registro anônimo de que houve consentimento, como a lei exige para prova. O link vale por 24 horas.",
+      "Ao confirmar, removemos seu e-mail da newsletter, da lista do app e do provedor de envio. Guardamos apenas o registro anônimo de que houve consentimento, como a lei exige para prova. O link vale por 24 horas.",
     ],
     button: { href: deleteUrl, label: "Excluir meus dados" },
     footer: ["Não foi você? Ignore este e-mail: nada será apagado."],

@@ -29,7 +29,7 @@ export function createLegalInfo(env: Env, instagram: string): LegalInfo {
     controller: "Jose Alves, criador e responsável pela Armadura Mental",
     contactEmail,
     fallbackChannel: { label: "Direct do Instagram @armaduramental", href: instagram },
-    updatedAt: "2026-12-05",
+    updatedAt: "2026-12-09",
   };
 }
 

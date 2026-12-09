@@ -153,3 +153,29 @@ export function bookJsonLd(site: Pick<SiteConfig, "url" | "name">, input: BookJs
       : {}),
   };
 }
+
+export interface MobileAppJsonLdInput {
+  /** Página do app no site. */
+  url: string;
+  /** Página do app na Google Play. */
+  installUrl: string;
+}
+
+/**
+ * MobileApplication (doc 06 §2), só depois da publicação na Google Play. Sem preço nem nota: o Google só aceita
+ * avaliação e oferta que estejam visíveis na página e sejam verdadeiras.
+ */
+export function mobileAppJsonLd(site: Pick<SiteConfig, "url" | "name">, input: MobileAppJsonLdInput): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "@id": `${input.url}#app`,
+    name: site.name,
+    url: input.url,
+    installUrl: input.installUrl,
+    operatingSystem: "Android 8.0 ou mais recente",
+    applicationCategory: "LifestyleApplication",
+    inLanguage: "pt-BR",
+    publisher: { "@id": `${site.url}/#organizacao` },
+  };
+}

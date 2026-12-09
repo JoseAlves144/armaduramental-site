@@ -11,7 +11,7 @@ export default function UnsubscribePage({ searchParams }: PageProps<"/newsletter
   return (
     <TokenPage
       title="Sair da lista"
-      lead="Sem ressentimento. Confirme e as cartas param de chegar na hora."
+      lead="Sem ressentimento. Confirme e você sai de todas as listas (carta semanal e app) na hora."
       searchParams={searchParams}
       action={unsubscribeAction}
       submitLabel="Sair da lista"

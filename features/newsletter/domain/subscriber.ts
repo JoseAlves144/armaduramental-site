@@ -4,11 +4,35 @@
 
 export type SubscriberStatus = "pendente" | "confirmado" | "descadastrado" | "anonimizado";
 
+/**
+ * Listas de e-mail (S5). Cada uma tem consentimento, e-mails e lista no provedor próprios:
+ * - newsletter: Protocolo de 30 dias + carta semanal;
+ * - app: aviso de lançamento do aplicativo e, se pedido, convite para o beta.
+ * A confirmação do e-mail (double opt-in) é por lista: entrar numa lista nova pede um clique novo.
+ */
+export type ListId = "newsletter" | "app";
+
+export function normalizeList(raw: unknown): ListId {
+  return raw === "app" ? "app" : "newsletter";
+}
+
+/** União sem repetição, na ordem fixa das listas. */
+export function mergeLists(...groups: readonly (readonly ListId[])[]): ListId[] {
+  const all = new Set(groups.flat());
+  return (["newsletter", "app"] as const).filter((list) => all.has(list));
+}
+
 export interface Subscriber {
   id: string;
   email: string;
   status: SubscriberStatus;
   source: string;
+  /** Listas confirmadas. */
+  lists: ListId[];
+  /** Listas pedidas que esperam o clique de confirmação. */
+  pendingLists: ListId[];
+  /** Pediu convite para o beta do app (lista "app"). */
+  betaTester: boolean;
   confirmTokenHash?: string | null;
   confirmTokenExpiresAt?: Date | null;
   confirmedAt?: Date | null;
@@ -18,20 +42,10 @@ export interface Subscriber {
   createdAt: Date;
 }
 
-export const MAX_EMAIL_LENGTH = 254;
-
-/** Validação pragmática (o e-mail de confirmação é a prova real). Recusa espaços, falta de @ e de domínio. */
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
-
-export function normalizeEmail(raw: unknown): string | null {
-  if (typeof raw !== "string") return null;
-  const email = raw.trim().toLowerCase();
-  if (email.length === 0 || email.length > MAX_EMAIL_LENGTH) return null;
-  return EMAIL_PATTERN.test(email) ? email : null;
-}
+export { MAX_EMAIL_LENGTH, normalizeEmail } from "@/lib/email/address";
 
 /** Origem da inscrição, para medir o funil (doc 05: comece, artigo:slug, livro:slug, rodapé). */
-const SOURCE_PATTERN = /^(home|comece|newsletter|rodape|(artigo|livro):[a-z0-9-]{1,120})$/;
+const SOURCE_PATTERN = /^(home|comece|newsletter|rodape|aplicativo|(artigo|livro):[a-z0-9-]{1,120})$/;
 
 export function normalizeSource(raw: unknown): string {
   return typeof raw === "string" && SOURCE_PATTERN.test(raw) ? raw : "desconhecida";

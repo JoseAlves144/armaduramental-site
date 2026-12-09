@@ -36,7 +36,7 @@ export function brevoMailer(config: EmailConfig & { apiKey: string }): Mailer {
         body: JSON.stringify({
           sender: config.sender,
           to: [{ email: message.to }],
-          ...(config.replyTo ? { replyTo: { email: config.replyTo } } : {}),
+          replyTo: { email: message.replyTo ?? config.replyTo },
           subject: message.subject,
           htmlContent: message.html,
           textContent: message.text,
@@ -50,16 +50,20 @@ export function brevoMailer(config: EmailConfig & { apiKey: string }): Mailer {
 export function brevoContacts(config: EmailConfig & { apiKey: string }): ContactSync {
   const contact = (email: string) => `/contacts/${encodeURIComponent(email)}?identifierType=email_id`;
   return {
-    // A origem fica no banco do site (fonte da verdade); no Brevo, só o contato e a lista. Assim não é
-    // preciso criar atributos personalizados na conta.
-    async addConfirmed(email) {
+    // A origem fica no banco do site (fonte da verdade); no Brevo, só o contato e as listas. Assim não é
+    // preciso criar atributos personalizados na conta. Com updateEnabled, as listas pedidas são somadas às
+    // que o contato já tem.
+    async addConfirmed(email, { lists }) {
+      const listIds = lists
+        .map((list) => (list === "app" ? config.appListId : config.listId))
+        .filter((id): id is number => id !== undefined);
       await call(config.apiKey, "criar contato", "/contacts", {
         method: "POST",
         body: JSON.stringify({
           email,
           updateEnabled: true,
           emailBlacklisted: false,
-          ...(config.listId ? { listIds: [config.listId] } : {}),
+          ...(listIds.length ? { listIds } : {}),
         }),
       });
     },

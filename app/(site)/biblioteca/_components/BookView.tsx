@@ -1,3 +1,4 @@
+import { AppLink } from "@/components/ui/AppLink";
 import { Badge } from "@/components/ui/Badge";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Section } from "@/components/ui/Section";
@@ -7,6 +8,7 @@ import { BookCover, StarRating, bookByline, bookHref, type Book } from "@/featur
 import { NewsletterSignup } from "@/features/newsletter";
 import { bookJsonLd } from "@/lib/seo/json-ld";
 import { site } from "@/lib/site/config";
+import { canLink } from "@/lib/site/links";
 import { ATTRIBUTES, attributeTag } from "@/types/attribute";
 import { subscribeAction } from "../../_newsletter/actions";
 import { newsletterEnabled } from "../../_newsletter/deps";
@@ -99,6 +101,13 @@ export function BookView({
               No Armadura Mental, cada hábito fortalece um atributo. As ideias deste livro treinam{" "}
               {attribute.label.toLowerCase()}.
             </p>
+            {canLink("/aplicativo") ? (
+              <p className="mt-4">
+                <AppLink href="/aplicativo" className="font-semibold text-accent underline-offset-2 hover:underline">
+                  Conhecer o app →
+                </AppLink>
+              </p>
+            ) : null}
           </aside>
         </div>
       </article>

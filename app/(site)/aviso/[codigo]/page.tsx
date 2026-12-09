@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Alert } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
+import { CONTACT_NOTICE_CODES, findContactNotice } from "@/features/contact";
 import { findNotice, NOTICE_CODES } from "@/features/newsletter";
 import { requireFullSite } from "@/lib/site/guards";
 import { TextPage } from "../../_components/TextPage";
@@ -11,19 +12,24 @@ import { TextPage } from "../../_components/TextPage";
  * Cada aviso tem título próprio. Código fora da lista mostra a 404 (com noindex); com Cache Components ela
  * chega em streaming, às vezes com status 200 — mesmo padrão da /previa, sem risco: nada linka para lá.
  */
+/** Avisos da newsletter (inscrição, LGPD) e do contato. */
+function anyNotice(code: string) {
+  return findNotice(code) ?? findContactNotice(code);
+}
+
 export async function generateMetadata({ params }: PageProps<"/aviso/[codigo]">): Promise<Metadata> {
-  const notice = findNotice((await params).codigo);
+  const notice = anyNotice((await params).codigo);
   if (!notice) notFound();
   return { title: notice.title, robots: { index: false, follow: false } };
 }
 
 export function generateStaticParams() {
-  return NOTICE_CODES.map((codigo) => ({ codigo }));
+  return [...NOTICE_CODES, ...CONTACT_NOTICE_CODES].map((codigo) => ({ codigo }));
 }
 
 export default async function NoticePage({ params }: PageProps<"/aviso/[codigo]">) {
   requireFullSite();
-  const notice = findNotice((await params).codigo);
+  const notice = anyNotice((await params).codigo);
   if (!notice) notFound();
   return (
     <TextPage

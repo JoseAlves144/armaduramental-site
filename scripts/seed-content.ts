@@ -7,6 +7,7 @@
  * sobrescrito, para não desfazer a troca do nome real feita no painel.
  */
 import type { Payload, PayloadRequest } from "payload";
+import { seedAppFaq, seedAppFeatures } from "@/content/app";
 import { seedArticles } from "@/content/articles";
 import { seedBooks } from "@/content/books";
 import { seedCategories, seedTags } from "@/content/taxonomy";
@@ -112,5 +113,36 @@ export async function seedBookContent(payload: Payload, { publish, req, log = co
     if (existing) await payload.update({ collection: "books", id: existing.id, data, req });
     else await payload.create({ collection: "books", data, draft: !publish, req });
     log(`${publish ? "Livro publicado" : "Livro em rascunho"}: ${book.title}`);
+  }
+}
+
+/**
+ * Página do app (S5): recursos (rascunho na produção; publicados no computador/CI) e perguntas frequentes.
+ * Como nos livros: na produção só cria o que não existe e só preenche o FAQ vazio, nunca desfaz o painel.
+ */
+export async function seedAppContent(payload: Payload, { publish, req, log = console.log }: SeedOptions) {
+  for (const feature of seedAppFeatures) {
+    const found = await payload.find({
+      collection: "app-features",
+      where: { slug: { equals: feature.slug } },
+      limit: 1,
+      draft: true,
+      req,
+    });
+    const existing = found.docs[0];
+    if (existing && !publish) {
+      log(`Recurso do app já existe (mantido): ${feature.name}`);
+      continue;
+    }
+    const data = { ...feature, _status: publish ? ("published" as const) : ("draft" as const) };
+    if (existing) await payload.update({ collection: "app-features", id: existing.id, data, req });
+    else await payload.create({ collection: "app-features", data, draft: !publish, req });
+    log(`${publish ? "Recurso publicado" : "Recurso em rascunho"}: ${feature.name}`);
+  }
+
+  const page = await payload.findGlobal({ slug: "app-page", req });
+  if (publish || !page.faq?.length) {
+    await payload.updateGlobal({ slug: "app-page", data: { faq: seedAppFaq }, req });
+    log(`Perguntas frequentes do app gravadas (${seedAppFaq.length}).`);
   }
 }

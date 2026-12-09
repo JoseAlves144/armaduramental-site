@@ -49,6 +49,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ? [{ url: url("/biblioteca"), changeFrequency: "monthly" as const, priority: 0.7 }]
       : []),
     ...books.map((book) => ({ url: url(bookHref(book)), changeFrequency: "monthly" as const, priority: 0.6 })),
+    // S5: app e contato entram junto com o menu (quando estiverem em LIVE_ROUTES).
+    ...(isLiveRoute("/aplicativo")
+      ? [
+          { url: url("/aplicativo"), changeFrequency: "weekly" as const, priority: 0.8 },
+          { url: url("/aplicativo/privacidade"), changeFrequency: "yearly" as const, priority: 0.3 },
+        ]
+      : []),
+    ...(isLiveRoute("/contato") ? [{ url: url("/contato"), changeFrequency: "yearly" as const, priority: 0.3 }] : []),
     ...tags
       .filter(
         (tag) => articles.filter((a) => a.tags?.some((t) => t.slug === tag.slug)).length >= MIN_ARTICLES_TO_INDEX_TAG,

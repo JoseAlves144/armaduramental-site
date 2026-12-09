@@ -1,10 +1,12 @@
 import { timingSafeEqual } from "node:crypto";
 import { connection } from "next/server";
+import { applyContactRetention } from "@/features/contact";
 import { applyRetention } from "@/features/newsletter";
+import { contactDeps } from "../../_contact/deps";
 import { newsletterDeps } from "../../_newsletter/deps";
 
 /**
- * Retenção de dados (LGPD, doc 05 §4), chamada uma vez por dia pelo Cron da Vercel (vercel.json). A Vercel
+ * Retenção de dados (LGPD, doc 05 §4): inscritos (30 dias) e mensagens de contato (12 meses), chamada uma vez por dia pelo Cron da Vercel (vercel.json). A Vercel
  * envia "Authorization: Bearer <CRON_SECRET>"; sem a variável configurada, a rota não existe (404).
  */
 function authorized(header: string | null, secret: string): boolean {
@@ -21,5 +23,6 @@ export async function GET(request: Request) {
   if (!authorized(request.headers.get("authorization"), secret)) return new Response(null, { status: 401 });
 
   const anonymized = await applyRetention(await newsletterDeps());
-  return Response.json({ anonymized }, { headers: { "Cache-Control": "no-store" } });
+  const contactMessagesDeleted = await applyContactRetention(contactDeps());
+  return Response.json({ anonymized, contactMessagesDeleted }, { headers: { "Cache-Control": "no-store" } });
 }

@@ -12,8 +12,8 @@ export const consoleMailer: Mailer = {
 };
 
 export const consoleContacts: ContactSync = {
-  async addConfirmed(email, { source }) {
-    console.info(`[provedor de teste] contato confirmado: ${email} (origem: ${source})`);
+  async addConfirmed(email, { source, lists }) {
+    console.info(`[provedor de teste] contato confirmado: ${email} (origem: ${source}; listas: ${lists.join(", ")})`);
   },
   async unsubscribe(email) {
     console.info(`[provedor de teste] contato descadastrado: ${email}`);

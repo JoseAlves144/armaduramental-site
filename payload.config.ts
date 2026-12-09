@@ -6,16 +6,19 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildConfig } from "payload";
 import sharp from "sharp";
+import { AppFeatures } from "./cms/collections/AppFeatures";
 import { Articles } from "./cms/collections/Articles";
 import { Authors } from "./cms/collections/Authors";
 import { Books } from "./cms/collections/Books";
 import { Categories } from "./cms/collections/Categories";
 import { ConsentRecords } from "./cms/collections/ConsentRecords";
+import { ContactMessages } from "./cms/collections/ContactMessages";
 import { Media } from "./cms/collections/Media";
 import { Redirects } from "./cms/collections/Redirects";
 import { Subscribers } from "./cms/collections/Subscribers";
 import { Tags } from "./cms/collections/Tags";
 import { Users } from "./cms/collections/Users";
+import { AppPage } from "./cms/globals/AppPage";
 import { resolveDatabaseUrl, resolvePayloadSecret } from "./lib/cms/env";
 import { migrations } from "./migrations";
 
@@ -36,7 +39,21 @@ export default buildConfig({
     dateFormat: "dd/MM/yyyy HH:mm",
   },
   i18n: { supportedLanguages: { pt }, fallbackLanguage: "pt" },
-  collections: [Articles, Books, Categories, Tags, Authors, Media, Redirects, Subscribers, ConsentRecords, Users],
+  collections: [
+    Articles,
+    Books,
+    AppFeatures,
+    Categories,
+    Tags,
+    Authors,
+    Media,
+    Redirects,
+    Subscribers,
+    ConsentRecords,
+    ContactMessages,
+    Users,
+  ],
+  globals: [AppPage],
   editor: lexicalEditor(),
   db: postgresAdapter({
     pool: { connectionString: resolveDatabaseUrl(process.env) },

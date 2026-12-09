@@ -39,8 +39,14 @@ describe("configuração de e-mail", () => {
     expect(config.sender).toEqual(DEFAULT_SENDER);
   });
 
+  it("lê a lista do app separada da carta semanal", () => {
+    const config = resolveEmailConfig({ BREVO_LIST_ID: "7", BREVO_APP_LIST_ID: "9" });
+    expect(config).toMatchObject({ listId: 7, appListId: 9 });
+  });
+
   it("ignora lista inválida", () => {
     expect(resolveEmailConfig({ BREVO_LIST_ID: "abc" }).listId).toBeUndefined();
     expect(resolveEmailConfig({ BREVO_LIST_ID: "0" }).listId).toBeUndefined();
+    expect(resolveEmailConfig({ BREVO_APP_LIST_ID: "-2" }).appListId).toBeUndefined();
   });
 });

@@ -69,6 +69,7 @@ export interface Config {
   collections: {
     articles: Article;
     books: Book;
+    'app-features': AppFeature;
     categories: Category;
     tags: Tag;
     authors: Author;
@@ -76,6 +77,7 @@ export interface Config {
     redirects: Redirect;
     subscribers: Subscriber;
     'consent-records': ConsentRecord;
+    'contact-messages': ContactMessage;
     users: User;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -86,6 +88,7 @@ export interface Config {
   collectionsSelect: {
     articles: ArticlesSelect<false> | ArticlesSelect<true>;
     books: BooksSelect<false> | BooksSelect<true>;
+    'app-features': AppFeaturesSelect<false> | AppFeaturesSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     tags: TagsSelect<false> | TagsSelect<true>;
     authors: AuthorsSelect<false> | AuthorsSelect<true>;
@@ -93,6 +96,7 @@ export interface Config {
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     subscribers: SubscribersSelect<false> | SubscribersSelect<true>;
     'consent-records': ConsentRecordsSelect<false> | ConsentRecordsSelect<true>;
+    'contact-messages': ContactMessagesSelect<false> | ContactMessagesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -103,8 +107,12 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    'app-page': AppPage;
+  };
+  globalsSelect: {
+    'app-page': AppPageSelect<false> | AppPageSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -272,7 +280,7 @@ export interface Book {
    */
   order?: number | null;
   /**
-   * Só com licença de uso. Vazio = capa tipográfica da marca.
+   * Use a capa oficial da editora (divulgação) e preencha o crédito. Vazio = capa tipográfica da marca.
    */
   cover?: (number | null) | Media;
   updatedAt: string;
@@ -390,6 +398,52 @@ export interface Author {
   createdAt: string;
 }
 /**
+ * Lançado = aparece nos recursos e no roadmap; Em construção e Próximo = só no roadmap. Destaques da Home: até 3 lançados.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "app-features".
+ */
+export interface AppFeature {
+  id: number;
+  name: string;
+  /**
+   * Uma ou duas frases, do ponto de vista de quem usa.
+   */
+  description: string;
+  stage: 'launched' | 'building' | 'planned';
+  /**
+   * Gerado automaticamente. Evite mudar depois de publicar: links antigos quebram (crie um redirecionamento).
+   */
+  slug: string;
+  /**
+   * Opcional. Mostra a etiqueta (ex.: FOC +).
+   */
+  attribute?:
+    | (
+        | 'disciplina'
+        | 'forca'
+        | 'defesa'
+        | 'espirito'
+        | 'foco'
+        | 'agilidade'
+        | 'resistencia'
+        | 'inteligencia'
+        | 'carisma'
+      )
+    | null;
+  /**
+   * Só vale para recursos lançados (no máximo 3 aparecem).
+   */
+  homeHighlight?: boolean | null;
+  /**
+   * Menor aparece primeiro.
+   */
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
  * Use quando mudar o endereço de um artigo ou categoria, para links antigos continuarem funcionando.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -404,7 +458,7 @@ export interface Redirect {
   createdAt: string;
 }
 /**
- * Lista da newsletter, somente leitura. Inscrições entram pelo site (com confirmação por e-mail); pedidos de exclusão, pela página /lgpd.
+ * Inscritos da carta semanal e da lista do app, somente leitura. Para convidar beta testers, filtre por Listas = App e Beta = sim. Inscrições entram pelo site (com confirmação por e-mail); pedidos de exclusão, pela página /lgpd.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "subscribers".
@@ -417,6 +471,15 @@ export interface Subscriber {
    * Onde a pessoa se inscreveu.
    */
   source: string;
+  /**
+   * Listas confirmadas (clique no e-mail de confirmação).
+   */
+  lists?: ('newsletter' | 'app')[] | null;
+  /**
+   * Pediu convite para o beta do app (o convite vai para este e-mail).
+   */
+  betaTester?: boolean | null;
+  pendingLists?: ('newsletter' | 'app')[] | null;
   confirmedAt?: string | null;
   unsubscribedAt?: string | null;
   lastEmailAt?: string | null;
@@ -434,11 +497,28 @@ export interface Subscriber {
 export interface ConsentRecord {
   id: number;
   subscriber: number | Subscriber;
-  purpose: 'newsletter';
+  purpose: 'newsletter' | 'app';
   consentVersion: string;
   consentText: string;
   ipHash: string;
   userAgent?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Mensagens do formulário /contato. Responda pelo seu e-mail (o aviso que chega já responde para a pessoa) e marque como respondida.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact-messages".
+ */
+export interface ContactMessage {
+  id: number;
+  name: string;
+  email: string;
+  subject: 'duvida' | 'app' | 'parceria' | 'imprensa' | 'outro';
+  message: string;
+  handled?: boolean | null;
+  ipHash?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -502,6 +582,10 @@ export interface PayloadLockedDocument {
         value: number | Book;
       } | null)
     | ({
+        relationTo: 'app-features';
+        value: number | AppFeature;
+      } | null)
+    | ({
         relationTo: 'categories';
         value: number | Category;
       } | null)
@@ -528,6 +612,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'consent-records';
         value: number | ConsentRecord;
+      } | null)
+    | ({
+        relationTo: 'contact-messages';
+        value: number | ContactMessage;
       } | null)
     | ({
         relationTo: 'users';
@@ -652,6 +740,22 @@ export interface BooksSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "app-features_select".
+ */
+export interface AppFeaturesSelect<T extends boolean = true> {
+  name?: T;
+  description?: T;
+  stage?: T;
+  slug?: T;
+  attribute?: T;
+  homeHighlight?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "categories_select".
  */
 export interface CategoriesSelect<T extends boolean = true> {
@@ -767,6 +871,9 @@ export interface SubscribersSelect<T extends boolean = true> {
   email?: T;
   status?: T;
   source?: T;
+  lists?: T;
+  betaTester?: T;
+  pendingLists?: T;
   confirmedAt?: T;
   unsubscribedAt?: T;
   lastEmailAt?: T;
@@ -786,6 +893,20 @@ export interface ConsentRecordsSelect<T extends boolean = true> {
   consentText?: T;
   ipHash?: T;
   userAgent?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact-messages_select".
+ */
+export interface ContactMessagesSelect<T extends boolean = true> {
+  name?: T;
+  email?: T;
+  subject?: T;
+  message?: T;
+  handled?: T;
+  ipHash?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -852,6 +973,63 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "app-page".
+ */
+export interface AppPage {
+  id: number;
+  /**
+   * Vazio = botão “Google Play · em breve”. Preencha só quando o app estiver publicado (aberto ao público).
+   */
+  playStoreUrl?: string | null;
+  /**
+   * Opcional. Vazio = as capturas que vêm com o site (telas reais do app com dados de exemplo). Use imagens verticais de celular.
+   */
+  screens?:
+    | {
+        image: number | Media;
+        caption: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Aparecem na página e no Google (dados estruturados de FAQ).
+   */
+  faq?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "app-page_select".
+ */
+export interface AppPageSelect<T extends boolean = true> {
+  playStoreUrl?: T;
+  screens?:
+    | T
+    | {
+        image?: T;
+        caption?: T;
+        id?: T;
+      };
+  faq?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

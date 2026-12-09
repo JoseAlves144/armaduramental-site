@@ -32,7 +32,10 @@ export const ConsentRecords: CollectionConfig = {
       label: "Finalidade",
       type: "select",
       required: true,
-      options: [{ label: "Newsletter e materiais", value: "newsletter" }],
+      options: [
+        { label: "Newsletter e materiais", value: "newsletter" },
+        { label: "Lista do app", value: "app" },
+      ],
     },
     { name: "consentVersion", label: "Versão do texto", type: "text", required: true },
     { name: "consentText", label: "Texto aceito", type: "textarea", required: true },

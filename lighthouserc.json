@@ -9,7 +9,9 @@
         "http://localhost:3200/comece",
         "http://localhost:3200/blog/habitos/quanto-tempo-leva-para-formar-um-habito",
         "http://localhost:3200/biblioteca",
-        "http://localhost:3200/biblioteca/habitos-atomicos"
+        "http://localhost:3200/biblioteca/habitos-atomicos",
+        "http://localhost:3200/aplicativo",
+        "http://localhost:3200/contato"
       ],
       "numberOfRuns": 3,
       "settings": {
