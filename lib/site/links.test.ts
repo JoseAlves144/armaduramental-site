@@ -11,7 +11,8 @@ describe("links de rotas futuras", () => {
   it("no site público, esconde rotas que não existem e mantém as existentes e externas", () => {
     expect(canLink("/videos", true)).toBe(false);
     expect(canLink("/biblioteca/garra", true)).toBe(true);
-    expect(canLink("/aplicativo", true)).toBe(false);
+    expect(canLink("/aplicativo", true)).toBe(true);
+    expect(canLink("/comunidade", true)).toBe(false);
     expect(canLink("/blog", true)).toBe(true);
     expect(canLink("/comece", true)).toBe(true);
     expect(canLink("https://www.instagram.com/armaduramental/", true)).toBe(true);
@@ -23,6 +24,7 @@ describe("links de rotas futuras", () => {
     const kept = linkableItems(visible, true).map((i) => i.href);
     expect(kept).toEqual(expect.arrayContaining(["/blog", "/biblioteca", "/sobre", "/newsletter", "/lgpd"]));
     expect(kept).not.toContain("/videos");
-    expect(kept).not.toContain("/contato");
+    expect(kept).toEqual(expect.arrayContaining(["/aplicativo", "/contato"]));
+    expect(kept).not.toContain("/comunidade");
   });
 });

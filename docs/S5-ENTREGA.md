@@ -29,3 +29,8 @@ Enquanto os recursos estiverem em rascunho, a seção do app na Home aparece sem
 - axe (WCAG 2.2 AA): zero violações em `/aplicativo`, `/aplicativo/privacidade` e `/contato`.
 - JavaScript: 155,6 KB nas páginas novas (limite 160 KB). Capturas em WebP de 16 a 26 KB, carregadas sob demanda.
 - Fora do escopo: Comunidade (adiada), download direto do APK, relacionamento recurso ↔ artigo/livro (S-35).
+
+## 4. Lançamento (2026-12-12)
+
+- Recursos revisados e publicados pelo autor (10 lançados); FAQ revisado; lista "App" criada no Brevo.
+- `/aplicativo` e `/contato` entraram em `LIVE_ROUTES`: menu, rodapé, Home, `/comece`, páginas de livro e sitemap.

@@ -12,6 +12,10 @@ describe("rotas publicadas", () => {
     ["/biblioteca", true],
     ["/biblioteca/garra", true],
     ["/videos", false],
+    ["/aplicativo", true],
+    ["/aplicativo/privacidade", true],
+    ["/contato", true],
+    ["/comunidade", false],
     ["/blog/habitos/66-dias", true],
   ])("%s → %s", (href, live) => expect(isLiveRoute(href)).toBe(live));
 });

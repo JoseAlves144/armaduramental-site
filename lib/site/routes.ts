@@ -17,6 +17,9 @@ export const LIVE_ROUTES: readonly string[] = [
   "/lgpd",
   // S4
   "/biblioteca",
+  // S5
+  "/aplicativo",
+  "/contato",
 ];
 
 export function isLiveRoute(href: string): boolean {
