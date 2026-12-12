@@ -182,7 +182,7 @@ export interface Article {
   /**
    * Só fontes da lista verificada. Aparecem na seção “Fontes” do artigo.
    */
-  references?: ('E1' | 'E2' | 'E3' | 'E4' | 'E5' | 'E6' | 'E7' | 'E8' | 'E9' | 'E10')[] | null;
+  references?: ('E1' | 'E2' | 'E3' | 'E4' | 'E5' | 'E6' | 'E7' | 'E11' | 'E8' | 'E9' | 'E10')[] | null;
   /**
    * Vazio = escolhidos automaticamente pela categoria e pelas tags.
    */

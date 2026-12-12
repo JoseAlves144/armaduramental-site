@@ -42,8 +42,10 @@ export const VERIFIED_REFERENCES = [
     title: "Implementation intentions (1999) · meta-análise (2006)",
     source: "American Psychologist, 54(7) · Advances in Experimental Social Psychology, 38",
     howToCite: "Planos do tipo “quando… então…” têm efeito consistente em dezenas de estudos.",
-    caveat: "Não citar o tamanho do efeito sem conferir.",
+    caveat:
+      "Meta-análise 2006 conferida em 2026-12-12: 94 testes independentes, 8.461 participantes, efeito médio a grande (d = 0,65). Não transformar d em porcentagem.",
     url: "https://doi.org/10.1037/0003-066X.54.7.493",
+    checkedAt: "2026-12-12",
   },
   {
     id: "E3",
@@ -62,8 +64,10 @@ export const VERIFIED_REFERENCES = [
     title: "Does monitoring goal progress promote goal attainment? A meta-analysis of the experimental evidence",
     source: "Psychological Bulletin, 142(2)",
     howToCite: "Uma meta-análise mostrou que monitorar o progresso aumenta as chances de atingir a meta.",
-    caveat: "Conferir o número de estudos antes de citá-lo.",
+    caveat:
+      "Conferido em 2026-12-12 (resumo e comunicado da APA): 138 estudos, 19.951 participantes; efeito maior quando o progresso é registrado fisicamente ou tornado público.",
     url: "https://doi.org/10.1037/bul0000025",
+    checkedAt: "2026-12-12",
   },
   {
     id: "E5",
@@ -92,6 +96,19 @@ export const VERIFIED_REFERENCES = [
     title: "Rethinking Positive Thinking (livro) e estudos de contraste mental (WOOP)",
     source: "Current (Penguin Random House)",
     howToCite: "Gabriele Oettingen, psicóloga da NYU, mostrou que só visualizar o sucesso pode reduzir o esforço.",
+  },
+  {
+    id: "E11",
+    authors: "Kappes & Oettingen",
+    year: 2011,
+    title: "Positive fantasies about idealized futures sap energy",
+    source: "Journal of Experimental Social Psychology, 47(4)",
+    howToCite:
+      "Em experimentos de laboratório, imaginar o futuro ideal reduziu a energia (medida pela pressão arterial sistólica) e o esforço.",
+    caveat:
+      "Fantasia positiva não é expectativa positiva: expectativas realistas de sucesso ajudam. Há estudos posteriores que não confirmam tudo; não dizer que otimismo faz mal.",
+    url: "https://doi.org/10.1016/j.jesp.2011.02.003",
+    checkedAt: "2026-12-12",
   },
   {
     id: "E8",

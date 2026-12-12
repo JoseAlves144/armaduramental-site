@@ -8,7 +8,7 @@
  */
 import type { Payload, PayloadRequest } from "payload";
 import { seedAppFaq, seedAppFeatures } from "@/content/app";
-import { seedArticles } from "@/content/articles";
+import { seedArticles, type SeedArticle } from "@/content/articles";
 import { seedBooks } from "@/content/books";
 import { exampleEdition } from "@/content/editions";
 import { seedCategories, seedTags } from "@/content/taxonomy";
@@ -83,6 +83,64 @@ export async function seedContent(payload: Payload, { publish, req, log = consol
   }
 
   log(`Pronto: ${seedCategories.length} categorias, ${seedTags.length} tags, ${seedArticles.length} artigos.`);
+}
+
+/**
+ * Artigos novos (rodadas de conteúdo) na produção: só cria os que faltam, como RASCUNHO, para o autor revisar e
+ * publicar. Nunca toca artigos que já existem (podem ter sido editados no painel) nem categorias. Tags que faltam
+ * são criadas. Usa o autor existente.
+ */
+export async function seedNewArticles(
+  payload: Payload,
+  articles: SeedArticle[],
+  { req, log = console.log }: Omit<SeedOptions, "publish">,
+) {
+  const author = (await payload.find({ collection: "authors", limit: 1, sort: "createdAt", req })).docs[0];
+  for (const article of articles) {
+    const existing = await payload.find({
+      collection: "articles",
+      where: { slug: { equals: article.slug } },
+      limit: 1,
+      draft: true,
+      req,
+    });
+    if (existing.docs[0]) {
+      log(`Artigo já existe (mantido): ${article.title}`);
+      continue;
+    }
+    const category = (
+      await payload.find({ collection: "categories", where: { slug: { equals: article.category } }, limit: 1, req })
+    ).docs[0];
+    const tagIds: number[] = [];
+    for (const slug of article.tags) {
+      const found = (await payload.find({ collection: "tags", where: { slug: { equals: slug } }, limit: 1, req }))
+        .docs[0];
+      const seed = seedTags.find((tag) => tag.slug === slug);
+      const tag = found ?? (seed ? await payload.create({ collection: "tags", data: seed, req }) : undefined);
+      if (tag) tagIds.push(tag.id as number);
+    }
+    await payload.create({
+      collection: "articles",
+      draft: true,
+      req,
+      data: {
+        title: article.title,
+        slug: article.slug,
+        excerpt: article.excerpt,
+        body: article.body,
+        faq: article.faq,
+        references: article.references,
+        seo: { ...article.seo, noindex: false },
+        category: category?.id,
+        tags: tagIds,
+        author: author?.id,
+        publishedAt: article.publishedAt,
+        coverMotif: article.coverMotif,
+        _status: "draft",
+      } as never,
+    });
+    log(`Artigo em rascunho: ${article.title}`);
+  }
 }
 
 /**

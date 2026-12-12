@@ -41,7 +41,8 @@ test.describe("/aplicativo (S5)", () => {
     await page.getByLabel(/Quero testar o beta/).check();
     await page.getByLabel(/Concordo em receber e-mails da Armadura Mental sobre o aplicativo/).check();
     await page.getByRole("button", { name: "Entrar na lista" }).last().click();
-    await expect(page).toHaveURL(/\/aviso\/enviado$/);
+    // O primeiro envio depois de o servidor subir pode passar de 5 s no computador (rota fria).
+    await expect(page).toHaveURL(/\/aviso\/enviado$/, { timeout: 15_000 });
     await expect(page.getByText("Pronto. Enviamos um link de confirmação")).toBeVisible();
   });
 
