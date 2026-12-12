@@ -10,6 +10,7 @@ import { AppFeatures } from "./cms/collections/AppFeatures";
 import { Articles } from "./cms/collections/Articles";
 import { Authors } from "./cms/collections/Authors";
 import { Books } from "./cms/collections/Books";
+import { NewsletterEditions } from "./cms/collections/NewsletterEditions";
 import { Categories } from "./cms/collections/Categories";
 import { ConsentRecords } from "./cms/collections/ConsentRecords";
 import { ContactMessages } from "./cms/collections/ContactMessages";
@@ -42,6 +43,7 @@ export default buildConfig({
   collections: [
     Articles,
     Books,
+    NewsletterEditions,
     AppFeatures,
     Categories,
     Tags,

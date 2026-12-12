@@ -1,5 +1,6 @@
 // API pública do módulo newsletter. Outros pontos do app importam só daqui.
 export * from "./domain/consent";
+export * from "./domain/edition";
 export * from "./domain/form-state";
 export * from "./domain/lead-magnet";
 export * from "./domain/policy";
@@ -18,3 +19,4 @@ export { findNotice, NOTICE_CODES, NOTICES, type Notice } from "./application/no
 export { NewsletterSignup, type SubmitAction } from "./ui/NewsletterSignup";
 export { WaitlistSignup } from "./ui/WaitlistSignup";
 export { EmailActionForm } from "./ui/EmailActionForm";
+export { EditionList } from "./ui/EditionList";

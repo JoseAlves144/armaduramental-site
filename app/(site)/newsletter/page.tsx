@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { NewsletterSignup } from "@/features/newsletter";
+import { Button } from "@/components/ui/Button";
+import { EDITIONS_PATH, EditionList, NewsletterSignup } from "@/features/newsletter";
+import { repositories } from "@/services";
 import { requireFullSite } from "@/lib/site/guards";
 import { subscribeAction } from "../_newsletter/actions";
 import { newsletterEnabled } from "../_newsletter/deps";
@@ -12,22 +14,40 @@ export const metadata: Metadata = {
   alternates: { canonical: "/newsletter" },
 };
 
-/** Inscrição na carta semanal. O arquivo público de edições (/newsletter/[edicao]) vem numa sprint futura. */
-export default function NewsletterPage() {
+/** Inscrição na carta semanal e, quando houver cartas publicadas, as últimas do arquivo (S-45). */
+export default async function NewsletterPage() {
   requireFullSite();
+  const editions = (await repositories.editions.listEditions()).slice(0, 3);
   return (
     <TextPage
       eyebrow="Newsletter"
       title="Uma carta por semana. Um sistema por carta."
       lead="Aos domingos: um método de hábito, foco ou estudo, explicado com a fonte e com a ação de hoje. Leitura de cinco minutos."
       after={
-        <NewsletterSignup
-          titleId="newsletter-form-titulo"
-          heading="Receber o Protocolo e a carta"
-          action={subscribeAction}
-          enabled={newsletterEnabled}
-          source="newsletter"
-        />
+        <>
+          <NewsletterSignup
+            titleId="newsletter-form-titulo"
+            heading="Receber o Protocolo e a carta"
+            action={subscribeAction}
+            enabled={newsletterEnabled}
+            source="newsletter"
+          />
+          {editions.length > 0 ? (
+            <section aria-labelledby="cartas-titulo" className="mt-16">
+              <h2 id="cartas-titulo" className="text-[clamp(1.5rem,2.6vw,1.875rem)] font-semibold">
+                Últimas cartas
+              </h2>
+              <div className="mt-6">
+                <EditionList editions={editions} headingLevel={3} />
+              </div>
+              <div className="mt-6">
+                <Button href={EDITIONS_PATH} variant="secondary">
+                  Ver todas as cartas
+                </Button>
+              </div>
+            </section>
+          ) : null}
+        </>
       }
     >
       <h2 id="o-que-chega">O que chega no seu e-mail</h2>

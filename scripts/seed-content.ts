@@ -10,6 +10,7 @@ import type { Payload, PayloadRequest } from "payload";
 import { seedAppFaq, seedAppFeatures } from "@/content/app";
 import { seedArticles } from "@/content/articles";
 import { seedBooks } from "@/content/books";
+import { exampleEdition } from "@/content/editions";
 import { seedCategories, seedTags } from "@/content/taxonomy";
 
 interface SeedOptions {
@@ -145,4 +146,19 @@ export async function seedAppContent(payload: Payload, { publish, req, log = con
     await payload.updateGlobal({ slug: "app-page", data: { faq: seedAppFaq }, req });
     log(`Perguntas frequentes do app gravadas (${seedAppFaq.length}).`);
   }
+}
+
+/** Carta de exemplo do arquivo (S6), publicada. Só para banco local/CI: quem chama decide (scripts/seed.ts). */
+export async function seedExampleEdition(payload: Payload, { req, log = console.log }: Omit<SeedOptions, "publish">) {
+  const found = await payload.find({
+    collection: "newsletter-editions",
+    where: { slug: { equals: exampleEdition.slug } },
+    limit: 1,
+    draft: true,
+    req,
+  });
+  const data = { ...exampleEdition, _status: "published" as const };
+  if (found.docs[0]) await payload.update({ collection: "newsletter-editions", id: found.docs[0].id, data, req });
+  else await payload.create({ collection: "newsletter-editions", data, req });
+  log(`Carta de exemplo publicada: ${exampleEdition.title}`);
 }

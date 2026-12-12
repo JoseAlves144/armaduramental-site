@@ -5,6 +5,7 @@ import * as migration_20261207_103832_s4_biblioteca from "./20261207_103832_s4_b
 import * as migration_20261207_110000_livros_iniciais from "./20261207_110000_livros_iniciais";
 import * as migration_20261209_213510_s5_app_contato from "./20261209_213510_s5_app_contato";
 import * as migration_20261209_220000_app_inicial from "./20261209_220000_app_inicial";
+import * as migration_20261212_101513_s6_arquivo_carta from "./20261212_101513_s6_arquivo_carta";
 
 export const migrations = [
   {
@@ -41,5 +42,10 @@ export const migrations = [
     up: migration_20261209_220000_app_inicial.up,
     down: migration_20261209_220000_app_inicial.down,
     name: "20261209_220000_app_inicial",
+  },
+  {
+    up: migration_20261212_101513_s6_arquivo_carta.up,
+    down: migration_20261212_101513_s6_arquivo_carta.down,
+    name: "20261212_101513_s6_arquivo_carta",
   },
 ];

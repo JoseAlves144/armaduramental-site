@@ -11,7 +11,7 @@
 import config from "@payload-config";
 import { getPayload } from "payload";
 import { describeDatabaseTarget } from "@/lib/cms/env";
-import { seedAppContent, seedBookContent, seedContent } from "./seed-content";
+import { seedAppContent, seedBookContent, seedContent, seedExampleEdition } from "./seed-content";
 
 console.log(`Gravando no ${describeDatabaseTarget(process.env.DATABASE_URL)}…`);
 const payload = await getPayload({ config });
@@ -19,4 +19,8 @@ const publish = process.env.SEED_PUBLICAR === "1";
 await seedContent(payload, { publish });
 await seedBookContent(payload, { publish });
 await seedAppContent(payload, { publish });
+// Carta de exemplo: nunca na produção (lá as edições são as cartas reais). Local = sem DATABASE_URL ou localhost (CI).
+const url = process.env.DATABASE_URL;
+if (!url || ["localhost", "127.0.0.1"].includes(new URL(url).hostname)) await seedExampleEdition(payload, {});
+else console.log("Carta de exemplo pulada: banco remoto.");
 process.exit(0);

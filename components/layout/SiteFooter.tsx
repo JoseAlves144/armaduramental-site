@@ -6,7 +6,7 @@ import type { FooterColumn } from "@/lib/site/navigation";
 /** Rodapé completo (doc 02 §2): 4 colunas, convite para a newsletter, assinatura da marca e brasão. */
 export function SiteFooter({ siteName, columns, year }: { siteName: string; columns: FooterColumn[]; year: number }) {
   return (
-    <footer className="border-t border-line/50 bg-canvas-deep pt-16 pb-10">
+    <footer className="border-t border-line/50 bg-canvas-deep pt-16 pb-10 print:hidden">
       <div className="container-page">
         <div className="flex flex-wrap items-center justify-between gap-6 border-b border-line/60 pb-10">
           <div className="max-w-md">

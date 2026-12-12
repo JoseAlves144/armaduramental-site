@@ -94,6 +94,21 @@ export default async function StartPage() {
         </Section>
       ) : null}
 
+      {canLink("/ferramentas/66-dias") ? (
+        <Section labelledBy="ferramenta-titulo" tone="deep">
+          <SectionHeader
+            id="ferramenta-titulo"
+            title="Quando o seu hábito fica automático?"
+            description="Calcule o seu dia 66 e leve um calendário para marcar cada dia cumprido. Grátis, sem cadastro."
+            action={
+              <Button href="/ferramentas/66-dias" variant="secondary" size="lg">
+                Calcular meu dia 66
+              </Button>
+            }
+          />
+        </Section>
+      ) : null}
+
       {canLink("/aplicativo") ? (
         <Section labelledBy="app-titulo">
           <SectionHeader

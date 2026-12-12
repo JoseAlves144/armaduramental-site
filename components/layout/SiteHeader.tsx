@@ -11,7 +11,7 @@ import type { NavItem } from "@/lib/site/navigation";
  */
 export function SiteHeader({ siteName, nav, action }: { siteName: string; nav: NavItem[]; action: NavItem }) {
   return (
-    <header className="sticky top-0 z-40 border-b border-line/50 bg-canvas/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-line/50 bg-canvas/90 backdrop-blur-md print:hidden">
       <div className="container-page flex h-17 items-center gap-6">
         <Link
           href="/"

@@ -11,7 +11,9 @@
         "http://localhost:3200/biblioteca",
         "http://localhost:3200/biblioteca/habitos-atomicos",
         "http://localhost:3200/aplicativo",
-        "http://localhost:3200/contato"
+        "http://localhost:3200/contato",
+        "http://localhost:3200/ferramentas/66-dias?habito=ler&inicio=2027-01-01",
+        "http://localhost:3200/newsletter/edicoes/carta-de-exemplo"
       ],
       "numberOfRuns": 3,
       "settings": {

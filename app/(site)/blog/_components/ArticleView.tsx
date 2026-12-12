@@ -21,6 +21,9 @@ import {
 } from "@/features/blog";
 import { BookShelf, type BookSummary } from "@/features/books";
 import { NewsletterSignup } from "@/features/newsletter";
+import { toolForArticle, toolHref } from "@/features/tools";
+import { AppLink } from "@/components/ui/AppLink";
+import { canLink } from "@/lib/site/links";
 import { subscribeAction } from "../../_newsletter/actions";
 import { newsletterEnabled } from "../../_newsletter/deps";
 import { articleJsonLd, faqJsonLd } from "@/lib/seo/json-ld";
@@ -110,6 +113,7 @@ export function ArticleView({
           </aside>
           <div className="min-w-0">
             <ArticleBody document={article.body} />
+            <ToolCallout articleSlug={article.slug} />
 
             {article.faq.length > 0 ? (
               <section aria-labelledby="faq-titulo" className="mt-14">
@@ -178,5 +182,23 @@ export function ArticleView({
         />
       )}
     </main>
+  );
+}
+
+/** Ferramenta ligada ao artigo (S6): ex. a calculadora de 66 dias no fim do artigo do estudo. */
+function ToolCallout({ articleSlug }: { articleSlug: string }) {
+  const tool = toolForArticle(articleSlug);
+  if (!tool || !canLink(toolHref(tool))) return null;
+  return (
+    <aside aria-label="Ferramenta grátis" className="mt-12 rounded-2xl border border-accent/40 bg-canvas-deep p-6">
+      <p className="text-sm font-semibold tracking-[0.08em] text-accent uppercase">Ferramenta grátis</p>
+      <p className="mt-2 text-xl font-semibold">{tool.name}</p>
+      <p className="mt-2 text-ink-muted">{tool.description}</p>
+      <p className="mt-4">
+        <AppLink href={toolHref(tool)} className="font-semibold text-accent underline-offset-2 hover:underline">
+          Calcular o meu dia 66 →
+        </AppLink>
+      </p>
+    </aside>
   );
 }

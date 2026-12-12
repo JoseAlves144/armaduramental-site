@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { confirmationEmail, escapeHtml, welcomeEmail } from "./emails";
+import { adjacentEditions, editionHref, editionLabel, formatSentAt, sortEditions } from "./edition";
 import { findLeadMagnet } from "./lead-magnet";
 import { inCooldown, looksLikeSpam } from "./policy";
 import { anonymousEmail, normalizeEmail, normalizeSource } from "./subscriber";
@@ -70,5 +71,33 @@ describe("materiais", () => {
   it("encontra o Protocolo e recusa o resto", () => {
     expect(findLeadMagnet("protocolo-30-dias")?.file).toMatch(/\.pdf$/);
     expect(findLeadMagnet("../../etc/passwd")).toBeNull();
+  });
+});
+
+describe("arquivo da carta (S6)", () => {
+  const list = [
+    { number: 1, slug: "um", title: "Um", sentAt: "2026-12-06T15:00:00.000Z", excerpt: "" },
+    { number: 3, slug: "tres", title: "Três", sentAt: "2026-12-20T15:00:00.000Z", excerpt: "" },
+    { number: 2, slug: "dois", title: "Dois", sentAt: "2026-12-13T15:00:00.000Z", excerpt: "" },
+  ];
+
+  it("ordena da mais nova para a mais antiga e navega entre edições", () => {
+    expect(sortEditions(list).map((e) => e.number)).toEqual([3, 2, 1]);
+    expect(adjacentEditions(list, "dois")).toEqual({ next: list[1], previous: list[0] });
+    expect(adjacentEditions(list, "tres").next).toBeUndefined();
+    expect(adjacentEditions(list, "um").previous).toBeUndefined();
+    expect(adjacentEditions(list, "nenhuma")).toEqual({});
+  });
+
+  it("endereço, rótulo e data no dia do Brasil", () => {
+    expect(editionHref({ slug: "dois" })).toBe("/newsletter/edicoes/dois");
+    expect(editionLabel({ number: 2 })).toBe("Carta nº 2");
+    expect(formatSentAt("2026-12-13T02:00:00.000Z")).toBe("12 de dezembro de 2026");
+  });
+
+  it("aceita as novas origens de inscrição", () => {
+    expect(normalizeSource("ferramenta:66-dias")).toBe("ferramenta:66-dias");
+    expect(normalizeSource("carta:dois")).toBe("carta:dois");
+    expect(normalizeSource("ferramentas")).toBe("ferramentas");
   });
 });

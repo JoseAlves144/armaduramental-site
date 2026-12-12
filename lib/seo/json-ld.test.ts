@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { bookJsonLd, breadcrumbJsonLd, mobileAppJsonLd, organizationJsonLd, serializeJsonLd } from "./json-ld";
+import {
+  bookJsonLd,
+  breadcrumbJsonLd,
+  mobileAppJsonLd,
+  organizationJsonLd,
+  serializeJsonLd,
+  webApplicationJsonLd,
+} from "./json-ld";
 
 describe("JSON-LD", () => {
   it("escapa < e separadores de linha para não fechar a tag <script>", () => {
@@ -100,5 +107,15 @@ describe("aplicativo", () => {
     expect(data).toMatchObject({ "@type": "MobileApplication", operatingSystem: "Android 8.0 ou mais recente" });
     expect(data).not.toHaveProperty("offers");
     expect(data).not.toHaveProperty("aggregateRating");
+  });
+
+  it("ferramenta gratuita: WebApplication com preço zero", () => {
+    const data = webApplicationJsonLd(
+      { url: "https://exemplo.com" },
+      { url: "https://exemplo.com/ferramentas/66-dias", name: "Calculadora", description: "d" },
+    );
+    expect(data["@type"]).toBe("WebApplication");
+    expect(data.offers).toEqual({ "@type": "Offer", price: "0", priceCurrency: "BRL" });
+    expect(data.publisher).toEqual({ "@id": "https://exemplo.com/#organizacao" });
   });
 });

@@ -69,6 +69,7 @@ export interface Config {
   collections: {
     articles: Article;
     books: Book;
+    'newsletter-editions': NewsletterEdition;
     'app-features': AppFeature;
     categories: Category;
     tags: Tag;
@@ -88,6 +89,7 @@ export interface Config {
   collectionsSelect: {
     articles: ArticlesSelect<false> | ArticlesSelect<true>;
     books: BooksSelect<false> | BooksSelect<true>;
+    'newsletter-editions': NewsletterEditionsSelect<false> | NewsletterEditionsSelect<true>;
     'app-features': AppFeaturesSelect<false> | AppFeaturesSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     tags: TagsSelect<false> | TagsSelect<true>;
@@ -398,6 +400,47 @@ export interface Author {
   createdAt: string;
 }
 /**
+ * Cartas já enviadas, publicadas no site. Cole o texto da carta (sem o link de descadastro nem dados pessoais) e publique.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "newsletter-editions".
+ */
+export interface NewsletterEdition {
+  id: number;
+  /**
+   * 1 para a primeira carta, 2 para a segunda…
+   */
+  number: number;
+  sentAt: string;
+  title: string;
+  /**
+   * Uma ou duas frases. Aparece na lista de cartas e como descrição no Google.
+   */
+  excerpt: string;
+  body: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  /**
+   * Gerado automaticamente. Evite mudar depois de publicar: links antigos quebram (crie um redirecionamento).
+   */
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
  * Lançado = aparece nos recursos e no roadmap; Em construção e Próximo = só no roadmap. Destaques da Home: até 3 lançados.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -582,6 +625,10 @@ export interface PayloadLockedDocument {
         value: number | Book;
       } | null)
     | ({
+        relationTo: 'newsletter-editions';
+        value: number | NewsletterEdition;
+      } | null)
+    | ({
         relationTo: 'app-features';
         value: number | AppFeature;
       } | null)
@@ -734,6 +781,21 @@ export interface BooksSelect<T extends boolean = true> {
   featured?: T;
   order?: T;
   cover?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "newsletter-editions_select".
+ */
+export interface NewsletterEditionsSelect<T extends boolean = true> {
+  number?: T;
+  sentAt?: T;
+  title?: T;
+  excerpt?: T;
+  body?: T;
+  slug?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;

@@ -179,3 +179,27 @@ export function mobileAppJsonLd(site: Pick<SiteConfig, "url" | "name">, input: M
     publisher: { "@id": `${site.url}/#organizacao` },
   };
 }
+
+export interface WebApplicationJsonLdInput {
+  url: string;
+  name: string;
+  description: string;
+}
+
+/** Ferramenta gratuita do site (S6): WebApplication com oferta de preço zero, que é visível e verdadeira. */
+export function webApplicationJsonLd(site: Pick<SiteConfig, "url">, input: WebApplicationJsonLdInput): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "@id": `${input.url}#ferramenta`,
+    name: input.name,
+    url: input.url,
+    description: input.description,
+    applicationCategory: "LifestyleApplication",
+    operatingSystem: "Qualquer navegador",
+    inLanguage: "pt-BR",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "BRL" },
+    publisher: { "@id": `${site.url}/#organizacao` },
+  };
+}

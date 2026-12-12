@@ -45,7 +45,8 @@ export interface Subscriber {
 export { MAX_EMAIL_LENGTH, normalizeEmail } from "@/lib/email/address";
 
 /** Origem da inscrição, para medir o funil (doc 05: comece, artigo:slug, livro:slug, rodapé). */
-const SOURCE_PATTERN = /^(home|comece|newsletter|rodape|aplicativo|(artigo|livro):[a-z0-9-]{1,120})$/;
+const SOURCE_PATTERN =
+  /^(home|comece|newsletter|rodape|aplicativo|ferramentas|(artigo|livro|carta|ferramenta):[a-z0-9-]{1,120})$/;
 
 export function normalizeSource(raw: unknown): string {
   return typeof raw === "string" && SOURCE_PATTERN.test(raw) ? raw : "desconhecida";
