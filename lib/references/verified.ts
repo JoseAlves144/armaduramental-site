@@ -31,7 +31,7 @@ export const VERIFIED_REFERENCES = [
     howToCite:
       "Um estudo da University College London acompanhou voluntários e encontrou mediana de 66 dias, com enorme variação.",
     caveat:
-      "É MEDIANA, não média. 96 voluntários, 82 analisados; 18 a 254 dias. “21 dias” é mito. Perder um dia isolado não comprometeu a formação do hábito.",
+      "É MEDIANA, não média. 96 voluntários, 82 analisados; 18 a 254 dias. “21 dias” é mito. Perder um dia isolado não comprometeu a formação do hábito. O grupo de exercício levou cerca de 1,5 vez o tempo dos grupos de comer/beber (conferido em 2026-12-12).",
     url: "https://doi.org/10.1002/ejsp.674",
     checkedAt: "2026-12-04",
   },
@@ -76,8 +76,10 @@ export const VERIFIED_REFERENCES = [
     title: "Does gamification work? A literature review of empirical studies on gamification",
     source: "47th Hawaii International Conference on System Sciences (HICSS)",
     howToCite: "Revisões mostram efeito positivo, mas não mágico.",
-    caveat: "Não prometer que gamificação funciona para todos.",
+    caveat:
+      "Conferido em 2026-12-12: revisão de 24 estudos empíricos; efeitos positivos, mas muito dependentes do contexto e de quem usa. Não prometer que funciona para todos.",
     url: "https://doi.org/10.1109/HICSS.2014.377",
+    checkedAt: "2026-12-12",
   },
   {
     id: "E6",
@@ -86,8 +88,10 @@ export const VERIFIED_REFERENCES = [
     title: "Exercise habit formation in new gym members: a longitudinal study",
     source: "Journal of Behavioral Medicine, 38",
     howToCite: "Num estudo com novos alunos de academia…",
-    caveat: "Amostra específica.",
+    caveat:
+      "Conferido em 2026-12-12 (resumo na PubMed): 111 novos alunos de academia, 12 semanas; pelo menos 4 treinos por semana durante 6 semanas foi o mínimo para formar o hábito; constância, exercício simples, ambiente e prazer previram o hábito. Amostra específica.",
     url: "https://doi.org/10.1007/s10865-015-9640-7",
+    checkedAt: "2026-12-12",
   },
   {
     id: "E7",
@@ -127,8 +131,10 @@ export const VERIFIED_REFERENCES = [
     title: "The cost of interrupted work: more speed and stress",
     source: "CHI 2008",
     howToCite: "Pesquisa de Gloria Mark (UC Irvine).",
-    caveat: "O número “23 minutos para retomar o foco” NÃO vem deste artigo; não atribuir.",
+    caveat:
+      "Conferido em 2026-12-12: quem foi interrompido terminou as tarefas mais rápido, sem perder qualidade, mas com mais estresse, frustração, pressão de tempo e esforço, já depois de 20 minutos. O número “23 minutos para retomar o foco” NÃO vem deste artigo; não atribuir.",
     url: "https://doi.org/10.1145/1357054.1357072",
+    checkedAt: "2026-12-12",
   },
   {
     id: "E10",

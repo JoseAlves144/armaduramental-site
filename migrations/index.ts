@@ -8,6 +8,7 @@ import * as migration_20261209_220000_app_inicial from "./20261209_220000_app_in
 import * as migration_20261212_101513_s6_arquivo_carta from "./20261212_101513_s6_arquivo_carta";
 import * as migration_20261212_104300_referencia_e11 from "./20261212_104300_referencia_e11";
 import * as migration_20261212_120000_artigos_janeiro from "./20261212_120000_artigos_janeiro";
+import * as migration_20261212_130000_artigos_fevereiro from "./20261212_130000_artigos_fevereiro";
 
 export const migrations = [
   {
@@ -59,5 +60,10 @@ export const migrations = [
     up: migration_20261212_120000_artigos_janeiro.up,
     down: migration_20261212_120000_artigos_janeiro.down,
     name: "20261212_120000_artigos_janeiro",
+  },
+  {
+    up: migration_20261212_130000_artigos_fevereiro.up,
+    down: migration_20261212_130000_artigos_fevereiro.down,
+    name: "20261212_130000_artigos_fevereiro",
   },
 ];

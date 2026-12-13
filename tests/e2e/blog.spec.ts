@@ -25,8 +25,16 @@ test.describe("Blog", () => {
   test("listagem mostra os artigos publicados e as categorias", async ({ page }) => {
     await page.goto("/blog");
     await expect(page.getByRole("heading", { level: 1, name: "Blog" })).toBeVisible();
-    await expect(page.getByRole("link", { name: /Quanto tempo leva para formar um hábito/ }).first()).toBeVisible();
     await expect(page.locator("main li article, main li a").first()).toBeVisible();
+    // 9 artigos por página: os mais antigos ficam nas páginas seguintes.
+    const next = page.getByRole("navigation", { name: "Paginação" }).getByRole("link", { name: /Mais antigos/ });
+    if (await next.count()) {
+      await next.click();
+      await expect(page).toHaveURL(/\/blog\/pagina\/2$/);
+      await expect(page.getByRole("link", { name: /Quanto tempo leva para formar um hábito/ }).first()).toBeVisible();
+    } else {
+      await expect(page.getByRole("link", { name: /Quanto tempo leva para formar um hábito/ }).first()).toBeVisible();
+    }
     expect(await axeViolations(page)).toEqual([]);
   });
 
