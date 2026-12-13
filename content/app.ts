@@ -146,6 +146,13 @@ export const seedAppFeatures: AppFeatureSeed[] = [
     stage: "launched",
     order: 32,
   },
+  {
+    slug: "campanhas-epicas",
+    name: "Campanhas e missões épicas",
+    description: "Desafios de 7, 21 e 30 dias com recompensa exclusiva, e metas grandes divididas em etapas.",
+    stage: "launched",
+    order: 33,
+  },
 ];
 
 export const seedAppFaq: { question: string; answer: string }[] = [
