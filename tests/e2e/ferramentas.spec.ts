@@ -89,6 +89,36 @@ test.describe("calculadora 66 dias (S6)", () => {
   });
 });
 
+test.describe("mural do plano (dez/2026)", () => {
+  test("baixa o PDF direto, sem cadastro", async ({ page, request }) => {
+    await page.goto("/ferramentas/mural-do-plano");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Mural do Plano 2027");
+    const link = page.getByRole("link", { name: "Baixar o PDF (A4, 2 páginas)" });
+    await expect(link).toHaveAttribute("download", "");
+    const response = await request.get((await link.getAttribute("href"))!);
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toContain("application/pdf");
+    expect((await response.body()).subarray(0, 5).toString()).toBe("%PDF-");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/ferramentas\/mural-do-plano$/);
+  });
+
+  test("o atalho /mural leva à página e o índice lista o mural", async ({ page }) => {
+    await page.goto("/mural");
+    await expect(page).toHaveURL(/\/ferramentas\/mural-do-plano$/);
+    await page.goto("/ferramentas");
+    await expect(page.getByRole("link", { name: /Mural do Plano 2027/ })).toHaveAttribute(
+      "href",
+      "/ferramentas/mural-do-plano",
+    );
+  });
+
+  test("sem violações WCAG 2.2 AA", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/ferramentas/mural-do-plano");
+    expect(await axeViolations(page)).toEqual([]);
+  });
+});
+
 test.describe("arquivo da carta (S6)", () => {
   test("lista as cartas e abre uma edição", async ({ page }) => {
     await page.goto("/newsletter");

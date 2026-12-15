@@ -91,6 +91,8 @@ describe("registro de ferramentas", () => {
   it("liga a calculadora ao artigo dos 66 dias", () => {
     expect(toolForArticle("quanto-tempo-leva-para-formar-um-habito")?.slug).toBe("66-dias");
     expect(toolForArticle("outro")).toBeUndefined();
-    expect(TOOLS.map(toolHref)).toEqual(["/ferramentas/66-dias"]);
+    expect(toolForArticle("pensamento-positivo-atrapalha-metodo-woop")?.slug).toBe("mural-do-plano");
+    expect(TOOLS.map(toolHref)).toEqual(["/ferramentas/66-dias", "/ferramentas/mural-do-plano"]);
+    expect(TOOLS.every((tool) => tool.cta.endsWith("→"))).toBe(true);
   });
 });

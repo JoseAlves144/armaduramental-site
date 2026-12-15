@@ -196,7 +196,7 @@ function ToolCallout({ articleSlug }: { articleSlug: string }) {
       <p className="mt-2 text-ink-muted">{tool.description}</p>
       <p className="mt-4">
         <AppLink href={toolHref(tool)} className="font-semibold text-accent underline-offset-2 hover:underline">
-          Calcular o meu dia 66 →
+          {tool.cta}
         </AppLink>
       </p>
     </aside>

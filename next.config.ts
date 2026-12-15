@@ -27,6 +27,10 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // Atalho curto para a bio e os stories (campanha do Mural do Plano, dez/2026).
+  async redirects() {
+    return [{ source: "/mural", destination: "/ferramentas/mural-do-plano", permanent: false }];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: buildSecurityHeaders({ isDev, indexable: site.indexable, area: "site" }) },
