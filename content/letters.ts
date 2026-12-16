@@ -14,11 +14,13 @@ export function letterEdition(letter: Letter) {
 }
 
 /**
- * As 4 primeiras cartas de domingo (aprovadas em 2026-12-16: envio aos domingos às 8h, assinatura de José Alves).
- * Cada uma resume um artigo já publicado, só com fatos das referências verificadas (lib/references/verified.ts).
+ * Cartas de domingo (aprovadas em 2026-12-16: envio aos domingos às 8h, assinatura de José Alves).
+ * Lote 1: nº 1–4 (20/12–10/01). Lote 2: nº 5–8 (17/01–07/02).
+ * Cada uma resume um artigo do blog, só com fatos das referências verificadas (lib/references/verified.ts).
  *
- * Uso: `npm run cartas` gera o HTML de cada carta (out/cartas/) para colar na campanha da Brevo; a migração
- * 20261216_100000_cartas_iniciais grava as edições como RASCUNHO no arquivo do site (publicar depois do envio).
+ * Uso: `npm run cartas` gera o HTML de cada carta (out/cartas/) para colar na campanha da Brevo; as migrações
+ * 20261216_100000_cartas_iniciais e 20261216_200000_cartas_lote_2 gravam as edições como RASCUNHO no arquivo
+ * do site (publicar depois do envio).
  */
 export const letters: Letter[] = [
   {
@@ -178,5 +180,164 @@ export const letters: Letter[] = [
       "Combine com você mesmo um horário fixo para marcar.",
     ],
     article: { href: "/blog/disciplina/registrar-habitos-funciona", label: "Ler o artigo completo" },
+  },
+  {
+    number: 5,
+    slug: "forca-de-vontade-nao-e-uma-bateria",
+    title: "Força de vontade não é uma bateria",
+    preheader: "23 laboratórios testaram a ideia de que o autocontrole se esgota. O resultado muda o plano.",
+    excerpt:
+      "A teoria do autocontrole como bateria foi testada por 23 laboratórios e o efeito foi pequeno. Por que vale depender menos de força de vontade e mais de decisões tomadas antes.",
+    sentAt: "2027-01-17T11:00:00.000Z",
+    blocks: [
+      {
+        p: "Três semanas de janeiro. É a fase em que muita gente conclui que “não tem força de vontade”. Antes de aceitar esse diagnóstico, vale ver o que a ciência fez com ele.",
+      },
+      { h2: "A teoria da bateria" },
+      {
+        p: "Durante anos, uma ideia foi tratada como fato: o autocontrole seria um estoque limitado. Resistiu ao doce de manhã, sobra menos para treinar à noite. O nome técnico é **esgotamento do ego**.",
+      },
+      { h2: "O teste com 23 laboratórios" },
+      {
+        p: "Em 2016, Martin Hagger e colegas organizaram uma replicação registrada antes da coleta: **23 laboratórios** rodaram o mesmo protocolo, com **2.141 participantes**. O efeito encontrado foi pequeno, bem menor do que os primeiros estudos sugeriam.",
+      },
+      {
+        p: "Isso não quer dizer que cansaço não existe. Sono ruim, fome e um dia cheio de decisões afetam qualquer um. O que perdeu força foi a versão simples: a de um tanque que cada pequena resistência esvazia de forma previsível.",
+      },
+      { h2: "O que fazer com isso" },
+      {
+        ul: [
+          "**Decida antes, não na hora.** O plano “quando… então…” da carta nº 3 tira a decisão do momento difícil.",
+          "**Repita no mesmo contexto.** Quanto mais automático o hábito, menos esforço ele pede.",
+          "**Diminua o tamanho, não a frequência.** No dia ruim, o dia mínimo mantém a repetição viva.",
+        ],
+      },
+    ],
+    action: [
+      "Escolha o momento do dia em que você mais costuma falhar.",
+      "Escreva um plano para esse momento: “quando [situação], então [ação pequena]”.",
+      "Tire uma decisão do caminho hoje: deixe a roupa, o livro ou o material à vista.",
+    ],
+    article: { href: "/blog/psicologia/forca-de-vontade-acaba", label: "Ler o artigo completo" },
+  },
+  {
+    number: 6,
+    slug: "sonhar-com-o-resultado-nao-e-plano",
+    title: "Sonhar com o resultado não é plano",
+    preheader: "Imaginar o futuro ideal pode tirar energia de agir. O método WOOP usa o sonho de outro jeito.",
+    excerpt:
+      "Experimentos de Gabriele Oettingen mostraram que fantasiar com o sucesso pode reduzir a energia para agir. Como usar o WOOP, em cinco minutos, para transformar desejo em plano.",
+    sentAt: "2027-01-24T11:00:00.000Z",
+    blocks: [
+      {
+        p: "“Visualize o sucesso” é um dos conselhos mais repetidos sobre metas. A psicóloga Gabriele Oettingen, da Universidade de Nova York, passou anos testando essa ideia em laboratório.",
+      },
+      { h2: "Fantasia não é expectativa" },
+      {
+        p: "Esperar sucesso com base no que você já fez (“já corri 5 km antes, consigo voltar”) costuma ajudar. O problema está na **fantasia**: imaginar o futuro ideal como se já tivesse acontecido.",
+      },
+      {
+        p: "Em 2011, Heather Barry Kappes e Oettingen mostraram que quem imaginava um futuro idealizado tinha **menos energia**, medida pela pressão arterial sistólica, e se esforçava menos. Uma ressalva honesta: estudos posteriores nem sempre confirmaram tudo, e nada disso quer dizer que otimismo faz mal. Sonhar, sozinho, só não é plano.",
+      },
+      { h2: "O método WOOP" },
+      {
+        ul: [
+          "**Desejo:** algo importante e possível para as próximas semanas.",
+          "**Resultado:** o melhor resultado de conseguir, imaginado com detalhes.",
+          "**Obstáculo:** o que, em você, mais atrapalha. Um hábito, uma emoção, uma desculpa conhecida.",
+          "**Plano:** “se [obstáculo], então [ação]”. O mesmo formato da carta nº 3.",
+        ],
+      },
+      {
+        p: "A ordem importa: primeiro o desejo, depois o obstáculo real. É essa comparação que mostra o que fazer quando a dificuldade chegar, e às vezes mostra que a meta não é para agora, o que também libera energia.",
+      },
+    ],
+    action: [
+      "Escreva um desejo para as próximas semanas e o melhor resultado dele.",
+      "Escreva o principal obstáculo interno: o que, em você, costuma atrapalhar.",
+      "Escreva o plano: “se [obstáculo], então [ação pequena]”. Releia amanhã de manhã.",
+    ],
+    article: { href: "/blog/psicologia/pensamento-positivo-atrapalha-metodo-woop", label: "Ler o artigo sobre o WOOP" },
+  },
+  {
+    number: 7,
+    slug: "fim-de-janeiro-a-revisao-de-10-minutos",
+    title: "Fim de janeiro: a revisão de 10 minutos",
+    preheader: "Trinta dias não terminam um hábito. Mostram o que ajustar para os próximos 36.",
+    excerpt:
+      "No fim do primeiro mês, quatro perguntas para revisar seus hábitos, ajustar o que travou e planejar os 36 dias que faltam para chegar aos 66.",
+    sentAt: "2027-01-31T11:00:00.000Z",
+    blocks: [
+      {
+        p: "Último domingo de janeiro. Se você começou junto com as cartas, está perto dos 30 dias. Hoje não tem método novo: tem revisão.",
+      },
+      { h2: "Por que revisar" },
+      {
+        p: "Na carta nº 1, o estudo da University College London: o tempo típico até um hábito ficar automático foi de **66 dias**, com variação de 18 a 254. Trinta dias são a primeira camada. Servem para provar que o sistema aguenta a rotina real e para mostrar o que precisa mudar.",
+      },
+      {
+        p: "Um hábito que falhou três vezes na semana quase sempre está grande demais ou preso a um gatilho que não acontece todo dia. A revisão é onde isso aparece.",
+      },
+      { h2: "As quatro perguntas" },
+      {
+        ul: [
+          "**O que funcionou?** Mantenha sem mexer.",
+          "**Onde travei, e qual foi o gatilho da falha?** Olhe o registro, não a memória.",
+          "**O que muda no ambiente ou no dia mínimo?** Diminua antes de desistir.",
+          "**Qual é o foco do próximo mês?** Aumente só um hábito, e pouco.",
+        ],
+      },
+      {
+        p: "Se você teve mais dias cumpridos, ideais ou mínimos, do que falhas, já tem o que mais importa: a prova de que consegue manter um sistema.",
+      },
+    ],
+    action: [
+      "Separe 10 minutos hoje e abra o seu registro de janeiro.",
+      "Responda as quatro perguntas por escrito, uma linha cada.",
+      "Ajuste um único hábito para fevereiro: o dia mínimo, o gatilho ou o tamanho.",
+    ],
+    article: {
+      href: "/blog/habitos/protocolo-de-30-dias-como-criar-3-habitos",
+      label: "Ler o guia do Protocolo de 30 dias",
+    },
+  },
+  {
+    number: 8,
+    slug: "o-que-separa-quem-continua-na-academia",
+    title: "O que separa quem continua na academia",
+    preheader: "Um estudo acompanhou 111 novos alunos por 12 semanas. Quatro fatores previram o hábito.",
+    excerpt:
+      "Num estudo com 111 novos alunos de academia, quatro treinos por semana durante seis semanas foi o mínimo para formar o hábito. Constância, simplicidade, ambiente e prazer fizeram a diferença.",
+    sentAt: "2027-02-07T11:00:00.000Z",
+    blocks: [
+      {
+        p: "Fevereiro é quando a academia esvazia. A matrícula de janeiro foi fácil; continuar é outra história. Um estudo acompanhou exatamente esse começo.",
+      },
+      { h2: "O estudo" },
+      {
+        p: "Navin Kaushal e Ryan Rhodes, da Universidade de Victoria, no Canadá, acompanharam **111 pessoas recém-matriculadas** numa academia durante 12 semanas. Treinar **pelo menos quatro vezes por semana durante seis semanas** foi o mínimo para o exercício virar hábito.",
+      },
+      {
+        p: "Um cuidado: é um grupo específico, de quem já tinha decidido entrar numa academia. O número é referência, não regra. E seis semanas foi o mínimo, não a linha de chegada: no estudo dos 66 dias, hábitos de exercício levaram mais tempo que os de comer ou beber.",
+      },
+      { h2: "Os quatro fatores" },
+      {
+        ul: [
+          "**Constância:** treinar no mesmo ritmo, mais do que treinar muito de vez em quando.",
+          "**Simplicidade:** uma ficha curta, que você faz de cabeça, forma hábito mais fácil.",
+          "**Ambiente:** mochila pronta, academia no caminho, gatilho escrito.",
+          "**Prazer:** gostar do que faz. Escolher a atividade de que você gosta não é falta de disciplina; é estratégia.",
+        ],
+      },
+      {
+        p: "Os quatro fatores valem para qualquer exercício, não só academia. Se você tem alguma condição de saúde, converse com um profissional antes de começar.",
+      },
+    ],
+    action: [
+      "Escolha quatro dias fixos de treino para as próximas seis semanas.",
+      "Escreva o gatilho de cada dia: “quando [situação], então vou treinar”.",
+      "Defina o dia mínimo, como 10 minutos, e deixe a mochila pronta hoje à noite.",
+    ],
+    article: { href: "/blog/saude/como-nao-desistir-da-academia", label: "Ler o artigo completo" },
   },
 ];
