@@ -17,3 +17,15 @@ describe("construtor do editor", () => {
     expect((d.root.children[1] as { fields: { id: string } }).fields.id).toMatch(/^[0-9a-f]{24}$/);
   });
 });
+
+describe("links na marcação inline", () => {
+  it("gera o nó de link do editor, com texto antes e depois", () => {
+    const nodes = inline("Leia [o artigo](/blog/habitos/x) hoje");
+    expect(nodes.map((node) => node.type)).toEqual(["text", "link", "text"]);
+    expect(nodes[1]).toMatchObject({ fields: { url: "/blog/habitos/x", linkType: "custom", newTab: false } });
+  });
+
+  it("não transforma colchetes sem endereço válido", () => {
+    expect(inline("[nota] (sem link)").map((node) => node.type)).toEqual(["text"]);
+  });
+});

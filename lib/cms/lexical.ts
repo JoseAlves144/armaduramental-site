@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 
 /**
  * Construtor do formato do editor (Lexical serializado), para escrever conteúdo inicial em código legível
- * (scripts/seed.ts) em vez de JSON cru. Marcação inline mínima: **negrito** e _itálico_.
+ * (scripts/seed.ts) em vez de JSON cru. Marcação inline mínima: **negrito**, _itálico_ e [link](url).
  * O resultado é idêntico ao que o editor do painel grava.
  */
 type Node = Record<string, unknown>;
@@ -11,11 +11,13 @@ const base = { format: "", indent: 0, version: 1, direction: "ltr" as const };
 
 export function inline(markup: string): Node[] {
   const nodes: Node[] = [];
-  const pattern = /\*\*(.+?)\*\*|_(.+?)_/g;
+  const pattern = /\*\*(.+?)\*\*|_(.+?)_|\[([^\]]+)\]\((https?:\/\/[^)\s]+|\/[^)\s]*)\)/g;
   let last = 0;
   for (const match of markup.matchAll(pattern)) {
     if (match.index > last) nodes.push(text(markup.slice(last, match.index)));
-    nodes.push(match[1] !== undefined ? text(match[1], 1) : text(match[2] ?? "", 2));
+    if (match[1] !== undefined) nodes.push(text(match[1], 1));
+    else if (match[2] !== undefined) nodes.push(text(match[2], 2));
+    else nodes.push(link(match[3] ?? "", match[4] ?? ""));
     last = match.index + match[0].length;
   }
   if (last < markup.length) nodes.push(text(markup.slice(last)));
@@ -24,6 +26,17 @@ export function inline(markup: string): Node[] {
 
 function text(value: string, format = 0): Node {
   return { type: "text", detail: 0, format, mode: "normal", style: "", text: value, version: 1 };
+}
+
+/** Link do editor (LinkFeature do Payload): `[rótulo](https://…)` ou `[rótulo](/caminho)`. */
+function link(label: string, url: string): Node {
+  return {
+    ...base,
+    type: "link",
+    version: 3,
+    fields: { linkType: "custom", newTab: false, url },
+    children: [text(label)],
+  };
 }
 
 export const p = (markup: string): Node => ({

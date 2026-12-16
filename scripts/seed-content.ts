@@ -11,6 +11,7 @@ import { seedAppFaq, seedAppFeatures } from "@/content/app";
 import { seedArticles, type SeedArticle } from "@/content/articles";
 import { seedBooks } from "@/content/books";
 import { exampleEdition } from "@/content/editions";
+import { type Letter, letterEdition } from "@/content/letters";
 import { seedCategories, seedTags } from "@/content/taxonomy";
 
 interface SeedOptions {
@@ -219,4 +220,36 @@ export async function seedExampleEdition(payload: Payload, { req, log = console.
   if (found.docs[0]) await payload.update({ collection: "newsletter-editions", id: found.docs[0].id, data, req });
   else await payload.create({ collection: "newsletter-editions", data, req });
   log(`Carta de exemplo publicada: ${exampleEdition.title}`);
+}
+
+/**
+ * Cartas de domingo (content/letters.ts) no arquivo do site, como RASCUNHO: o autor publica cada edição depois
+ * do envio pela Brevo. Só cria: edição com o mesmo número ou slug já existente nunca é alterada (no computador
+ * e no CI, a carta de exemplo ocupa o nº 1).
+ */
+export async function seedLetterEditions(
+  payload: Payload,
+  items: Letter[],
+  { req, log = console.log }: Omit<SeedOptions, "publish">,
+) {
+  for (const letter of items) {
+    const existing = await payload.find({
+      collection: "newsletter-editions",
+      where: { or: [{ number: { equals: letter.number } }, { slug: { equals: letter.slug } }] },
+      limit: 1,
+      draft: true,
+      req,
+    });
+    if (existing.docs[0]) {
+      log(`Carta nº ${letter.number} já existe, mantida como está.`);
+      continue;
+    }
+    await payload.create({
+      collection: "newsletter-editions",
+      draft: true,
+      data: { ...letterEdition(letter), _status: "draft" } as never,
+      req,
+    });
+    log(`Carta em rascunho: nº ${letter.number} · ${letter.title}`);
+  }
 }

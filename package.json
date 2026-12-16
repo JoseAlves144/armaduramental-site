@@ -25,7 +25,8 @@
     "payload": "payload",
     "db": "node scripts/db-local.ts",
     "seed": "payload run scripts/seed.ts",
-    "seed:publicado": "node scripts/run-with-env.ts SEED_PUBLICAR=1 -- payload run scripts/seed.ts"
+    "seed:publicado": "node scripts/run-with-env.ts SEED_PUBLICAR=1 -- payload run scripts/seed.ts",
+    "cartas": "tsx scripts/cartas.ts"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.0",
