@@ -3,7 +3,7 @@ import { consentFor } from "../domain/consent";
 import { appWelcomeEmail, confirmationEmail, welcomeEmail } from "../domain/emails";
 import { failure, type FormState, success } from "../domain/form-state";
 import { PROTOCOLO_30_DIAS, type DownloadGrant } from "../domain/lead-magnet";
-import { inCooldown, looksLikeSpam, POLICY } from "../domain/policy";
+import { inCooldown, looksLikeSpam, outsideAudience, POLICY } from "../domain/policy";
 import type { NewsletterDeps } from "../domain/ports";
 import {
   type ListId,
@@ -19,6 +19,7 @@ export const MESSAGES = {
   invalidEmail: "Digite um e-mail válido, como voce@email.com.",
   consentRequired: "Para se inscrever, marque a caixa de consentimento.",
   tooMany: "Muitas tentativas a partir desta conexão. Tente de novo daqui a uma hora.",
+  busy: "Recebemos muitas inscrições agora. Tente de novo daqui a uma hora.",
   sendFailed: "Não conseguimos enviar o e-mail agora. Tente de novo em alguns minutos.",
   sent: "Pronto. Enviamos um link de confirmação para o seu e-mail. Confira a caixa de entrada (e o spam).",
   linkInvalid:
@@ -40,6 +41,10 @@ export interface SubscribeInput {
   beta?: unknown;
   ip: string;
   userAgent: string;
+  /** Cabeçalho Accept-Language do navegador (sinal de público; não é gravado). */
+  acceptLanguage?: string | null;
+  /** País da conexão (cabeçalho da Vercel; não é gravado). */
+  country?: string | null;
 }
 
 /** Link de download assinado para o material principal. */
@@ -75,7 +80,7 @@ export async function subscribe(deps: NewsletterDeps, input: SubscribeInput): Pr
   const now = deps.now();
 
   // Robô: finge que deu certo e não faz nada (não ensina o robô a passar pelo filtro).
-  if (looksLikeSpam(input.honeypot)) {
+  if (looksLikeSpam(input.honeypot) || outsideAudience(input.acceptLanguage, input.country)) {
     return success(MESSAGES.sent, { notice: "enviado" });
   }
 
@@ -88,12 +93,19 @@ export async function subscribe(deps: NewsletterDeps, input: SubscribeInput): Pr
   if ((await deps.subscribers.countConsentsSince(ipHash, hourAgo)) >= POLICY.maxSignupsPerIpPerHour) {
     return failure(MESSAGES.tooMany, "limite");
   }
+  if ((await deps.subscribers.countConsentsSince(null, hourAgo)) >= POLICY.maxSignupsPerHour) {
+    return failure(MESSAGES.busy, "limite");
+  }
 
   const list = normalizeList(input.list);
   const wantsBeta = list === "app" && input.beta === "on";
   const source = normalizeSource(input.source);
   const existing = await deps.subscribers.findByEmail(email);
   if (existing && inCooldown(existing.lastEmailAt, now)) return success(MESSAGES.sent, { notice: "enviado" });
+  // Ainda não confirmou: no máximo um link por dia (quem digita o e-mail de outra pessoa não lota a caixa dela).
+  if (existing && existing.status !== "confirmado" && inCooldown(existing.lastEmailAt, now, POLICY.pendingCooldownMs)) {
+    return success(MESSAGES.sent, { notice: "enviado" });
+  }
 
   try {
     let subscriber: Subscriber;

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { confirmationEmail, escapeHtml, welcomeEmail } from "./emails";
 import { adjacentEditions, editionHref, editionLabel, formatSentAt, sortEditions } from "./edition";
 import { findLeadMagnet } from "./lead-magnet";
-import { inCooldown, looksLikeSpam } from "./policy";
+import { inCooldown, looksLikeSpam, outsideAudience } from "./policy";
 import { anonymousEmail, normalizeEmail, normalizeSource } from "./subscriber";
 
 describe("e-mail do inscrito", () => {
@@ -99,5 +99,21 @@ describe("arquivo da carta (S6)", () => {
     expect(normalizeSource("ferramenta:66-dias")).toBe("ferramenta:66-dias");
     expect(normalizeSource("carta:dois")).toBe("carta:dois");
     expect(normalizeSource("ferramentas")).toBe("ferramentas");
+  });
+});
+
+describe("outsideAudience", () => {
+  it.each([
+    ["en-US,en;q=0.9", "US", true],
+    ["en-GB", "IN", true],
+    ["pt-BR,pt;q=0.9", "US", false],
+    ["en-US,pt;q=0.5", "DE", false],
+    ["en-US", "BR", false],
+    ["es-ES", "pt", false],
+    [null, "US", false],
+    ["en-US", null, false],
+    ["en-US,ptx;q=0.1", "US", true],
+  ])("%s / %s → %s", (language, country, expected) => {
+    expect(outsideAudience(language, country)).toBe(expected);
   });
 });

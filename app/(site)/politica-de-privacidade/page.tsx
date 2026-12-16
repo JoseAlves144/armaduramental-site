@@ -53,7 +53,8 @@ export default function PrivacyPage() {
         </li>
         <li>
           <strong>Registros técnicos de segurança:</strong> a hospedagem registra por pouco tempo dados técnicos das
-          requisições (como IP e horário) para proteger o site contra ataques.
+          requisições (como IP e horário) para proteger o site contra ataques. Ao enviar um formulário, o idioma do
+          navegador e o país aproximado da conexão são usados na hora, só para barrar robôs, e não são guardados.
         </li>
       </ul>
       <p>

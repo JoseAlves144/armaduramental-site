@@ -99,7 +99,12 @@ export const payloadSubscriberRepository: SubscriberRepository = {
     const payload = await payloadClient();
     const { totalDocs } = await payload.count({
       collection: "consent-records",
-      where: { and: [{ ipHash: { equals: ipHash } }, { createdAt: { greater_than_equal: since.toISOString() } }] },
+      where: {
+        and: [
+          ...(ipHash ? [{ ipHash: { equals: ipHash } }] : []),
+          { createdAt: { greater_than_equal: since.toISOString() } },
+        ],
+      },
       overrideAccess: true,
     });
     return totalDocs;

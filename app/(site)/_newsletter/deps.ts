@@ -41,12 +41,22 @@ export async function newsletterDeps(): Promise<NewsletterDeps> {
   };
 }
 
-/** IP de quem enviou (Vercel: x-forwarded-for). Só é usado com hash, para limitar tentativas. */
-export async function requestOrigin(): Promise<{ ip: string; userAgent: string }> {
+/**
+ * IP de quem enviou (Vercel: x-forwarded-for), só usado com hash para limitar tentativas. Idioma do navegador e
+ * país da conexão (x-vercel-ip-country) servem só como sinal anti-robô e não são gravados.
+ */
+export async function requestOrigin(): Promise<{
+  ip: string;
+  userAgent: string;
+  acceptLanguage: string | null;
+  country: string | null;
+}> {
   const requestHeaders = await headers();
   const forwarded = requestHeaders.get("x-forwarded-for")?.split(",")[0]?.trim();
   return {
     ip: requestHeaders.get("x-real-ip") || forwarded || "desconhecido",
     userAgent: requestHeaders.get("user-agent") ?? "",
+    acceptLanguage: requestHeaders.get("accept-language"),
+    country: requestHeaders.get("x-vercel-ip-country"),
   };
 }

@@ -17,8 +17,15 @@ export const POLICY = {
   unsubscribeLinkTtlMs: 3650 * DAY,
   /** Intervalo mínimo entre dois e-mails para o mesmo endereço. */
   emailCooldownMs: 2 * MINUTE,
+  /**
+   * Quem ainda não confirmou recebe no máximo um link de confirmação por dia. Protege a caixa de quem teve o
+   * e-mail digitado por terceiros (ataque de "list bombing", visto em dez/2026).
+   */
+  pendingCooldownMs: 24 * HOUR,
   /** Máximo de inscrições por origem (IP com hash) por hora. */
   maxSignupsPerIpPerHour: 5,
+  /** Teto do site inteiro: um ataque distribuído (muitos IPs) não consegue disparar mais e-mails do que isso. */
+  maxSignupsPerHour: 20,
   /** Descadastrados e pendentes que nunca confirmaram são anonimizados depois deste prazo. */
   retentionDays: 30,
 } as const;
@@ -32,8 +39,29 @@ export function looksLikeSpam(honeypot: unknown): boolean {
   return typeof honeypot === "string" && honeypot.trim() !== "";
 }
 
-export function inCooldown(lastEmailAt: Date | null | undefined, now: Date): boolean {
-  return Boolean(lastEmailAt && now.getTime() - lastEmailAt.getTime() < POLICY.emailCooldownMs);
+export function inCooldown(
+  lastEmailAt: Date | null | undefined,
+  now: Date,
+  ms: number = POLICY.emailCooldownMs,
+): boolean {
+  return Boolean(lastEmailAt && now.getTime() - lastEmailAt.getTime() < ms);
+}
+
+/** Países de língua portuguesa (cabeçalho de país da Vercel, ISO 3166-1). */
+const LUSOPHONE = new Set(["BR", "PT", "AO", "MZ", "CV", "GW", "ST", "TL"]);
+
+/**
+ * `true` quando o pedido não tem nenhum sinal do público do site (que é todo em português): o navegador não
+ * aceita português E a conexão vem de fora dos países lusófonos. Os robôs do ataque de dez/2026 cadastravam
+ * e-mails de outros países, em inglês. Sem os cabeçalhos (computador local, CI), não bloqueia.
+ */
+export function outsideAudience(
+  acceptLanguage: string | null | undefined,
+  country: string | null | undefined,
+): boolean {
+  if (!acceptLanguage || !country) return false;
+  const speaksPortuguese = /(^|[\s,])pt([-_;,]|$)/i.test(acceptLanguage);
+  return !speaksPortuguese && !LUSOPHONE.has(country.toUpperCase());
 }
 
 export function retentionCutoff(now: Date): Date {

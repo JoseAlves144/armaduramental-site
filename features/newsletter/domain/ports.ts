@@ -35,7 +35,8 @@ export interface SubscriberRepository {
   update(id: string, patch: SubscriberPatch): Promise<Subscriber>;
   /** Registro de consentimento: só inserção, nunca alterado. */
   addConsent(consent: NewConsent): Promise<void>;
-  countConsentsSince(ipHash: string, since: Date): Promise<number>;
+  /** Consentimentos desde a data, de uma origem (IP com hash) ou, com `null`, do site inteiro. */
+  countConsentsSince(ipHash: string | null, since: Date): Promise<number>;
   /** Descadastrados antes da data e pendentes criados antes da data (para a retenção). */
   listExpired(before: Date): Promise<Subscriber[]>;
 }

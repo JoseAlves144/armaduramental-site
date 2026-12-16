@@ -21,7 +21,8 @@ test.describe("/aplicativo (S5)", () => {
     await expect(page.getByRole("heading", { level: 3, name: "8 atributos" })).toBeVisible();
     await expect(page.getByRole("heading", { level: 2, name: "A ciência por trás" })).toBeVisible();
     await expect(page.getByRole("region", { name: "Telas do app" }).getByRole("img")).toHaveCount(6);
-    for (const column of ["Lançado", "Em construção", "Próximo"]) {
+    // Colunas vazias somem (hoje não há item "Próximo" no roadmap); as duas com itens precisam aparecer.
+    for (const column of ["Lançado", "Em construção"]) {
       await expect(page.getByRole("heading", { level: 3, name: new RegExp(`^${column}`) })).toBeVisible();
     }
     await expect(page.getByText("Quanto custa?")).toBeVisible();

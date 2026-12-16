@@ -42,8 +42,8 @@ class MemoryRepo implements SubscriberRepository {
   async addConsent(consent: NewConsent) {
     this.consents.push({ ...consent, at: this.clock() });
   }
-  async countConsentsSince(ipHash: string, since: Date) {
-    return this.consents.filter((c) => c.ipHash === ipHash && c.at >= since).length;
+  async countConsentsSince(ipHash: string | null, since: Date) {
+    return this.consents.filter((c) => (ipHash === null || c.ipHash === ipHash) && c.at >= since).length;
   }
   async listExpired(before: Date) {
     return this.rows.filter(
@@ -157,13 +157,37 @@ describe("inscrição", () => {
     expect((await subscribe(deps, form({ email: "p9@email.com" }))).status).toBe("success");
   });
 
-  it("não reenvia para o mesmo e-mail dentro de 2 minutos", async () => {
+  it("quem não confirmou recebe no máximo um link por dia", async () => {
     await subscribe(deps, form());
     await subscribe(deps, form({ ip: "10.0.0.2" }));
     expect(sent).toHaveLength(1);
-    advance(3 * 60_000);
+    advance(3 * 60 * 60_000);
+    expect((await subscribe(deps, form({ ip: "10.0.0.2" }))).status).toBe("success");
+    expect(sent).toHaveLength(1);
+    advance(24 * 60 * 60_000);
     await subscribe(deps, form({ ip: "10.0.0.2" }));
     expect(sent).toHaveLength(2);
+  });
+
+  it("finge sucesso e não envia nada para pedido sem sinal do público (idioma e país de fora)", async () => {
+    const foreign = { acceptLanguage: "en-US,en;q=0.9", country: "US" };
+    expect((await subscribe(deps, form(foreign))).status).toBe("success");
+    expect(repo.rows).toHaveLength(0);
+    expect(sent).toHaveLength(0);
+    // Brasileiro no exterior (navegador em português) e navegador em inglês no Brasil passam.
+    await subscribe(deps, form({ email: "a@email.com", acceptLanguage: "pt-BR,pt;q=0.9,en;q=0.8", country: "US" }));
+    await subscribe(deps, form({ email: "b@email.com", acceptLanguage: "en-US", country: "BR", ip: "10.0.0.3" }));
+    expect(sent).toHaveLength(2);
+  });
+
+  it("teto do site inteiro: ataque com muitos IPs não dispara mais de 20 e-mails por hora", async () => {
+    for (let i = 0; i < 20; i++) await subscribe(deps, form({ email: `v${i}@email.com`, ip: `10.1.0.${i}` }));
+    expect(sent).toHaveLength(20);
+    expect(await subscribe(deps, form({ email: "v99@email.com", ip: "10.2.0.1" }))).toMatchObject({
+      status: "error",
+      message: MESSAGES.busy,
+    });
+    expect(sent).toHaveLength(20);
   });
 
   it("já confirmado: reenvia o material com a mesma resposta (não revela quem está na lista)", async () => {
