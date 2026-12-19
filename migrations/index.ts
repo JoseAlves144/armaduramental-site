@@ -13,6 +13,7 @@ import * as migration_20261213_100000_roadmap_e22 from "./20261213_100000_roadma
 import * as migration_20261213_140000_roadmap_e20 from "./20261213_140000_roadmap_e20";
 import * as migration_20261216_100000_cartas_iniciais from "./20261216_100000_cartas_iniciais";
 import * as migration_20261216_200000_cartas_lote_2 from "./20261216_200000_cartas_lote_2";
+import * as migration_20261219_150000_roadmap_e21 from "./20261219_150000_roadmap_e21";
 
 export const migrations = [
   {
@@ -89,5 +90,10 @@ export const migrations = [
     up: migration_20261216_200000_cartas_lote_2.up,
     down: migration_20261216_200000_cartas_lote_2.down,
     name: "20261216_200000_cartas_lote_2",
+  },
+  {
+    up: migration_20261219_150000_roadmap_e21.up,
+    down: migration_20261219_150000_roadmap_e21.down,
+    name: "20261219_150000_roadmap_e21",
   },
 ];

@@ -153,6 +153,13 @@ export const seedAppFeatures: AppFeatureSeed[] = [
     stage: "launched",
     order: 33,
   },
+  {
+    slug: "diario-do-guerreiro",
+    name: "Diário do Guerreiro",
+    description: "Humor, energia e uma nota por dia, com a relação entre as suas missões e como você se sentiu.",
+    stage: "launched",
+    order: 34,
+  },
 ];
 
 export const seedAppFaq: { question: string; answer: string }[] = [
