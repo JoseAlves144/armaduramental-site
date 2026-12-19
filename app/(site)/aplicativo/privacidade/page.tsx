@@ -8,7 +8,7 @@ import { ContactChannel } from "../../_components/ContactChannel";
 import { TextPage } from "../../_components/TextPage";
 
 /** Versão deste texto (AAAA-MM-DD). Mudou o app (permissões, dados)? Atualize o texto e a data. */
-const UPDATED_AT = "2026-12-09";
+const UPDATED_AT = "2026-12-19";
 
 export const metadata: Metadata = {
   title: "Política de Privacidade do app",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 /**
  * Política de Privacidade do APP (exigida pela Google Play). Escrita a partir do código do app
- * (ArmaduraMental/, 1.1.0-beta3): manifesto final de release, banco SQLCipher com chave no Android Keystore,
+ * (ArmaduraMental/, 1.2.0): manifesto final de release, banco SQLCipher com chave no Android Keystore,
  * backup cifrado com senha, compartilhamento só pela folha de compartilhamento do Android.
  */
 export default function AppPrivacyPage() {
@@ -54,8 +54,13 @@ export default function AppPrivacyPage() {
         relatórios de erro automáticos.
       </p>
       <p>
-        O que você registra (nome do personagem, missões, conclusões, progresso, conquistas e a área privada) fica
-        somente no seu aparelho.
+        O que você registra (nome do personagem, missões, conclusões, progresso, conquistas, juramentos, diário e a área
+        privada) fica somente no seu aparelho.
+      </p>
+      <p>
+        O <strong>Diário do Guerreiro</strong> guarda o humor, a energia e a nota que você decidir escrever. Ele é
+        opcional, pode ficar dentro da área privada e cada registro recente pode ser apagado no próprio app. Serve para
+        você se observar: não é um diagnóstico nem substitui um profissional de saúde.
       </p>
 
       <h2 id="armazenamento">3. Como os dados ficam guardados no celular</h2>
